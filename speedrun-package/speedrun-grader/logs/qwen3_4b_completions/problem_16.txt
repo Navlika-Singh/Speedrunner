@@ -1,0 +1,108 @@
+=== PROMPT ===
+Six points $A, B, C, D, E$ and $F$ lie in a straight line in that order. Suppose that $G$ is a point not on the line and that $AC = 26$, $BD = 22$, $CE = 31$, $DF = 33$, $AF = 73$, $CG = 40$, and $DG = 30$. Find the area of $\triangle BGE$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (6349 tokens, 509.8s) ===
+
+
+To solve the problem of finding the area of triangle $ \triangle BGE $, we begin by placing the points $ A, B, C, D, E, F $ on a straight line in that order and assign coordinates to them based on the given distances.
+
+---
+
+### Step 1: Assign Coordinates Based on Given Distances
+
+Let’s assume the line is the x-axis, and place point $ A $ at the origin:
+
+- $ A = (0, 0) $
+
+We are given the following distances:
+
+- $ AC = 26 \Rightarrow C = (26, 0) $
+- $ BD = 22 \Rightarrow D = (40, 0) $
+- $ DF = 33 \Rightarrow F = (73, 0) $
+- $ AF = 73 \Rightarrow A = (0, 0), F = (73, 0) $, consistent
+- $ CE = 31 \Rightarrow E = (26 + 31, 0) = (57, 0) $
+- $ BD = 22 \Rightarrow B = (40 - 22, 0) = (18, 0) $
+
+So the coordinates of the points on the line are:
+
+- $ A = (0, 0) $
+- $ B = (18, 0) $
+- $ C = (26, 0) $
+- $ D = (40, 0) $
+- $ E = (57, 0) $
+- $ F = (73, 0) $
+
+---
+
+### Step 2: Determine Coordinates of Point $ G $
+
+We are given:
+
+- $ CG = 40 $
+- $ DG = 30 $
+
+Let $ G = (x, y) $, not on the line (so $ y \ne 0 $).
+
+Using the distance formula:
+
+$$
+\begin{align*}
+\text{From } G \text{ to } C &= \sqrt{(x - 26)^2 + y^2} = 40 \\
+\Rightarrow (x - 26)^2 + y^2 = 1600 \quad \text{(1)} \\
+\text{From } G \text{ to } D &= \sqrt{(x - 40)^2 + y^2} = 30 \\
+\Rightarrow (x - 40)^2 + y^2 = 900 \quad \text{(2)}
+\end{align*}
+$$
+
+Subtracting (2) from (1):
+
+$$
+(x - 26)^2 - (x - 40)^2 = 700
+$$
+
+Expanding both squares:
+
+$$
+(x^2 - 52x + 676) - (x^2 - 80x + 1600) = 700 \\
+\Rightarrow 28x - 924 = 700 \Rightarrow 28x = 1624 \Rightarrow x = 58
+$$
+
+Substitute $ x = 58 $ into (2):
+
+$$
+(58 - 40)^2 + y^2 = 900 \Rightarrow 18^2 + y^2 = 900 \Rightarrow y^2 = 576 \Rightarrow y = \pm 24
+$$
+
+So, $ G = (58, 24) $ or $ (58, -24) $. Since area is absolute, the sign of $ y $ does not affect the result.
+
+---
+
+### Step 3: Compute Area of Triangle $ \triangle BGE $
+
+We now have:
+
+- $ B = (18, 0) $
+- $ G = (58, 24) $
+- $ E = (57, 0) $
+
+We can use the **shoelace formula**:
+
+$$
+\text{Area} = \frac{1}{2} \left| x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2) \right|
+$$
+
+Substituting:
+
+$$
+\text{Area} = \frac{1}{2} \left| 18(24 - 0) + 58(0 - 0) + 57(0 - 24) \right| \\
+= \frac{1}{2} \left| 432 + 0 - 1368 \right| = \frac{1}{2} \left| -936 \right| = \frac{1}{2} \cdot 936 = 468
+$$
+
+---
+
+### Final Answer
+
+$$
+\boxed{468}
+$$

@@ -1,0 +1,96 @@
+=== PROMPT ===
+Six points $A, B, C, D, E$ and $F$ lie in a straight line in that order. Suppose that $G$ is a point not on the line and that $AC = 26$, $BD = 22$, $CE = 31$, $DF = 33$, $AF = 73$, $CG = 40$, and $DG = 30$. Find the area of $\triangle BGE$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (16993 tokens, 291.2s) ===
+
+
+The problem asks for the area of triangle $BGE$ given the positions of six points $A, B, C, D, E, F$ on a line in that order and distances between specific pairs of points and a point $G$ to two of the points $C$ and $D$.
+
+Let's place the line on the x-axis. Let the coordinates of the points be $x_A, x_B, x_C, x_D, x_E, x_F$. We can set $x_A = 0$ without loss of generality.
+Based on the given lengths and the order of points:
+1.  $x_A = 0$.
+2.  $AC = 26 \implies x_C - x_A = 26 \implies x_C = 26$.
+3.  $AF = 73 \implies x_F - x_A = 73 \implies x_F = 73$.
+4.  $DF = 33 \implies x_F - x_D = 33 \implies x_D = 73 - 33 = 40$.
+5.  $CE = 31 \implies x_E - x_C = 31 \implies x_E = 26 + 31 = 57$.
+6.  $BD = 22 \implies x_D - x_B = 22 \implies x_B = 40 - 22 = 18$.
+
+Let's verify the order $A, B, C, D, E, F$ with the calculated coordinates:
+$0 (A), 18 (B), 26 (C), 40 (D), 57 (E), 73 (F)$.
+Since $0 < 18 < 26 < 40 < 57 < 73$, the order is consistent.
+
+The points $G$ forms a triangle $BGE$ with vertices $B$ and $E$ on the x-axis. The base of the triangle is the segment $BE$.
+Length of base $BE = |x_E - x_B| = 57 - 18 = 39$.
+Let $G$ have coordinates $(x_G, y_G)$. Since $G$ is not on the line, $y_G \neq 0$.
+The height of the triangle with respect to the base $BE$ is $|y_G|$.
+We are given distances from $G$ to $C$ and $D$:
+$CG = 40 \implies (x_G - x_C)^2 + y_G^2 = 40^2 = 1600$.
+$DG = 30 \implies (x_G - x_D)^2 + y_G^2 = 30^2 = 900$.
+
+Substituting $x_C = 26$ and $x_D = 40$:
+1.  $(x_G - 26)^2 + y_G^2 = 1600$
+2.  $(x_G - 40)^2 + y_G^2 = 900$
+
+Subtracting equation (2) from equation (1) to eliminate $y_G^2$:
+$(x_G - 26)^2 - (x_G - 40)^2 = 1600 - 900$
+Let $x = x_G$.
+$(x - 26)^2 - (x - 40)^2 = 700$
+$(x^2 - 52x + 676) - (x^2 - 80x + 1600) = 700$
+$-52x + 676 + 80x - 1600 = 700$
+$28x - 924 = 700$
+$28x = 1624$
+$x = \frac{1624}{28} = 58$
+
+So $x_G = 58$.
+Substitute $x_G$ back into equation (1) to find $y_G$:
+$(58 - 26)^2 + y_G^2 = 1600$
+$32^2 + y_G^2 = 1600$
+$1024 + y_G^2 = 1600$
+$y_G^2 = 1600 - 1024 = 576$
+$y_G = \sqrt{576} = 24$ (since we need height, we take the positive value).
+So the height $h = 24$.
+
+The area of triangle $BGE$ is:
+Area $= \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2} \times 39 \times 24 = 39 \times 12 = 468$.
+
+```python
+import math
+
+# Coordinates of points on the line
+x_A = 0
+x_C = 26
+x_F = 73
+x_D = x_F - 33
+x_E = x_C + 31
+x_B = x_D - 22
+
+# Coordinates of G
+# Equations:
+# (x_G - x_C)^2 + y_G^2 = 40^2
+# (x_G - x_D)^2 + y_G^2 = 30^2
+# Solving for x_G
+# (x_G - 26)^2 - (x_G - 40)^2 = 1600 - 900
+# (x_G - 26)^2 - (x_G - 40)^2 = 700
+# Let x = x_G
+# (x^2 - 52x + 676) - (x^2 - 80x + 1600) = 700
+# 28x - 924 = 700
+# 28x = 1624
+# x = 58
+x_G = 58
+
+# Solve for y_G
+# y_G^2 = 1600 - (58 - 26)^2
+# y_G^2 = 1600 - 32^2 = 1600 - 1024 = 576
+y_G = math.sqrt(576)
+
+# Base BE
+base = x_E - x_B
+# 57 - 18 = 39
+base = 39
+
+# Area
+area = 0.5 * base * y_G
+
+print("ANSWER:", int(area))
+```

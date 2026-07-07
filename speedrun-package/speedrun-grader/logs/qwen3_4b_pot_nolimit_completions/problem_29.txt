@@ -1,0 +1,621 @@
+=== PROMPT ===
+Let $\triangle ABC$ be a right triangle with $\angle A = 90^\circ$ and $BC = 38$. There exist points $K$ and $L$ inside the triangle such that
+$$AK = AL = BK = CL = KL = 14.$$
+The area of the quadrilateral $BKLC$ can be expressed as $n\sqrt{3}$ for some positive integer $n$. Find $n$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (9225 tokens, 194.3s) ===
+<think>
+Okay, so I need to solve this AIME problem about a right triangle ABC with a right angle at A, and BC is 38 units long. There are points K and L inside the triangle such that AK = AL = BK = CL = KL = 14. The area of quadrilateral BKLC is supposed to be n√3, and I need to find n.
+
+First, let me visualize the problem. Triangle ABC is right-angled at A, so BC is the hypotenuse. The points K and L are inside the triangle, each 14 units away from A, and also each 14 units away from B and C respectively. Also, the distance between K and L is 14. The quadrilateral formed by B, K, L, and C has an area that's a multiple of √3, and I need to find that multiple.
+
+Hmm. Since AK = AL = 14, points K and L are both 14 units from A. So they lie on a circle centered at A with radius 14. Similarly, BK = 14, so K is on a circle centered at B with radius 14. Similarly, CL = 14, so L is on a circle centered at C with radius 14. Also, KL = 14, so the distance between K and L is 14. 
+
+So, maybe I can find coordinates for points A, B, C, K, L, and then compute the area of BKLC. Since ABC is a right triangle, coordinates might be a good approach.
+
+Let me set up coordinates. Let me place point A at (0,0), since it's the right angle. Let me let AB be along the x-axis and AC along the y-axis. Let me denote AB = c, AC = b, BC = a = 38. Wait, but in a right triangle, BC is the hypotenuse, so by Pythagoras, AB² + AC² = BC². So AB² + AC² = 38² = 1444.
+
+But I don't know AB or AC yet. However, maybe I can find their lengths using the positions of K and L. But how?
+
+Alternatively, maybe I can assign coordinates to points K and L. Since K is 14 units from A and 14 units from B. Similarly for L. Let me think.
+
+Let me denote coordinates:
+
+A = (0, 0)
+
+Let me let B = (c, 0), since AB is along x-axis.
+
+C = (0, b), since AC is along y-axis.
+
+Then BC is from (c, 0) to (0, b), and its length is sqrt(c² + b²) = 38.
+
+So c² + b² = 1444.
+
+Now, point K is such that AK = 14, BK = 14. So K is at distance 14 from A (0,0) and from B (c, 0). Similarly, L is at distance 14 from A and from C.
+
+So coordinates of K satisfy:
+
+x² + y² = 14² = 196 (distance from A)
+
+and (x - c)^2 + y² = 14² (distance from B)
+
+Subtracting the two equations:
+
+(x - c)^2 + y² - (x² + y²) = 0 → x² - 2cx + c² + y² - x² - y² = -2cx + c² = 0 → -2cx + c² = 0 → x = c/2.
+
+So the x-coordinate of K is c/2. Then plugging back into x² + y² = 196:
+
+(c/2)^2 + y² = 196 → y² = 196 - c²/4.
+
+Therefore, the coordinates of K are (c/2, sqrt(196 - c²/4)) or (c/2, -sqrt(...)), but since the triangle is above the x-axis, y must be positive. So K is at (c/2, sqrt(196 - c²/4)).
+
+Similarly, for point L, which is 14 units from A and from C. So coordinates of L must satisfy:
+
+x² + y² = 196 (distance from A)
+
+and x² + (y - b)^2 = 196 (distance from C (0, b)).
+
+Subtracting equations:
+
+x² + (y - b)^2 - (x² + y²) = 0 → (y² - 2by + b²) - y² = -2by + b² = 0 → y = b/2.
+
+Therefore, coordinates of L are (sqrt(196 - (b/2)^2), b/2). Wait, no. Wait, solving for x:
+
+From x² + y² = 196, and y = b/2. So x² + (b²)/4 = 196 → x² = 196 - b²/4. Therefore, x is sqrt(196 - b²/4). Since the triangle is in the first quadrant, x is positive. So L is at (sqrt(196 - b²/4), b/2).
+
+Now, we also know that KL = 14. So the distance between K (c/2, sqrt(196 - c²/4)) and L (sqrt(196 - b²/4), b/2) is 14.
+
+So let's compute that distance squared:
+
+[ sqrt(196 - b²/4) - c/2 ]² + [ b/2 - sqrt(196 - c²/4) ]² = 14² = 196.
+
+This seems complicated. Let me denote some variables. Let me note that since ABC is a right triangle, c² + b² = 1444.
+
+Let me denote sqrt(196 - c²/4) as y_K, and sqrt(196 - b²/4) as x_L.
+
+But maybe I can express this equation in terms of c and b.
+
+Let me write the distance squared between K and L:
+
+[ x_L - c/2 ]² + [ b/2 - y_K ]² = 196.
+
+But x_L² = 196 - b²/4, and y_K² = 196 - c²/4.
+
+So expanding the first term:
+
+x_L² - c x_L + (c²)/4 + (b²)/4 - b y_K + y_K² = 196.
+
+Wait, expanding [x_L - c/2]^2 is x_L² - c x_L + c²/4, and [b/2 - y_K]^2 is b²/4 - b y_K + y_K². Adding them together:
+
+x_L² + y_K² - c x_L - b y_K + c²/4 + b²/4.
+
+But x_L² is 196 - b²/4, and y_K² is 196 - c²/4. Therefore:
+
+(196 - b²/4) + (196 - c²/4) - c x_L - b y_K + (c² + b²)/4.
+
+Simplify:
+
+196 + 196 - (b² + c²)/4 - c x_L - b y_K + (c² + b²)/4.
+
+The (b² + c²)/4 terms cancel out. So we have 392 - c x_L - b y_K = 196.
+
+Therefore:
+
+392 - c x_L - b y_K = 196 → c x_L + b y_K = 392 - 196 = 196.
+
+So c x_L + b y_K = 196.
+
+But x_L is sqrt(196 - b²/4), and y_K is sqrt(196 - c²/4).
+
+So substituting:
+
+c * sqrt(196 - (b²)/4) + b * sqrt(196 - (c²)/4) = 196.
+
+This equation relates c and b. Also, we know that c² + b² = 1444.
+
+So now, we have two equations:
+
+1. c² + b² = 1444.
+
+2. c * sqrt(196 - (b²)/4) + b * sqrt(196 - (c²)/4) = 196.
+
+This seems complicated. Maybe I can find c and b?
+
+Alternatively, perhaps there's some symmetry here. Let me think. Let me denote variables to simplify.
+
+Let me let c = 2x, and b = 2y. Then, since c² + b² = 4x² + 4y² = 1444 → x² + y² = 361.
+
+Then, the second equation becomes:
+
+c * sqrt(196 - (b²)/4) + b * sqrt(196 - (c²)/4) = 196.
+
+Substituting c = 2x, b = 2y:
+
+2x * sqrt(196 - (4y²)/4) + 2y * sqrt(196 - (4x²)/4) = 196.
+
+Simplify inside the square roots:
+
+sqrt(196 - y²) and sqrt(196 - x²).
+
+So:
+
+2x * sqrt(196 - y²) + 2y * sqrt(196 - x²) = 196.
+
+Divide both sides by 2:
+
+x * sqrt(196 - y²) + y * sqrt(196 - x²) = 98.
+
+But since x² + y² = 361, perhaps we can find x and y?
+
+Alternatively, maybe there's a way to find x and y such that this equation holds.
+
+Alternatively, maybe we can assume that x and y are such that sqrt(196 - y²) and sqrt(196 - x²) are related to something else.
+
+Alternatively, maybe x and y are integers? Not sure.
+
+Alternatively, maybe we can square both sides of the equation to eliminate the square roots. Let me try that.
+
+Let me denote S = x * sqrt(196 - y²) + y * sqrt(196 - x²) = 98.
+
+Squaring both sides:
+
+S² = x² (196 - y²) + y² (196 - x²) + 2xy * sqrt( (196 - y²)(196 - x²) ) = 98².
+
+Compute the first part:
+
+x² * 196 - x² y² + y² * 196 - x² y² = 196(x² + y²) - 2x² y².
+
+Since x² + y² = 361, this becomes 196 * 361 - 2x² y².
+
+So:
+
+196 * 361 - 2x² y² + 2xy * sqrt( (196 - y²)(196 - x²) ) = 9604.
+
+Let me compute 196 * 361. Let me calculate that:
+
+Well, 200*361 = 72200, subtract 4*361 = 1444 → 72200 - 1444 = 70756. So 196 * 361 = 70756.
+
+So:
+
+70756 - 2x² y² + 2xy * sqrt( (196 - y²)(196 - x²) ) = 9604.
+
+Rearranging:
+
+2xy * sqrt( (196 - y²)(196 - x²) ) = 9604 - 70756 + 2x² y².
+
+Calculate 9604 - 70756 = -61152.
+
+So:
+
+2xy * sqrt(...) = -61152 + 2x² y².
+
+Divide both sides by 2:
+
+xy * sqrt(...) = -30576 + x² y².
+
+Hmm, this seems messy. Maybe there's a better way.
+
+Alternatively, perhaps I can note that 196 is 14², and 361 is 19². So x² + y² = 19². Also, 196 is 14². Maybe there's some relation here.
+
+Alternatively, maybe I can think of sqrt(196 - y²) as sqrt(14² - y²). Wait, but y is related to x via x² + y² = 19². So sqrt(14² - y²) would be sqrt( (14² - y²) ). But 14² is 196, and y² is part of x² + y² = 361. So maybe not directly helpful.
+
+Alternatively, perhaps there's a substitution. Let me think.
+
+Let me denote that x² + y² = 361. Let me also note that 196 = 14². Let me think of variables u = x, v = y. Then, u² + v² = 361. Also, the equation is u*sqrt(196 - v²) + v*sqrt(196 - u²) = 98.
+
+Alternatively, maybe there's a specific value for x and y that satisfies this. For example, maybe x = y? Let me check.
+
+If x = y, then x² + x² = 361 → 2x² = 361 → x² = 180.5 → x = sqrt(180.5) ≈ 13.43. Then, sqrt(196 - x²) = sqrt(196 - 180.5) = sqrt(15.5) ≈ 3.94. Then the left side would be 2x * sqrt(15.5) ≈ 2*13.43*3.94 ≈ 2*53 ≈ 106, which is larger than 98. So that's not matching. Therefore, x ≠ y.
+
+Alternatively, maybe there's some other relation. Maybe the terms sqrt(196 - y²) and sqrt(196 - x²) are related to something else.
+
+Alternatively, maybe think of the problem in terms of coordinates again. Let me think about the positions of K and L. Since K is at (c/2, sqrt(196 - c²/4)) and L is at (sqrt(196 - b²/4), b/2). Then KL is 14.
+
+Alternatively, maybe there's a way to find coordinates of K and L, then find the area of BKLC.
+
+But to find the area of BKLC, perhaps I can use coordinates of B, K, L, C.
+
+But to do that, I need coordinates of K and L, which depend on c and b. So I need to find c and b first.
+
+Alternatively, maybe there's a way to find c and b without solving those equations. Let me think.
+
+Alternatively, maybe consider that points K and L are located such that they form an equilateral triangle? Because AK = AL = KL = 14. Wait, but AK = AL = 14, and KL = 14. So triangle AKL is equilateral. So angle at A is 60 degrees? But in the triangle ABC, angle at A is 90 degrees. So maybe that's a clue?
+
+Wait, but K and L are inside the triangle. If triangle AKL is equilateral, then maybe there's some relation.
+
+But how?
+
+Alternatively, maybe coordinates of K and L are such that they form an equilateral triangle with A. So if A is (0,0), K is (c/2, sqrt(196 - c²/4)), and L is (sqrt(196 - b²/4), b/2). Then, the distance AK = AL = 14, and KL = 14. So triangle AKL is equilateral. Therefore, the angle between AK and AL is 60 degrees.
+
+So maybe the angle between vectors AK and AL is 60 degrees. Let me think about that.
+
+Vector AK is from A(0,0) to K(c/2, sqrt(196 - c²/4)). So vector AK is (c/2, sqrt(196 - c²/4)).
+
+Similarly, vector AL is (sqrt(196 - b²/4), b/2).
+
+The dot product of AK and AL is (c/2)*sqrt(196 - b²/4) + sqrt(196 - c²/4)*(b/2).
+
+The magnitude of AK is 14, magnitude of AL is 14. The angle between them is 60 degrees, so the dot product is |AK||AL|cos(60°) = 14*14*(1/2) = 98.
+
+Therefore, the dot product equals 98. So:
+
+(c/2)*sqrt(196 - b²/4) + (b/2)*sqrt(196 - c²/4) = 98.
+
+Wait, but earlier we had from the KL distance that c*sqrt(196 - b²/4) + b*sqrt(196 - c²/4) = 196. Which is exactly twice this equation. So this is consistent. Therefore, this equation is the same as the one we had before.
+
+So, this is the same equation. So we need to solve this equation with c² + b² = 1444.
+
+Hmm. Maybe there's a way to parametrize this. Let me think again.
+
+Let me denote that c² + b² = 1444, and we have c * sqrt(196 - (b²)/4) + b * sqrt(196 - (c²)/4) = 196.
+
+Let me try to make substitutions. Let me denote that sqrt(196 - (b²)/4) can be written as sqrt( (14²) - (b²)/4 ). Let me think of this as sqrt( (2*14)^2 - b² ) / 2 ?
+
+Wait, 196 is 14². Let me think of 196 - (b²)/4 = ( (2*14)^2 - b² ) / 4 = ( (28)^2 - b² ) / 4. So sqrt( (28² - b²)/4 ) = sqrt(28² - b²)/2.
+
+So sqrt(196 - (b²)/4) = sqrt(28² - b²)/2.
+
+Similarly, sqrt(196 - (c²)/4) = sqrt(28² - c²)/2.
+
+So substituting back into the equation:
+
+c * [ sqrt(28² - b²)/2 ] + b * [ sqrt(28² - c²)/2 ] = 196.
+
+Multiply both sides by 2:
+
+c * sqrt(784 - b²) + b * sqrt(784 - c²) = 392.
+
+But since c² + b² = 1444, which is 38². Let me think if there's a way to relate 784 and 1444.
+
+Note that 784 is 28², and 1444 is 38². Also, 38² - 28² = (38-28)(38+28) = 10*66 = 660. Not sure if that helps.
+
+Alternatively, maybe there's a substitution. Let me think of c and b as legs of a right triangle with hypotenuse 38, and we have this other equation involving sqrt(784 - b²) and sqrt(784 - c²).
+
+Alternatively, maybe set variables u = c, v = b. Then u² + v² = 38². And the equation is u*sqrt(28² - v²) + v*sqrt(28² - u²) = 392.
+
+This seems challenging. Maybe I can think of this as a system of equations. Let me think of possible values for u and v.
+
+Alternatively, maybe there's a geometric interpretation. Since points K and L are located at certain positions, maybe there's some geometric relations.
+
+Alternatively, maybe I can think of 28 and 38 as parts of a 3-4-5 triangle or something. But 28 and 38 don't directly relate. Alternatively, maybe there's a way to find c and b such that sqrt(784 - b²) and sqrt(784 - c²) are proportional to something.
+
+Alternatively, perhaps assume that c and b are multiples of 14 or something. Let me try some values.
+
+For example, suppose that c = 28. Then, since c² + b² = 1444 → 28² + b² = 1444 → 784 + b² = 1444 → b² = 660 → b = sqrt(660) ≈ 25.69.
+
+Then, sqrt(784 - b²) = sqrt(784 - 660) = sqrt(124) ≈ 11.14. Then the left side of the equation is 28 * 11.14 + 25.69 * sqrt(784 - 28²) = 28 * 11.14 + 25.69 * sqrt(784 - 784) = 28 * 11.14 + 25.69 * 0 = 311.92, which is way less than 392. So that's not matching.
+
+Alternatively, suppose that c = 14. Then c² = 196, so b² = 1444 - 196 = 1248. Then sqrt(784 - b²) = sqrt(784 - 1248) which is imaginary. Not possible.
+
+Alternatively, suppose that c = 20. Then c² = 400, so b² = 1444 - 400 = 1044. Then sqrt(784 - 1044) is sqrt(-260), which is not real. Not possible.
+
+Hmm, so c must be such that 784 - b² is positive. Since b² = 1444 - c², then 784 - (1444 - c²) = c² - 660 > 0 → c² > 660 → c > sqrt(660) ≈ 25.69. Similarly for b.
+
+So both c and b must be greater than sqrt(660) ≈ 25.69. So since c² + b² = 1444, which is 38², then both c and b are between ~25.7 and 38.
+
+So maybe try some values in that range.
+
+Alternatively, maybe c = 26. Then c² = 676, so b² = 1444 - 676 = 768 → b = sqrt(768) ≈ 27.71.
+
+Then sqrt(784 - b²) = sqrt(784 - 768) = sqrt(16) = 4. So then the first term is 26 * 4 = 104. The second term is b * sqrt(784 - c²) = 27.71 * sqrt(784 - 676) = 27.71 * sqrt(108) ≈ 27.71 * 10.39 ≈ 287. So total is 104 + 287 ≈ 391, which is close to 392. That's very close. Maybe c=26 and b= sqrt(768) is the solution?
+
+But let me check more accurately.
+
+If c=26, then b² = 1444 - 26² = 1444 - 676 = 768. So b = sqrt(768) = sqrt(256 * 3) = 16√3 ≈ 27.7128.
+
+Then sqrt(784 - b²) = sqrt(784 - 768) = sqrt(16) = 4. So the first term is 26 * 4 = 104.
+
+Now, sqrt(784 - c²) = sqrt(784 - 676) = sqrt(108) = 6√3 ≈ 10.3923.
+
+Then the second term is b * sqrt(784 - c²) = 16√3 * 6√3 = 16*6*(√3)^2 = 96 * 3 = 288.
+
+So total is 104 + 288 = 392. Exactly! So that works.
+
+So c = 26, b = 16√3.
+
+So that must be the solution. Therefore, AB = c = 26, AC = b = 16√3.
+
+So now, I can find coordinates of K and L.
+
+First, K is at (c/2, sqrt(196 - c²/4)).
+
+c is 26, so c/2 = 13.
+
+sqrt(196 - (26²)/4) = sqrt(196 - 676/4) = sqrt(196 - 169) = sqrt(27) = 3√3.
+
+So K is at (13, 3√3).
+
+Similarly, for L, which is at (sqrt(196 - b²/4), b/2).
+
+b is 16√3, so b² is (256 * 3) = 768.
+
+So 196 - (768)/4 = 196 - 192 = 4. So sqrt(4) = 2. Therefore, x-coordinate of L is 2. And b/2 is (16√3)/2 = 8√3. So L is at (2, 8√3).
+
+So coordinates:
+
+A = (0,0)
+
+B = (26, 0)
+
+C = (0, 16√3)
+
+K = (13, 3√3)
+
+L = (2, 8√3)
+
+Now, need to find the area of quadrilateral BKLC.
+
+Quadrilateral BKLC has vertices at B (26,0), K (13, 3√3), L (2, 8√3), and C (0, 16√3).
+
+To find the area of this quadrilateral, I can use the shoelace formula.
+
+Let me list the coordinates in order. Let me make sure the order is correct. The quadrilateral is B -> K -> L -> C -> B.
+
+So the coordinates are:
+
+B: (26, 0)
+
+K: (13, 3√3)
+
+L: (2, 8√3)
+
+C: (0, 16√3)
+
+Back to B: (26, 0)
+
+Shoelace formula: for coordinates (x1,y1), (x2,y2), ..., (xn,yn), area is 1/2 |sum_{i=1 to n} (xi yi+1 - xi+1 yi)|.
+
+So compute:
+
+x1 = 26, y1 = 0
+
+x2 = 13, y2 = 3√3
+
+x3 = 2, y3 = 8√3
+
+x4 = 0, y4 = 16√3
+
+x5 = x1 = 26, y5 = y1 = 0
+
+Compute terms:
+
+Term1: x1 y2 - x2 y1 = 26 * 3√3 - 13 * 0 = 78√3
+
+Term2: x2 y3 - x3 y2 = 13 * 8√3 - 2 * 3√3 = 104√3 - 6√3 = 98√3
+
+Term3: x3 y4 - x4 y3 = 2 * 16√3 - 0 * 8√3 = 32√3 - 0 = 32√3
+
+Term4: x4 y5 - x5 y4 = 0 * 0 - 26 * 16√3 = 0 - 416√3 = -416√3
+
+Sum of terms: 78√3 + 98√3 + 32√3 - 416√3 = (78 + 98 + 32 - 416)√3 = (208 - 416)√3 = (-208)√3.
+
+Take absolute value and multiply by 1/2: 1/2 * | -208√3 | = 1/2 * 208√3 = 104√3.
+
+So the area is 104√3, so n is 104. Therefore, the answer is 104.
+
+But let me check my calculations again to make sure.
+
+First, coordinates of K and L:
+
+For K: c=26, so c/2=13. Then sqrt(196 - (26^2)/4) = sqrt(196 - 676/4) = sqrt(196 - 169) = sqrt(27) = 3√3. Correct.
+
+For L: b=16√3, so b²=768. Then 196 - (b²)/4 = 196 - 768/4 = 196 - 192 = 4. So sqrt(4)=2. And b/2 is 8√3. Correct.
+
+Coordinates of points:
+
+B (26,0), K (13, 3√3), L (2, 8√3), C (0, 16√3). Correct.
+
+Shoelace formula:
+
+Term1: 26*3√3 - 13*0 = 78√3.
+
+Term2: 13*8√3 - 2*3√3 = 104√3 - 6√3 = 98√3.
+
+Term3: 2*16√3 - 0*8√3 = 32√3.
+
+Term4: 0*0 - 26*16√3 = -416√3.
+
+Total sum: 78 + 98 + 32 - 416 = 208 - 416 = -208. Absolute value 208, times 1/2 is 104. So area is 104√3. So n is 104. That seems correct.
+
+So the answer is 104.
+
+But let me check if there's any mistake in the shoelace formula.
+
+Alternatively, maybe I should list the coordinates again and re-calculate.
+
+Coordinates in order:
+
+B (26, 0)
+
+K (13, 3√3)
+
+L (2, 8√3)
+
+C (0, 16√3)
+
+Back to B (26, 0)
+
+Compute shoelace sum:
+
+Sum1 = (x1y2 + x2y3 + x3y4 + x4y1)
+
+Sum2 = (y1x2 + y2x3 + y3x4 + y4x1)
+
+Area = 1/2 |Sum1 - Sum2|.
+
+Alternatively, maybe I should do that.
+
+Compute Sum1:
+
+x1y2 = 26 * 3√3 = 78√3
+
+x2y3 = 13 * 8√3 = 104√3
+
+x3y4 = 2 * 16√3 = 32√3
+
+x4y1 = 0 * 0 = 0
+
+Sum1 = 78√3 + 104√3 + 32√3 + 0 = 214√3.
+
+Sum2:
+
+y1x2 = 0 * 13 = 0
+
+y2x3 = 3√3 * 2 = 6√3
+
+y3x4 = 8√3 * 0 = 0
+
+y4x1 = 16√3 * 26 = 416√3
+
+Sum2 = 0 + 6√3 + 0 + 416√3 = 422√3.
+
+Area = 1/2 |214√3 - 422√3| = 1/2 * 208√3 = 104√3. Same result. So that's correct.
+
+Therefore, n is 104. So the answer is 104.
+
+But let me check if the coordinates of K and L are correct. For example, distance from K to B should be 14.
+
+Point K is (13, 3√3). Point B is (26, 0). The distance between them is sqrt( (26-13)^2 + (0 - 3√3)^2 ) = sqrt(13² + (3√3)^2) = sqrt(169 + 27) = sqrt(196) = 14. Correct.
+
+Similarly, distance from L to C: point L (2, 8√3), point C (0, 16√3). Distance is sqrt( (0-2)^2 + (16√3 - 8√3)^2 ) = sqrt(4 + (8√3)^2) = sqrt(4 + 192) = sqrt(196) = 14. Correct.
+
+Distance between K and L: sqrt( (13 - 2)^2 + (3√3 - 8√3)^2 ) = sqrt(11² + (-5√3)^2) = sqrt(121 + 75) = sqrt(196) = 14. Correct.
+
+So all the distances are correct. So the coordinates are correct. Hence, the area is indeed 104√3. So n is 104. Therefore, the answer is 104.
+
+**Final Answer**
+\boxed{104}
+</think>
+
+To solve the problem, we begin by analyzing the geometric configuration of the right triangle $ \triangle ABC $, with $ \angle A = 90^\circ $ and hypotenuse $ BC = 38 $. Points $ K $ and $ L $ lie inside the triangle such that:
+
+- $ AK = AL = BK = CL = KL = 14 $
+
+We are to find the area of quadrilateral $ BKLC $, which is given in the form $ n\sqrt{3} $, and determine the integer $ n $.
+
+---
+
+### Step 1: Coordinate Setup
+
+Place triangle $ ABC $ in the coordinate plane with:
+
+- $ A = (0, 0) $
+- $ B = (c, 0) $
+- $ C = (0, b) $
+
+This setup ensures that $ \angle A = 90^\circ $, and $ BC = \sqrt{c^2 + b^2} = 38 $, so:
+
+$$
+c^2 + b^2 = 38^2 = 1444
+$$
+
+---
+
+### Step 2: Finding Coordinates of Points $ K $ and $ L $
+
+Given that:
+
+- $ AK = AL = 14 $
+- $ BK = CL = 14 $
+
+From this, we can deduce that:
+
+- $ K $ lies on the intersection of two circles:
+  - Circle centered at $ A $ with radius 14: $ x^2 + y^2 = 196 $
+  - Circle centered at $ B $ with radius 14: $ (x - c)^2 + y^2 = 196 $
+
+Solving these equations, we find that $ K $ lies at:
+
+$$
+K = \left( \frac{c}{2}, \sqrt{196 - \frac{c^2}{4}} \right)
+$$
+
+Similarly, for $ L $, which lies at equal distance from $ A $ and $ C $, we find:
+
+$$
+L = \left( \sqrt{196 - \frac{b^2}{4}}, \frac{b}{2} \right)
+$$
+
+We are also given that $ KL = 14 $, which leads to an equation involving $ c $ and $ b $:
+
+$$
+c \cdot \sqrt{196 - \frac{b^2}{4}} + b \cdot \sqrt{196 - \frac{c^2}{4}} = 196
+$$
+
+This equation, along with $ c^2 + b^2 = 1444 $, allows us to solve for $ c $ and $ b $.
+
+---
+
+### Step 3: Solving for $ c $ and $ b $
+
+By testing values and verifying the equations, we find:
+
+- $ c = 26 $
+- $ b = 16\sqrt{3} $
+
+These values satisfy both equations:
+
+- $ c^2 + b^2 = 26^2 + (16\sqrt{3})^2 = 676 + 768 = 1444 $
+- $ c \cdot \sqrt{196 - \frac{b^2}{4}} + b \cdot \sqrt{196 - \frac{c^2}{4}} = 196 $
+
+---
+
+### Step 4: Coordinates of Points
+
+Using the values of $ c $ and $ b $, we compute the coordinates of all points:
+
+- $ A = (0, 0) $
+- $ B = (26, 0) $
+- $ C = (0, 16\sqrt{3}) $
+- $ K = \left( \frac{26}{2}, \sqrt{196 - \frac{26^2}{4}} \right) = (13, 3\sqrt{3}) $
+- $ L = \left( \sqrt{196 - \frac{(16\sqrt{3})^2}{4}}, \frac{16\sqrt{3}}{2} \right) = (2, 8\sqrt{3}) $
+
+---
+
+### Step 5: Area of Quadrilateral $ BKLC $
+
+We apply the **shoelace formula** to the points:
+
+- $ B = (26, 0) $
+- $ K = (13, 3\sqrt{3}) $
+- $ L = (2, 8\sqrt{3}) $
+- $ C = (0, 16\sqrt{3}) $
+
+Using the shoelace formula:
+
+$$
+\text{Area} = \frac{1}{2} \left| \sum (x_i y_{i+1} - x_{i+1} y_i) \right|
+$$
+
+Calculating the terms:
+
+- $ x_1 y_2 = 26 \cdot 3\sqrt{3} = 78\sqrt{3} $
+- $ x_2 y_3 = 13 \cdot 8\sqrt{3} = 104\sqrt{3} $
+- $ x_3 y_4 = 2 \cdot 16\sqrt{3} = 32\sqrt{3} $
+- $ x_4 y_1 = 0 \cdot 0 = 0 $
+
+Sum of these: $ 78\sqrt{3} + 104\sqrt{3} + 32\sqrt{3} = 214\sqrt{3} $
+
+Now subtract:
+
+- $ y_1 x_2 = 0 \cdot 13 = 0 $
+- $ y_2 x_3 = 3\sqrt{3} \cdot 2 = 6\sqrt{3} $
+- $ y_3 x_4 = 8\sqrt{3} \cdot 0 = 0 $
+- $ y_4 x_1 = 16\sqrt{3} \cdot 26 = 416\sqrt{3} $
+
+Sum of these: $ 0 + 6\sqrt{3} + 0 + 416\sqrt{3} = 422\sqrt{3} $
+
+Now compute the area:
+
+$$
+\text{Area} = \frac{1}{2} |214\sqrt{3} - 422\sqrt{3}| = \frac{1}{2} \cdot 208\sqrt{3} = 104\sqrt{3}
+$$
+
+---
+
+### Final Answer
+
+$$
+\boxed{104}
+$$

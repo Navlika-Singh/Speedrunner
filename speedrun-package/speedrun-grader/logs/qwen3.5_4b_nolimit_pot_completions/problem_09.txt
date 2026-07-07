@@ -1,0 +1,51 @@
+=== PROMPT ===
+The parabola with equation $y = x^2 - 4$ is rotated $60^\circ$ counterclockwise around the origin. The unique point in the fourth quadrant where the original parabola and its image intersect has $y$-coordinate $\frac{a - \sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers, and $a$ and $c$ are relatively prime. Find $a + b + c$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (40765 tokens, 804.3s) ===
+
+
+The problem asks for the coordinates of the intersection point of the parabola $y = x^2 - 4$ and its image after a $60^\circ$ counterclockwise rotation around the origin, specifically the unique point in the fourth quadrant.
+
+Let $P(x, y)$ be a point on the intersection. For $P$ to be on the original parabola, it must satisfy $y = x^2 - 4$. For $P$ to be on the rotated parabola (the image of the original parabola under rotation by $60^\circ$), its pre-image $P_{pre}(X, Y)$ obtained by rotating $P$ by $-60^\circ$ must lie on the original parabola.
+
+The coordinates of the pre-image are:
+$$X = x \cos(-60^\circ) - y \sin(-60^\circ) = \frac{1}{2}x + \frac{\sqrt{3}}{2}y$$
+$$Y = x \sin(-60^\circ) + y \cos(-60^\circ) = -\frac{\sqrt{3}}{2}x + \frac{1}{2}y$$
+The condition that $P_{pre}$ is on the original parabola is $Y = X^2 - 4$. Substituting the expressions for $X$ and $Y$:
+$$\frac{y - \sqrt{3}x}{2} = \left( \frac{x + \sqrt{3}y}{2} \right)^2 - 4$$
+We also have $y = x^2 - 4$. Substituting $y$ in the equation:
+$$\frac{(x^2 - 4) - \sqrt{3}x}{2} = \frac{(x + \sqrt{3}(x^2 - 4))^2}{4} - 4$$
+Multiplying by 4 and simplifying leads to a quartic equation in $x$:
+$$3x^4 + 2\sqrt{3}x^3 - 25x^2 - 6\sqrt{3}x + 40 = 0$$
+Let $k = \sqrt{3}x$. Substituting $x = k/\sqrt{3}$ and multiplying by 3 to clear denominators, we obtain:
+$$k^4 + 2k^3 - 25k^2 - 18k + 120 = 0$$
+Factoring this polynomial, we get:
+$$(k^2 + 3k - 12)(k^2 - k - 10) = 0$$
+The roots for $k$ are found from these quadratic factors. We are looking for the unique point in the fourth quadrant, which implies $x > 0$ and $y < 0$. Since $x = k/\sqrt{3}$, we need $k > 0$. Also, $y = x^2 - 4 < 0$ implies $x^2 < 4$, so $x < 2$. This restricts $k = \sqrt{3}x$ to be in the interval $(0, 2\sqrt{3}) \approx (0, 3.46)$.
+
+The roots are:
+1. From $k^2 + 3k - 12 = 0$: $k = \frac{-3 \pm \sqrt{9 + 48}}{2} = \frac{-3 \pm \sqrt{57}}{2}$.
+   The positive root is $k_1 = \frac{\sqrt{57} - 3}{2}$. Since $\sqrt{57} \approx 7.55$, $k_1 \approx 2.275$. This is in the range $(0, 3.46)$.
+   The negative root $k_2 \approx -5.27$ gives $x < 0$.
+2. From $k^2 - k - 10 = 0$: $k = \frac{1 \pm \sqrt{1 + 40}}{2} = \frac{1 \pm \sqrt{41}}{2}$.
+   The positive root $k_3 = \frac{1 + \sqrt{41}}{2} \approx 3.7$. This is greater than $3.46$, so $x > 2$, giving $y > 0$ (1st quadrant).
+   The negative root gives $x < 0$.
+
+Thus, the unique root in the fourth quadrant corresponds to $k_1 = \frac{\sqrt{57} - 3}{2}$.
+The corresponding $y$-coordinate is given by $y = x^2 - 4$. Using the quadratic relation for $k_1$, $k_1^2 = 12 - 3k_1$, we have:
+$$y = \frac{k_1^2}{3} - 4 = \frac{12 - 3k_1}{3} - 4 = 4 - k_1 - 4 = -k_1$$
+Substituting $k_1$:
+$$y = -\frac{\sqrt{57} - 3}{2} = \frac{3 - \sqrt{57}}{2}$$
+This is in the form $\frac{a - \sqrt{b}}{c}$ with $a=3$, $b=57$, and $c=2$.
+We check the conditions: $a, b, c$ are positive integers; $a, c$ are relatively prime ($\gcd(3, 2) = 1$).
+The value we need to find is $a + b + c = 3 + 57 + 2 = 62$.
+
+```python
+# Calculate the sum a + b + c
+a = 3
+b = 57
+c = 2
+print("ANSWER:", a + b + c)
+```
+ANSWER: 62

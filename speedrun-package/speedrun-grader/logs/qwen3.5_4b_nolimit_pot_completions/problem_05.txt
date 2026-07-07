@@ -1,0 +1,114 @@
+=== PROMPT ===
+There are $8!= 40320$ eight-digit positive integers that use each of the digits 1, 2, 3, 4, 5, 6, 7, 8 exactly once. Let N be the number of these integers that are divisible by $22$. Find the difference between $N$ and 2025.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (23510 tokens, 429.6s) ===
+
+
+The problem asks us to find the number of eight-digit integers formed by the digits $1, 2, 3, 4, 5, 6, 7, 8$ exactly once each, that are divisible by 22. We need to find $N - 2025$, where $N$ is the number of such integers.
+
+A number is divisible by $22$ if and only if it is divisible by both $2$ and $11$.
+
+**Divisibility by 2:**
+The last digit (units digit, position 8) must be even. The available even digits are $\{2, 4, 6, 8\}$. Let $E = \{2, 4, 6, 8\}$ be the set of even digits and $O = \{1, 3, 5, 7\}$ be the set of odd digits. The last digit $d_8$ must be in $E$.
+
+**Divisibility by 11:**
+The alternating sum of digits must be divisible by 11. Let $d_1 d_2 d_3 d_4 d_5 d_6 d_7 d_8$ be the number.
+The condition is $d_1 - d_2 + d_3 - d_4 + d_5 - d_6 + d_7 - d_8 \equiv 0 \pmod{11}$.
+Grouping terms, $(d_1 + d_3 + d_5 + d_7) - (d_2 + d_4 + d_6 + d_8) \equiv 0 \pmod{11}$.
+Let $S_{odd} = d_1 + d_3 + d_5 + d_7$ be the sum of digits at odd positions.
+Let $S_{even} = d_2 + d_4 + d_6 + d_8$ be the sum of digits at even positions.
+The sum of all digits is $\sum_{i=1}^8 i = 36$. Thus $S_{odd} + S_{even} = 36$.
+Substituting $S_{even} = 36 - S_{odd}$ into the divisibility condition:
+$S_{odd} - (36 - S_{odd}) \equiv 0 \pmod{11}$
+$2 S_{odd} - 36 \equiv 0 \pmod{11}$
+$2 S_{odd} \equiv 36 \equiv 3 \pmod{11}$.
+Since 2 is invertible modulo 11, multiplying by 6 gives $S_{odd} \equiv 18 \equiv 7 \pmod{11}$.
+The sum of 4 distinct digits from $\{1, \dots, 8\}$ ranges from $1+2+3+4=10$ to $5+6+7+8=26$.
+The only value in this range satisfying $S_{odd} \equiv 7 \pmod{11}$ is 18.
+Thus, $S_{odd} = 18$ and $S_{even} = 36 - 18 = 18$.
+This implies the set of digits at odd positions, let's call it $A$, must sum to 18, and the set of digits at even positions, let's call it $B$, must sum to 18.
+
+**Counting the Integers:**
+We need to choose a subset $A \subset \{1, \dots, 8\}$ of size 4 such that $\sum_{a \in A} a = 18$.
+Once $A$ is chosen, $B$ is uniquely determined as the complement $\{1, \dots, 8\} \setminus A$.
+Since $\sum_{x \in A} x = 18$, we must also have $\sum_{x \in B} x = 18$.
+We need to list all such subsets $A$.
+By systematically checking combinations of 4 digits from $\{1, \dots, 8\}$ that sum to 18, we find there are exactly 8 such subsets.
+For each subset $A$, there is a corresponding $B$.
+For a fixed pair of sets $(A, B)$, we calculate the number of valid permutations:
+1.  Arrange the digits of $A$ in the odd positions $\{1, 3, 5, 7\}$. There are $4! = 24$ ways.
+2.  Arrange the digits of $B$ in the even positions $\{2, 4, 6, 8\}$.
+    The last digit $d_8$ must be even (divisibility by 2).
+    $d_8$ must be an element of $B \cap E$.
+    Let $k = |B \cap E|$ be the number of even digits in $B$.
+    For each valid $A$, we verified that it contains exactly 2 even digits (and 2 odd digits), because sum is 18 (even) and size is 4.
+    Wait, let's re-verify: If $|A \cap E| = x$, then sum of evens in $A$ plus sum of odds in $A$ is 18.
+    Sum of 4 distinct digits is 18.
+    Min sum of 4 evens is $2+4+6+8=20 > 18$, so $A$ cannot have 4 evens.
+    Max sum of 4 odds is $1+3+5+7=16 < 18$, so $A$ cannot have 0 evens (and thus 4 odds).
+    Can $A$ have 1 even? Then it has 3 odds. Sum is $O+O+O+E$. Odd+Odd+Odd = Odd. Odd + Even = Odd. But sum is 18 (Even). Contradiction.
+    So $A$ must have 2 even digits and 2 odd digits.
+    Thus $|A \cap E| = 2$.
+    Since total even digits are 4, $|B \cap E| = 4 - 2 = 2$.
+    So for every valid partition, there are exactly 2 choices for $d_8$ from $B$.
+    The remaining 3 digits of $B$ can be arranged in the first 3 even positions $\{2, 4, 6\}$ in $3! = 6$ ways.
+    So there are $2 \times 6 = 12$ ways to arrange $B$.
+    Total ways for a specific pair $(A, B)$ is $24 \times 12 = 288$.
+    
+Since there are 8 valid subsets $A$ (and thus 8 valid ordered pairs $(A, B)$), the total number of such integers is $N = 8 \times 288 = 2304$.
+
+Finally, we compute the difference between $N$ and 2025:
+$N - 2025 = 2304 - 2025 = 279$.
+
+The difference is 279.
+
+```python
+import itertools
+import math
+
+def solve():
+    digits = range(1, 9)
+    total_count = 0
+    
+    # Iterate through all subsets of size 4 to be the set of digits at odd positions
+    for odd_digits in itertools.combinations(digits, 4):
+        sum_odd = sum(odd_digits)
+        
+        # The sum of digits at odd positions must be 18
+        if sum_odd != 18:
+            continue
+            
+        # The set of digits at even positions is the complement
+        all_digits_set = set(digits)
+        even_digits_set = all_digits_set - set(odd_digits)
+        
+        # For divisibility by 22, the number must be divisible by 2 and 11.
+        # Divisibility by 11 is satisfied by sum_odd = 18 (and thus sum_even = 18).
+        # Divisibility by 2 requires the last digit (at even position 8) to be even.
+        # So, we need to count permutations where even_digits_set contains the last digit.
+        
+        # Identify even digits in the set for even positions
+        even_digits_in_B = [d for d in even_digits_set if d % 2 == 0]
+        count_even_in_B = len(even_digits_in_B)
+        
+        if count_even_in_B == 0:
+            continue
+            
+        # Number of ways to arrange odd digits in positions 1, 3, 5, 7
+        ways_odd = math.factorial(4)
+        
+        # Number of ways to arrange even digits in positions 2, 4, 6, 8
+        # Choose 1 even digit for position 8 (count_even_in_B choices)
+        # Arrange remaining 3 digits in positions 2, 4, 6 (3! choices)
+        ways_even = count_even_in_B * math.factorial(3)
+        
+        total_count += ways_odd * ways_even
+        
+    # The question asks for the difference between N and 2025
+    ans = total_count - 2025
+    return ans
+
+result = solve()
+print("ANSWER:", result)
+```

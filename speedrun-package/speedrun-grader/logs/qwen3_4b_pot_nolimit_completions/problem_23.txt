@@ -1,0 +1,494 @@
+=== PROMPT ===
+From an unlimited supply of $1$-cent coins, $10$-cent coins, and $25$-cent coins, Silas wants to find a collection of coins that has a total value of $N$ cents, where $N$ is a positive integer. He uses the so-called \textit{greedy algorithm}, successively choosing the coin of greatest value that does not cause the value of his collection to exceed $N$. For example, to get $42$ cents, Silas will choose a $25$-cent coin, then a $10$-cent coin, then $7$ $1$-cent coins. However, this collection of $9$ coins uses more coins than necessary to get a total of $42$ cents; indeed, choosing $4$ $10$-cent coins and $2$ $1$-cent coins achieves the same total with only $6$ coins.
+
+In general, the greedy algorithm \emph{succeeds} for a given $N$ if no other collection of $1$-cent, $10$-cent, and $25$-cent coins gives a total value of $N$ cents using strictly fewer coins than the collection given by the greedy algorithm. Find the number of values of $N$ between $1$ and $1000$ inclusive for which the greedy algorithm succeeds.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (8379 tokens, 171.2s) ===
+<think>
+Okay, I need to solve this problem where I have to find the number of values of N between 1 and 1000 inclusive for which the greedy algorithm succeeds. The greedy algorithm here means using the largest coins first (25, then 10, then 1) without exceeding N. The problem states that the greedy algorithm succeeds if there's no other combination of coins that makes the same total with fewer coins.
+
+First, I need to understand when the greedy algorithm fails. For example, in the given example of 42 cents, the greedy approach uses 1 quarter (25), 1 dime (10), and 7 pennies (total 9 coins), but there's a better way with 4 dimes and 2 pennies (6 coins). So, for N=42, the greedy algorithm doesn't succeed.
+
+So, the task is to find all N from 1 to 1000 where the greedy algorithm gives the minimal number of coins. The answer is the count of such N.
+
+To approach this, I need to determine for each N whether there exists a combination of coins that uses fewer coins than the greedy method. If not, then it's a success case.
+
+But how do I compute this efficiently?
+
+Let me think about the structure of the problem. The coins are 1, 10, 25. The greedy algorithm would take as many 25s as possible, then 10s, then 1s. So for a given N, the greedy count is:
+
+number_of_25 = N // 25
+remaining_after_25 = N % 25
+number_of_10 = remaining_after_25 // 10
+remaining_after_10 = remaining_after_25 % 10
+number_of_1 = remaining_after_10
+
+Total coins: number_of_25 + number_of_10 + number_of_1.
+
+But there might be other combinations where using fewer 25s and more 10s or 1s could result in a smaller total. For example, in the case of N=42, using 1 quarter (25) and then 1 dime (10) leaves 7 cents, which requires 7 pennies. Total coins 1+1+7=9. But if you use 4 dimes (40) and 2 pennies (2), that's 4+2=6 coins. So here, the greedy approach isn't optimal.
+
+So, the problem is to find all N where the greedy approach gives the minimal number of coins. So, for each N, check if there's a way to get N with fewer coins than the greedy count. If not, count it.
+
+But how do I check that for all N from 1 to 1000?
+
+An approach is to compute for each N the greedy count, then check if there exists another combination of coins (with different numbers of 25, 10, 1) that sum to N with a smaller total number of coins.
+
+But how to check that efficiently?
+
+Alternatively, perhaps there's a pattern or mathematical way to determine when the greedy algorithm is optimal.
+
+Let me think about the possible cases where the greedy algorithm might not be optimal.
+
+For example, when using a combination of 25s and 10s. For instance, if N is such that using one less 25 and replacing it with some 10s and 1s could result in fewer coins.
+
+But how?
+
+Let me think about the possible cases where the greedy algorithm fails. For example, in the case of N=42, the greedy approach uses 1 quarter, 1 dime, 7 pennies. But another way is 4 dimes and 2 pennies. So here, the problem is that 25 + 10 + 7*1 = 42, but 4*10 + 2*1 = 42. The total coins are 9 vs 6. So, the greedy approach is not optimal.
+
+Another example: Let's take N=25. Greedy would use 1 quarter (1 coin). Any other combination would be 2 dimes and 5 pennies (7 coins) or 1 dime and 15 pennies (16 coins), so greedy is optimal here.
+
+Another example: N=30. Greedy would take 1 quarter (25) and 1 nickel (but wait, there's no nickel. Oh, the coins are 1, 10, 25. So for 30, greedy would take 1 quarter (25) and 1 ten (10), total 2 coins. Alternatively, 3 tens (3 coins). So greedy is optimal here.
+
+But what about N=29? Greedy would take 1 quarter (25), then 4 pennies (total 5 coins). Alternatively, 2 tens (20) and 9 pennies (total 11 coins). Or 1 ten and 19 pennies (20 coins). So greedy is optimal here. So N=29 is a success case.
+
+Another example: N=35. Greedy would take 1 quarter (25) and 1 ten (10), total 2 coins. Alternatively, 3 tens and 5 pennies (8 coins). So greedy is optimal.
+
+But what about N= 25 + 10*2 = 45. Greedy would take 1 quarter, 2 dimes (total 3 coins). Alternatively, 4 dimes and 5 pennies (9 coins). So greedy is optimal.
+
+Wait, but what about N= 25*1 + 10*1 + 1*1 = 36. Greedy would take 1 quarter, 1 dime, 1 penny (total 3 coins). Alternatively, 3 dimes and 6 pennies (9 coins). So greedy is optimal.
+
+But maybe there's a case where using fewer quarters and more dimes and pennies gives a better total.
+
+Wait, let's think of N= 25 + 10*1 + 1*1 = 36. But what if N is 25 + 10*0 + 1* something. For example, N= 25 + 5 = 30. Greedy would take 1 quarter and 1 ten (2 coins). But if you take 3 tens (3 coins), which is worse. So greedy is better.
+
+But maybe there's a case where using 2 quarters is better than 1 quarter and some dimes. For example, N= 50. Greedy would take 2 quarters (2 coins). Any other way? 5 dimes (5 coins). So greedy is better.
+
+But what about N= 30. Greedy is 1 quarter and 1 dime (2 coins). But 3 dimes would be 3 coins. So greedy is better.
+
+Hmm. So when does the greedy algorithm fail?
+
+Looking back at the example given, N=42. The problem is that when you take 1 quarter, then 1 dime, you have 7 pennies. But 4 dimes and 2 pennies is better. So here, using more dimes and fewer quarters.
+
+But why is that better? Because 4 dimes (40) + 2 pennies (2) = 42. So, the total coins are 4 + 2 = 6. Whereas the greedy approach is 1 + 1 +7 = 9. So, the key is that replacing a quarter and a dime with 4 dimes and 2 pennies gives a better count.
+
+But how can we find such cases?
+
+Another example: Let's think of N= 25 + 10 + 10 = 45. Greedy would take 1 quarter and 2 dimes (3 coins). But 4 dimes and 5 pennies would be 9 coins. So greedy is better.
+
+Wait, but maybe there's another case. Let's think of N= 25 + 10*2 + 1* something. For example, N= 25 + 10*2 = 45. Greedy is 1 quarter and 2 dimes (3 coins). Alternatively, 4 dimes and 5 pennies (9 coins). So greedy is better.
+
+But what about N= 25 + 10*1 + 5*1 = 40. Greedy would take 1 quarter, 1 dime, and 5 pennies (total 7 coins). Alternatively, 4 dimes (4 coins) and 0 pennies. So that's better. Wait, 4 dimes is 40. So that's 4 coins. So here, the greedy algorithm would take 1 quarter (25), then 1 dime (10) and 5 pennies (total 7 coins). But the optimal is 4 dimes. So here, the greedy algorithm fails. So N=40 would be a case where the greedy algorithm doesn't succeed. Wait, but wait, 40 is 4 dimes. So the greedy algorithm would take 1 quarter (25) and then 15 cents. Then, 1 dime (10) and 5 pennies. So total coins 1+1+5=7. But 4 dimes is 4 coins. So the greedy algorithm is not optimal here. Therefore, N=40 would be a case where the greedy algorithm fails.
+
+But why didn't the problem mention this? Because the problem says that the example is N=42. So perhaps there are multiple such cases.
+
+So, the problem is to find all N between 1 and 1000 where the greedy algorithm gives the minimal number of coins.
+
+So, the approach would be for each N from 1 to 1000, compute the greedy count, then check if there exists another combination of coins (with different numbers of 25, 10, 1) that sum to N with a smaller number of coins. If not, count it.
+
+But how do I check this for each N efficiently?
+
+Let me think about the possible ways to find if there's a better combination.
+
+The greedy algorithm uses as many 25s as possible, then 10s, then 1s. So, for a given N, the greedy count is:
+
+g = (N // 25) + ((N % 25) // 10) + (N % 10)
+
+But there might be other combinations. For example, perhaps using one fewer 25 and then more 10s and 1s. Let's think about that.
+
+Suppose we take k quarters, then m dimes, then p pennies. The total is 25k + 10m + p = N. The number of coins is k + m + p.
+
+But the greedy approach uses k = floor(N / 25), then m = floor( (N mod 25) / 10 ), then p = N mod 10.
+
+But perhaps there's another combination where k is less than the greedy k. For example, in the case of N=40, the greedy k is 1 (25), then m is 1 (10), then p=5. But another combination is k=0, m=4, p=0. Which gives 0+4+0=4 coins, which is better.
+
+So, the question is: for each N, is there a way to choose k, m, p such that 25k + 10m + p = N, with k + m + p < greedy count?
+
+So, how can I check this for each N?
+
+Alternatively, perhaps there's a pattern for when the greedy algorithm fails. Let's think about the possible cases where the greedy algorithm could fail.
+
+The key is that when there is a way to replace some combination of coins with a different combination that uses fewer coins.
+
+For example, in the case of N=40, the greedy approach uses 1 quarter, 1 dime, and 5 pennies (total 7 coins), but 4 dimes is better (4 coins). So the problem is that the greedy approach uses a quarter and a dime, but there's a better way with more dimes.
+
+Another example: N= 25 + 10*1 + 5 = 40. But if we take 0 quarters, 4 dimes, 0 pennies. That's better.
+
+Another case: N= 25*1 + 10*0 + 5*1 = 30. Greedy would take 1 quarter and 5 pennies (total 6 coins). But 3 dimes (3 coins) is better. So here, the greedy algorithm would fail for N=30.
+
+Wait, but wait. Let me check. For N=30, the greedy approach is 1 quarter (25) and 5 pennies (total 6 coins). But 3 dimes (3 coins) is better. So N=30 is a case where the greedy algorithm fails. But according to the problem's example, N=42 is such a case. So, this suggests that there are multiple N where the greedy algorithm fails.
+
+Therefore, the problem is to find all N between 1 and 1000 where the greedy algorithm gives the minimal number of coins.
+
+So, how can I compute this?
+
+An approach is to generate for each N the greedy count, and then check if there exists another combination of coins that gives the same N with fewer coins. If not, count it.
+
+But how to check that efficiently?
+
+Let me think about the possible ways that the greedy algorithm could be suboptimal.
+
+The main cases where the greedy algorithm fails are when there's a way to replace a certain number of coins with a different combination that uses fewer coins.
+
+For example, in the case of N=30, the greedy approach uses 1 quarter and 5 pennies (total 6 coins). But 3 dimes is better (3 coins). So, the problem here is that the greedy approach uses a quarter and 5 pennies, but there's a better way with 3 dimes.
+
+Another example: N= 25*1 + 10*1 + 5*1 = 40. Greedy approach is 1 quarter, 1 dime, 5 pennies (7 coins). But 4 dimes is better (4 coins).
+
+So, in these cases, the problem is that the remainder after using as many quarters as possible can be expressed in a way that using more dimes is better.
+
+So, perhaps the problem arises when the remainder after using the maximum number of quarters can be expressed as a combination of dimes and pennies that uses fewer coins than the greedy approach.
+
+So, for the remainder after quarters (let's call it R = N mod 25), the greedy approach would take m = R // 10, p = R % 10. But perhaps there's a way to use fewer coins by using m' dimes and p' pennies where m' < m, but with p' such that 10*m' + p' = R, and m' + p' < m + p.
+
+But how can that happen?
+
+For example, in the case of R= 10*1 + 5 = 15. The greedy approach would take 1 dime and 5 pennies (total 6 coins). But if we take 0 dimes and 15 pennies, that's 15 coins. Worse. Alternatively, if there's a way to take 1 dime and 5 pennies (6 coins), but that's the same as the greedy approach. Wait, but in the case of N=30, R is 5 (since N=30, 30 mod 25 is 5). So, the remainder is 5. Greedy would take 0 dimes and 5 pennies (total 5 coins). But 3 dimes would be 3 coins. Wait, but 3 dimes is 30, which is N. So in that case, the remainder after quarters is 5. But how can that be? Because if N is 30, then the greedy approach is 1 quarter (25) and then 5 pennies. But 3 dimes is 30. So, the problem here is that the remainder after quarters is 5, but there's a way to take 0 quarters and 3 dimes (which is better). So, the key is that when the remainder R is such that there's a way to express R with fewer coins than the greedy approach (which is m + p, where m = R//10, p = R%10).
+
+So, for each R (from 0 to 24), we can check if there's a way to express R with fewer coins than the greedy approach. If so, then for N = 25*k + R, the greedy algorithm would fail.
+
+But how to find for each R, the minimal number of coins required to make R, and compare it with the greedy approach.
+
+So, for R in 0 to 24, compute the minimal number of coins needed to make R, and compare with the greedy approach (which is (R//10) + (R%10)).
+
+If the minimal number is less than the greedy approach, then for any N that is 25*k + R, the greedy approach would not be optimal.
+
+So, for example, R=5: greedy approach is 0 + 5 = 5 coins. But the minimal number of coins for R=5 is 5 (since you can't use any dimes, only pennies). So, no improvement. But in the case of N=30, which is 25*1 + 5, the minimal coins for R=5 is 5. However, there's another way to make N=30: 3 dimes. So, how does that fit?
+
+Ah, because in that case, the remainder R is 5, but the total N is 30. So, the problem is that the remainder R is 5, but the total N is 30, which is 3 dimes. So, the way to make N is not just R, but the entire N. So, the previous approach of checking R is not sufficient. Because when you take k quarters, the remainder R is N - 25k. But in the case of N=30, when k=1, R=5. But the optimal way is to take k=0, and R=30. So, the problem is that the remainder R is not the same as the remainder in the greedy approach. So, perhaps the approach is to check for each N, whether there exists a k (number of quarters) less than the greedy k, such that the remainder R = N - 25k can be made with fewer coins than the greedy approach for that R.
+
+But how to check that?
+
+Alternatively, for each N, the greedy approach uses k = floor(N/25), then m = floor((N mod 25)/10), then p = N mod 10. The total coins is k + m + p.
+
+But there could be other values of k, such as k-1, and then for the remainder R = N - 25*(k-1), we can check if the minimal coins for R is less than (k-1) + (m' + p'), where m' and p' are the coins for R.
+
+But how to compute this?
+
+Alternatively, for each N, we can check if there exists a k' (number of quarters) such that k' < k (greedy k), and then for R = N - 25*k', the minimal number of coins for R is less than (k' + m' + p'), where m' and p' are the coins for R. But this seems complicated.
+
+Alternatively, for each N, we can check two possibilities:
+
+1. The greedy approach (k = floor(N/25), then m = floor((N mod 25)/10), p = N mod 10).
+
+2. Check if using one fewer quarter (k-1) and then making the remainder (N - 25*(k-1)) with the minimal number of coins.
+
+If the total coins in case 2 is less than case 1, then the greedy algorithm fails.
+
+But also, maybe there are other possibilities. For example, using k-2 quarters, but that's probably not necessary. Because if using k-1 quarters is better, then using k-2 would be worse. So, perhaps checking only the case of k-1 is sufficient.
+
+But let's think. For example, if N is 30. Greedy k is 1 (25). Then remainder is 5. The minimal coins for remainder 5 is 5. So total coins is 1 + 5 = 6. But if we take k=0, then remainder is 30. The minimal coins for 30 is 3 (3 dimes). So total coins is 0 + 3 = 3. Which is better. So, in this case, the minimal coins is achieved by taking k=0.
+
+So, for each N, we need to check whether there exists a k' (number of quarters) less than the greedy k such that the total coins for k' quarters and the remainder is less than the greedy coins.
+
+But how to compute this for each N?
+
+Alternatively, for each N, compute the greedy coins, and then check if there exists a way to use fewer quarters, and then make the remainder with minimal coins.
+
+But how to compute the minimal coins for the remainder?
+
+The minimal coins for a remainder R can be found by the standard way of making change with 10 and 1 coins. Since we can use as many 10s as possible, then 1s. But wait, that's the greedy approach for the remainder. But in some cases, using fewer 10s and more 1s could be better. Wait, no. Because for the remainder R (which is between 0 and 24), the minimal coins would be the minimal number of coins using 10s and 1s. For example, R=5: 5 pennies (5 coins). R=10: 1 dime (1 coin). R=15: 1 dime and 5 pennies (6 coins). R=20: 2 dimes (2 coins). R=25: but R is less than 25.
+
+Wait, but for R= 30, but R is N - 25*k. So, for example, if N is 30, and k=0, R=30. But that's not possible, since R is N - 25*k. Wait, but if k is 0, then R is N. But N is up to 1000. So, for R, which is N - 25*k, it can be larger than 25. But in that case, the remainder is not in the range of 0-24. Wait, no. Because if k is the number of quarters, then for N = 25*k + R, where R is between 0 and 24. So, for example, if k is 0, then R is N. But if N is 30, then k=0, R=30. But then, how to make R=30 with 10 and 1 coins. The minimal coins would be 3 dimes (3 coins). But in that case, R is 30, which is larger than 24. So, this suggests that the previous approach is not sufficient.
+
+So, perhaps the problem is more complex. Because when we take k' quarters, the remainder R' = N - 25*k' can be any value. So, for each N, the minimal coins could be achieved by different k'.
+
+But how to check for all possible k'?
+
+But given that N is up to 1000, and for each N, the possible k' can be from 0 up to floor(N/25). But that's a lot of possibilities. However, perhaps for each N, the minimal coins can be found by checking all possible k' (number of quarters) and then compute the minimal coins for the remainder.
+
+But how to compute the minimal coins for the remainder R' = N - 25*k'?
+
+The minimal coins for R' is the minimal number of coins needed to make R' using 10 and 1 coins. Since we can use any number of 10s and 1s.
+
+But for any R', the minimal coins would be the minimal number of coins for R' using 10s and 1s. Which is equivalent to:
+
+number_of_10s = R' // 10
+
+number_of_1s = R' % 10
+
+But that's the greedy approach for the remainder. However, this might not be optimal. Wait, no. Because for any R', the minimal number of coins is floor(R'/10) + (R' mod 10). Because using as many 10s as possible is optimal. Because 10 is larger than 1. So, for example, 15 cents: 1 dime and 5 pennies (6 coins) is optimal. There's no better way. Similarly, 25 cents would be 2 dimes and 5 pennies (7 coins), but 25 is 25, but since we can't use 25 here, but in this case, the remainder is R' = N - 25*k', which could be any value. Wait, but if R' is larger than 25, then the minimal coins would be floor(R'/10) + (R' mod 10). But that's the same as the greedy approach for the remainder. So, perhaps the minimal coins for R' is indeed the greedy approach for 10 and 1 coins.
+
+But then, for example, if R' is 30, the minimal coins would be 3 dimes (3 coins), which is better than the greedy approach of 3 dimes. So, for R'=30, the minimal coins is 3. Which is indeed the case.
+
+So, for any R', the minimal coins is the number of 10s and 1s in the greedy approach.
+
+So, for each N, the minimal coins can be found by checking all possible k' (number of quarters) from 0 to floor(N/25), and for each k', compute the coins as k' + (number of 10s and 1s for R' = N - 25*k').
+
+Then, the minimal coins for N is the minimum over all these possibilities.
+
+So, for the greedy algorithm to succeed, the minimal coins must be equal to the greedy count (which is the coins when k' is the greedy k).
+
+So, the approach is:
+
+For each N from 1 to 1000:
+
+1. Compute the greedy count: g = (N // 25) + ((N % 25) // 10) + (N % 10).
+
+2. Compute the minimal coins by checking all possible k' (number of quarters) from 0 to floor(N/25). For each k', compute R' = N - 25*k'. Then compute m' = R' // 10, p' = R' % 10. The total coins is k' + m' + p'. Find the minimum of these values over all k'.
+
+3. If the minimal coins is equal to g, then the greedy algorithm succeeds for N. Else, it fails.
+
+So, the problem reduces to checking for each N whether the minimal coins (as computed above) is equal to the greedy count.
+
+Now, the challenge is to compute this efficiently for N from 1 to 1000.
+
+But for N up to 1000, this is manageable.
+
+So, the plan is to write a Python code that loops through N from 1 to 1000, for each N, compute the greedy count and the minimal coins, and count how many times the minimal coins equals the greedy count.
+
+But how to compute the minimal coins for each N?
+
+For each N, we can iterate k' from 0 to floor(N/25), compute R' = N - 25*k', then compute m' = R' // 10, p' = R' % 10. Then total coins is k' + m' + p'. Then find the minimum of these values.
+
+But for each N, this would take O(N/25) steps, which for N=1000 is about 40 steps. So for 1000 Ns, it's 40,000 steps. That's manageable.
+
+Alternatively, perhaps there's a smarter way to compute the minimal coins for N.
+
+But for the purposes of writing code, it's easier to implement this brute-force approach.
+
+So, let's proceed with that.
+
+Now, let's think about the code.
+
+The code will:
+
+- Initialize a counter to 0.
+
+- For each N from 1 to 1000:
+
+   - Compute the greedy count: g = (N // 25) + ((N % 25) // 10) + (N % 10).
+
+   - Compute the minimal coins:
+
+      - Initialize min_coins to a large value.
+
+      - For k' in 0 to (N // 25):
+
+         - R' = N - 25 * k'
+
+         - m' = R' // 10
+
+         - p' = R' % 10
+
+         - total = k' + m' + p'
+
+         - if total < min_coins:
+
+             min_coins = total
+
+      - if min_coins == g: increment the counter.
+
+- Finally, print the counter.
+
+But wait, for k', the maximum possible is floor(N / 25). For example, if N is 1000, then floor(1000/25) is 40. So for each N, the loop for k' is from 0 to floor(N/25). So, for each N, we can compute this.
+
+But for N=1, floor(1/25) is 0. So k' can be 0. So R' is 1. m'=0, p'=1. total is 0 + 0 + 1 = 1. Which is correct.
+
+So, the code would be something like:
+
+count = 0
+
+for N in 1..1000:
+
+    g = (N // 25) + ((N % 25) // 10) + (N % 10)
+
+    min_coins = some big number
+
+    for k_prime in 0 to (N // 25):
+
+        R_prime = N - 25 * k_prime
+
+        m_prime = R_prime // 10
+
+        p_prime = R_prime % 10
+
+        total = k_prime + m_prime + p_prime
+
+        if total < min_coins:
+
+            min_coins = total
+
+    if min_coins == g:
+
+        count += 1
+
+print(count)
+
+But wait, for N=30, the code would check k_prime from 0 to 1 (since 30//25=1). So k_prime can be 0 or 1.
+
+For k_prime=0:
+
+R_prime = 30, m_prime = 3, p_prime=0. total = 0 + 3 + 0 = 3.
+
+For k_prime=1:
+
+R_prime = 30 - 25 = 5. m_prime=0, p_prime=5. total = 1 + 0 +5 = 6.
+
+So min_coins is 3, which is less than g (which is 1 + 0 +5 = 6). So the code would count this as a failure. Hence, N=30 is not counted.
+
+So, the code seems to work.
+
+But for N=42, let's see:
+
+g = 42//25=1, 42%25=17. 17//10=1, 17%10=7. So total 1+1+7=9.
+
+Now, for k_prime from 0 to 1 (42//25=1).
+
+k_prime=0: R_prime=42. m_prime=4, p_prime=2. total=0+4+2=6.
+
+k_prime=1: R_prime=42-25=17. m_prime=1, p_prime=7. total=1+1+7=9.
+
+So min_coins is 6. So the code would not count N=42 as a success case.
+
+Which is correct.
+
+So the code seems to handle this case.
+
+Now, the code would correctly count the number of N where the greedy algorithm is optimal.
+
+Now, the problem is to implement this in Python.
+
+But for N up to 1000, and for each N, looping up to N//25 steps.
+
+But for N=1000, N//25 is 40. So for each N, up to 40 steps. For 1000 Ns, that's 40,000 steps. Which is manageable.
+
+Now, let's think about the code.
+
+But in Python, we can write this as:
+
+count = 0
+
+for N in range(1, 1001):
+
+    # compute greedy count
+
+    g = (N // 25) + ((N % 25) // 10) + (N % 10)
+
+    # compute min_coins
+
+    min_coins = float('inf')
+
+    max_k = N // 25
+
+    for k_prime in range(0, max_k + 1):
+
+        R_prime = N - 25 * k_prime
+
+        m_prime = R_prime // 10
+
+        p_prime = R_prime % 10
+
+        total = k_prime + m_prime + p_prime
+
+        if total < min_coins:
+
+            min_coins = total
+
+    if min_coins == g:
+
+        count += 1
+
+print("ANSWER:", count)
+
+But wait, this code is correct? Let me test it with some examples.
+
+For N=30:
+
+g is 1 + 0 +5 = 6.
+
+min_coins is min(3, 6) = 3. So 3 != 6, so not counted. Correct.
+
+For N=25:
+
+g is 1 + 0 +0 = 1.
+
+max_k is 1.
+
+k_prime=0: R_prime=25. m_prime=2, p_prime=5. total=0+2+5=7.
+
+k_prime=1: R_prime=0. m=0, p=0. total=1+0+0=1. So min_coins is 1. So equals g. So counted. Correct.
+
+For N=42, as before, min_coins is 6, which is less than 9. So not counted.
+
+So the code seems to work.
+
+But what about N=25*1 + 10*1 + 1*1 = 36?
+
+g is 1 + 1 + 1 = 3.
+
+For k_prime from 0 to 1.
+
+k_prime=0: R=36. m=3, p=6. total=0 +3 +6=9.
+
+k_prime=1: R=11. m=1, p=1. total=1+1+1=3. So min_coins is 3. So equals g. So counted. Correct.
+
+Another example: N=40.
+
+g is 1 + 1 +5 = 7.
+
+For k_prime=0: R=40. m=4, p=0. total=0+4+0=4. Which is better. So min_coins is 4. So not counted.
+
+Thus, the code would correctly count N=40 as not being a success case.
+
+So, this code should be correct.
+
+Now, let's think about the possible edge cases.
+
+For N=1, the code would compute:
+
+g = 0 + 0 +1 = 1.
+
+max_k is 0.
+
+k_prime=0: R=1. m=0, p=1. total=0+0+1=1. So min_coins is 1. So counted. Correct.
+
+For N=10:
+
+g is 0 + 1 + 0 = 1.
+
+max_k=0.
+
+k_prime=0: R=10. m=1, p=0. total=0+1+0=1. So counted. Correct.
+
+For N=25, as before, counted.
+
+For N=26:
+
+g is 1 + 0 + 1 = 2.
+
+max_k=1.
+
+k_prime=0: R=26. m=2, p=6. total=0+2+6=8.
+
+k_prime=1: R=1. total=1 + 0 +1=2. So min_coins is 2. So counted.
+
+So, yes.
+
+So, the code seems to handle all cases.
+
+Now, the problem is to compute this for all N from 1 to 1000. The code will do that.
+
+But let's think about the code's performance. For N=1000, the max_k is 40. So, for each N, up to 40 iterations. For 1000 Ns, that's 40,000 iterations. Which is acceptable for Python.
+
+Thus, the code is correct.
+
+Now, the code can be written as follows.
+</think>
+
+```python
+count = 0
+for N in range(1, 1001):
+    g = (N // 25) + ((N % 25) // 10) + (N % 10)
+    min_coins = float('inf')
+    max_k = N // 25
+    for k_prime in range(0, max_k + 1):
+        R_prime = N - 25 * k_prime
+        m_prime = R_prime // 10
+        p_prime = R_prime % 10
+        total = k_prime + m_prime + p_prime
+        if total < min_coins:
+            min_coins = total
+    if min_coins == g:
+        count += 1
+print("ANSWER:", count)
+```

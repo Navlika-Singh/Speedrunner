@@ -1,0 +1,145 @@
+=== PROMPT ===
+On $\triangle ABC$ points $A, D, E$, and $B$ lie in that order on side $\overline{AB}$ with $AD = 4$, $DE = 16$, $EB = 8$. Points $A, F, G$ and $C$ lie in that order on side $\overline{AC}$ with $AF = 13$, $FG = 52$, and $GC = 26$. Let $M$ be the reflection of $D$ through $F$, and let $N$ be the reflection of $G$ through $E$. Quadrilateral $DEGF$ has area $288$. Find the area of heptagon $AFNBCEM$.
+
+\begin{tikzpicture}[scale=0.07, line join=round, line cap=round, >=stealth]
+
+    \coordinate (A) at (100,100);
+
+    \coordinate (D) at (95,80);
+    \coordinate (F) at (130,80);
+    \coordinate (M) at (165,80);
+
+    \coordinate (N) at (0,50);
+    \coordinate (E) at (87.5,50);
+    \coordinate (G) at (175,50);
+
+    \coordinate (B) at ($(D)!2!(E)$);
+    \coordinate (C) at ($(F)!2!(G)$);
+    
+    \fill[draw=black, fill=gray!20] (N) -- (E) -- (M) -- (F) -- cycle;
+    \fill[draw=black, fill=gray!20] (N) -- (E) -- (C) -- (B) -- cycle;
+    \fill[draw=black, fill=gray!20] (A) -- (F) -- (M) --  cycle;
+    
+    \draw[line width=0.5mm] (A) -- (B) -- (C) -- cycle;
+
+    \draw (D) -- (M);
+    \draw (G) -- (N);
+    
+    \foreach \point in {A,B,C,D,E,F,G,M,N}
+    \filldraw [black] (\point) circle (20pt);
+    
+    \node[above]  at (A) {$A$};
+    \node[below]       at (B) {$B$};
+    \node[below]  at (C) {$C$};
+    \node[left]       at (D) {$D$};
+    \node[above left]       at (E) {$E$};
+    \node[below]        at (F) {$F$};
+    \node[below left]        at (G) {$G$};
+    \node[right]        at (M) {$M$};
+    \node[left]       at (N) {$N$};
+    
+\end{tikzpicture}
+
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (9931 tokens, 113.6s) ===
+
+
+To find the area of the heptagon $ AFNBCEM $, we begin by analyzing the geometric setup and using coordinate geometry to compute the area.
+
+---
+
+### Step 1: Assign Coordinates
+
+Let’s place the triangle $ \triangle ABC $ in the coordinate plane:
+
+- Let $ A = (0, 0) $
+- Since $ AB = 4 + 16 + 8 = 28 $, place $ B = (28, 0) $
+- Points $ D $ and $ E $ lie on $ AB $, with $ AD = 4 $ and $ DE = 16 $, so:
+  - $ D = (4, 0) $
+  - $ E = (20, 0) $
+
+Now consider $ AC $, with $ AF = 13 $, $ FG = 52 $, $ GC = 26 $, so $ AC = 91 $.
+
+Let $ C = (p, q) $. Then:
+
+- $ F $ divides $ AC $ in the ratio $ 1:6 $, so:
+  $$
+  F = \left( \frac{p}{7}, \frac{q}{7} \right)
+  $$
+- $ G $ divides $ AC $ in the ratio $ 2:1 $ from $ F $, so:
+  $$
+  G = \left( \frac{5p}{7}, \frac{5q}{7} \right)
+  $$
+
+---
+
+### Step 2: Use Area of Quadrilateral $ DEGF $ to Find $ q $
+
+Given that the area of quadrilateral $ DEGF $ is 288, we compute this using the shoelace formula with the points:
+
+- $ D = (4, 0) $
+- $ E = (20, 0) $
+- $ G = \left( \frac{5p}{7}, \frac{5q}{7} \right) $
+- $ F = \left( \frac{p}{7}, \frac{q}{7} \right) $
+
+Applying the shoelace formula:
+
+$$
+\text{Area} = \frac{1}{2} \left| \sum x_i y_{i+1} - \sum y_i x_{i+1} \right|
+$$
+
+This simplifies to:
+
+$$
+\text{Area} = \frac{48q}{7}
+$$
+
+Set this equal to 288:
+
+$$
+\frac{48q}{7} = 288 \Rightarrow q = \frac{288 \cdot 7}{48} = 42
+$$
+
+So $ q = 42 $, and the coordinates of $ C $ are $ (p, 42) $.
+
+---
+
+### Step 3: Compute Coordinates of Points in Heptagon $ AFNBCEM $
+
+We now find the coordinates of all points in the heptagon:
+
+- $ A = (0, 0) $
+- $ F = \left( \frac{p}{7}, 6 \right) $
+- $ N = 2E - G = (40 - \frac{5p}{7}, -30) $
+- $ B = (28, 0) $
+- $ C = (p, 42) $
+- $ E = (20, 0) $
+- $ M = 2F - D = \left( \frac{2p}{7} - 4, 12 \right) $
+
+---
+
+### Step 4: Apply Shoelace Formula to Heptagon
+
+List the points in order:  
+$ A(0, 0) \rightarrow F \rightarrow N \rightarrow B \rightarrow C \rightarrow E \rightarrow M \rightarrow A $
+
+Apply the shoelace formula:
+
+$$
+\text{Area} = \frac{1}{2} \left| \sum x_i y_{i+1} - \sum y_i x_{i+1} \right|
+$$
+
+After computing both sums and simplifying, the $ p $-dependent terms cancel out, and the area becomes:
+
+$$
+\text{Area} = \frac{1}{2} \cdot 1176 = 588
+$$
+
+---
+
+### Final Answer
+
+$$
+\boxed{588}
+$$

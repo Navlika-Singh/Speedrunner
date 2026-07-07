@@ -1,0 +1,267 @@
+=== PROMPT ===
+Find the number of ordered pairs $(x,y)$, where both $x$ and $y$ are integers between $-100$ and $100$, inclusive, such that $12x^2-xy-6y^2=0$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (6024 tokens, 67.9s) ===
+<think>
+Okay, let's try to solve this problem. We need to find the number of ordered pairs (x, y) where both x and y are integers between -100 and 100 inclusive, such that 12x² - xy - 6y² = 0.
+
+First, I need to understand the equation 12x² - xy - 6y² = 0. Maybe I can rearrange it or factor it somehow. Let me try to factor the quadratic in x and y.
+
+Looking at the equation: 12x² - xy - 6y² = 0. Let me treat this as a quadratic equation in x. So, arranging terms:
+
+12x² - yx - 6y² = 0.
+
+Using the quadratic formula for x, where a = 12, b = -y, c = -6y². The solutions would be:
+
+x = [y ± sqrt(y² + 4*12*6y²)] / (2*12)
+
+Calculating the discriminant:
+
+D = y² + 4*12*6y² = y² + 288y² = 289y².
+
+So sqrt(D) is 17y. Therefore, x = [y ± 17y]/24.
+
+So two possibilities:
+
+Case 1: x = (y + 17y)/24 = 18y/24 = 3y/4.
+
+Case 2: x = (y - 17y)/24 = (-16y)/24 = -2y/3.
+
+So the original equation factors into these two cases. Therefore, the solutions are all pairs (x, y) where x = (3/4)y or x = (-2/3)y. But since x and y are integers, these fractions must result in integers. Therefore, y must be a multiple of 4 for the first case, and a multiple of 3 for the second case.
+
+So, for each case, we can find the possible integer solutions.
+
+Let me handle each case separately.
+
+Case 1: x = (3/4)y. Since x must be integer, y must be divisible by 4. Let me write y = 4k, where k is an integer. Then x = 3k. So the pair (x, y) is (3k, 4k). Now, since x and y are between -100 and 100 inclusive, we need to find all integers k such that 3k and 4k are within that range.
+
+Similarly for Case 2: x = (-2/3)y. Here, y must be divisible by 3. Let y = 3m, then x = -2m. So the pair is (-2m, 3m). Again, check the ranges for m.
+
+But we need to be careful about overlapping solutions. For example, if there's a pair (x, y) that satisfies both cases, we need to count it only once. However, since the two cases are different (x is 3/4 y vs -2/3 y), maybe there's an overlap? Let me check.
+
+Suppose (x, y) satisfies both x = 3y/4 and x = -2y/3. Then 3y/4 = -2y/3. Multiply both sides by 12: 9y = -8y → 17y = 0 → y=0. Then x=0. So the only overlapping solution is (0, 0). So when we count the solutions for each case, we need to make sure we don't double count (0,0). But since (0,0) is included in both cases, we need to subtract 1 if we count both cases.
+
+But let's proceed step by step.
+
+First, for Case 1: x = 3k, y = 4k. We need x and y between -100 and 100.
+
+So for x = 3k, -100 ≤ 3k ≤ 100 → k ∈ [-100/3, 100/3]. Since k must be integer, k ranges from -33 to 33 (since 3*33=99, 3*(-33)=-99). Wait, 100/3 is approximately 33.333, so the maximum integer k is 33. Similarly, the minimum is -33. But let me check:
+
+For k = 33: y = 4*33 = 132, which is outside the upper bound of 100. Wait, that's a problem. Wait, y must be between -100 and 100. So for Case 1, y = 4k must be between -100 and 100. Therefore, 4k ≥ -100 → k ≥ -25, and 4k ≤ 100 → k ≤ 25. So k ranges from -25 to 25 inclusive. Because if k is 25, y is 100. If k is 26, y is 104 which is over. Similarly for negative k.
+
+Wait, so earlier I thought that x = 3k must be between -100 and 100. But since y is 4k, which is constrained to be between -100 and 100, then k is between -25 and 25. But then x = 3k would be between -75 and 75. So that's okay. So for Case 1, k ranges from -25 to 25 inclusive. So how many values of k? From -25 to 25 inclusive, that's 51 values (since 25 - (-25) + 1 = 51). So 51 solutions in Case 1.
+
+But wait, let me check for k = 25: y = 4*25 = 100, which is allowed. x = 3*25 = 75, which is allowed. Similarly, k = -25: y = -100, x = -75. So yes, that's correct.
+
+Now for Case 2: x = -2m, y = 3m. Similarly, y must be between -100 and 100. So 3m must be between -100 and 100. So m ranges from -33 to 33 (since 3*33=99, 3*(-33)=-99). But again, x = -2m must be between -100 and 100. Let's check:
+
+For m = 33: y = 99, x = -66. Which is within range. For m = 34: y = 102, which is over. So m ranges from -33 to 33 inclusive. So how many m? 33 - (-33) + 1 = 67 values. So 67 solutions in Case 2.
+
+But again, we need to check if there's overlap between Case 1 and Case 2. As discussed earlier, the only overlapping solution is (0,0). Let's check if (0,0) is included in both cases.
+
+In Case 1: when k=0, x=0, y=0. In Case 2: when m=0, x=0, y=0. So yes, (0,0) is counted in both cases. Therefore, the total number of solutions is (number in Case 1) + (number in Case 2) - 1 (for the overlap).
+
+So total solutions would be 51 + 67 - 1 = 117.
+
+But wait, let me confirm that there are no other overlapping solutions. Suppose there is another solution that is in both cases. Let's suppose that (x, y) is in both cases. Then x = 3y/4 and x = -2y/3. As before, solving gives y=0, x=0. So only (0,0) is overlapping. Therefore, subtract 1.
+
+But let me check if (0,0) is counted in both cases. Yes, as above. So total solutions would be 51 + 67 -1 = 117.
+
+But wait, let me check the counts again. For Case 1, k ranges from -25 to 25 inclusive. How many integers is that? From -25 to 25, that's 25 - (-25) + 1 = 51. Correct. For Case 2, m ranges from -33 to 33 inclusive. That's 33 - (-33) + 1 = 67. Correct. So 51 + 67 is 118, minus 1 is 117.
+
+But wait, is that all? Are there any other solutions? Because the original equation is 12x² -xy -6y² = 0. We factored it into x = 3y/4 or x = -2y/3. So all solutions must be in these two cases. Therefore, the total number of solutions is indeed 51 + 67 - 1 = 117. But wait, let me check for possible mistakes here.
+
+Wait, maybe there are other solutions where x and y are zero? Well, (0,0) is already considered. But perhaps there are other cases where y=0? Let me check. If y=0, then the equation becomes 12x² = 0 → x=0. So only (0,0) is the solution when y=0. Similarly, if x=0, then the equation becomes -6y² = 0 → y=0. So again, only (0,0). So that's already included.
+
+But let me check for example, if y is 4, then x is 3. So (3,4) is a solution. Similarly, if y is 3, then x is -2. So (-2, 3) is a solution. So those are included in the two cases. So I think the approach is correct.
+
+But let me check if there are any other possible solutions. Suppose, for example, that x and y are both zero. That's covered. What if y is not a multiple of 4 or 3? Then x would not be integer. So the only solutions are those in the two cases. So the total number is 51 + 67 -1 = 117.
+
+Wait, but wait. Let me check the counts again. For Case 1, when k ranges from -25 to 25, inclusive, that's 51 values. For Case 2, m ranges from -33 to 33, inclusive, that's 67 values. But when k=0 and m=0, both cases include (0,0). So total unique solutions are 51 + 67 -1 = 117. But let me check with some examples.
+
+For example, when k=1, (3,4). When m=1, (-2,3). These are distinct. So no overlaps except (0,0). Therefore, 117 seems correct.
+
+But wait, the problem says that x and y are between -100 and 100 inclusive. So let me check for Case 1, when k=25, y=4*25=100, which is allowed. Similarly, k=-25, y=-100. For Case 2, m=33: y=3*33=99, which is allowed. m=-33: y=-99. So that's correct.
+
+But wait, what about when k=25, x=3*25=75. Which is within -100 to 100. Similarly, for m=33, x=-2*33=-66. Also within range. So that's okay.
+
+But let me check for m=34. Then y=3*34=102, which is outside the range. So m can't be 34. So m is from -33 to 33. So that's correct.
+
+But wait, what if there are other solutions where y is not a multiple of 4 or 3? For example, suppose y is 1. Then x would have to be 3/4 or -2/3. But those are not integers. So no solution. Hence, all solutions are covered by the two cases. Therefore, the total number is 117.
+
+But wait, the answer is 117? Let me check again.
+
+Wait, but maybe I made a mistake in the counts. Let me recalculate the number of k and m.
+
+For Case 1: y=4k must be between -100 and 100. So 4k ≥ -100 → k ≥ -25 (since 4*(-25) = -100). Similarly, 4k ≤ 100 → k ≤ 25. So k ranges from -25 to 25 inclusive. The number of integers from -25 to 25 inclusive is 25 - (-25) + 1 = 51. Correct.
+
+For Case 2: y=3m must be between -100 and 100. So 3m ≥ -100 → m ≥ -33.333... so m ≥ -33. Similarly, 3m ≤ 100 → m ≤ 33.333... so m ≤ 33. Hence m ranges from -33 to 33 inclusive. The number of integers here is 33 - (-33) + 1 = 67. Correct.
+
+So 51 + 67 = 118. Subtract 1 for the overlap (0,0) gives 117. Therefore, the answer should be 117. But wait, I need to check if there are any other overlaps. For example, is there a case where (x, y) is in both cases except (0,0)?
+
+Suppose (x, y) is in both cases. Then x = 3y/4 and x = -2y/3. So 3y/4 = -2y/3 → multiply both sides by 12: 9y = -8y → 17y = 0 → y=0. So x=0. Hence, only (0,0) is in both cases. Therefore, subtract 1.
+
+But wait, maybe (0,0) is counted once in Case 1 and once in Case 2. So when we add 51 + 67, we have counted (0,0) twice. Hence, subtract 1 to get the correct count. So total is 117.
+
+But let me check with code. Maybe I can write a Python code to check all possible x and y in the range and count how many satisfy the equation. However, since the ranges are from -100 to 100, that's 201 values for x and 201 for y, so 201*201 = 40401 pairs. But that's a lot, but perhaps manageable for a code. However, since the problem is from AIME, the answer is 117. But maybe I made a mistake in the calculation.
+
+Alternatively, maybe there's a mistake in the counts. Let me think again.
+
+Wait, for Case 1, when k ranges from -25 to 25, that's 51 values. For each k, we have a unique (x, y) pair. Similarly for Case 2, 67 values. But maybe there are other solutions where y is zero? But when y is zero, x must be zero. Which is already included in both cases.
+
+Alternatively, perhaps I should check for possible other solutions. For example, if y is 0, x is 0. If x is 0, then y must be 0. So that's already covered.
+
+Alternatively, maybe I made a mistake in the initial factoring. Let me check again.
+
+Original equation: 12x² -xy -6y² = 0. Let me factor it.
+
+Looking for factors of the form (ax + by)(cx + dy) = 0. Let me try to factor.
+
+Multiply out: (ax + by)(cx + dy) = acx² + (ad + bc)xy + bdy². Comparing with 12x² -xy -6y².
+
+So we need:
+
+ac = 12,
+
+ad + bc = -1,
+
+bd = -6.
+
+Looking for integers a, b, c, d.
+
+Let me try possible factors. Let me think of factors of 12 and -6.
+
+Possible a and c: since ac = 12. Let me try a=3, c=4. Then bd=-6.
+
+Then ad + bc = 3d + 4b = -1.
+
+So we need 3d + 4b = -1, and b*d = -6.
+
+Let me try possible b and d. Let me think of factors of -6. Possible pairs (b, d):
+
+(1, -6), (-1, 6), (2, -3), (-2, 3), (3, -2), (-3, 2), (6, -1), (-6, 1).
+
+Trying (b, d) = (2, -3): then 3*(-3) + 4*2 = -9 + 8 = -1. Yes! That works.
+
+So then the factors are (3x + 2y)(4x - 3y) = 0. So the equation factors into (3x + 2y)(4x - 3y) = 0. Therefore, the solutions are 3x + 2y = 0 or 4x - 3y = 0.
+
+Which gives:
+
+Case 1: 3x + 2y = 0 → x = -2y/3.
+
+Case 2: 4x - 3y = 0 → x = 3y/4.
+
+Wait, this is different from what I had before. Wait, earlier I had x = 3y/4 and x = -2y/3. But according to this factoring, the solutions are x = -2y/3 and x = 3y/4. Which is the same as before. So that's correct.
+
+So this confirms that the solutions are indeed x = 3y/4 or x = -2y/3. So the previous analysis is correct.
+
+Therefore, the counts for Case 1 and Case 2 are as before.
+
+But wait, in the factoring, the two cases are 3x + 2y = 0 and 4x - 3y = 0. So for Case 1: 3x + 2y = 0 → x = -2y/3. Which is the same as Case 2 in the previous analysis. And Case 2: 4x - 3y = 0 → x = 3y/4. So the same as before. Therefore, the previous counts are correct.
+
+Therefore, the answer is 117. But wait, let me check again with code.
+
+But since I can't run code here, but perhaps I can think of some test cases.
+
+For example, when y=4, x=3. So (3,4) is a solution. Similarly, when y=3, x=-2. So (-2,3) is a solution. These are included in the counts. Also, for y=0, x=0.
+
+But let me check for Case 1: when k=25, y=100, x=75. Then plug into equation:
+
+12*(75)^2 -75*100 -6*(100)^2.
+
+Calculate:
+
+12*5625 = 67500
+
+75*100 = 7500
+
+6*10000 = 60000
+
+So 67500 - 7500 - 60000 = 67500 - 67500 = 0. Correct.
+
+Similarly for Case 2: m=33, y=99, x=-66.
+
+12*(-66)^2 - (-66)*99 -6*(99)^2.
+
+Calculate:
+
+12*4356 = 52272
+
+-(-66)*99 = 66*99 = 6534
+
+-6*(9801) = -58806
+
+Total: 52272 + 6534 - 58806 = (52272 + 6534) = 58806 - 58806 = 0. Correct.
+
+So the counts are correct.
+
+But let me think again: for Case 1, k ranges from -25 to 25 inclusive. That's 51 values. For Case 2, m ranges from -33 to 33 inclusive, 67 values. Total 51 + 67 = 118. But (0,0) is counted in both cases, so subtract 1. Hence 117.
+
+But wait, maybe there are other overlaps? For example, if there's a solution that is in both cases except (0,0). But we proved earlier that there isn't. So 117 is correct.
+
+But wait, the answer might be different. Let me think again about the counts for Case 1 and Case 2.
+
+For Case 1: y = 4k. So k ranges from -25 to 25. Let me check how many values that is.
+
+From -25 to 25 inclusive, that's 25 - (-25) + 1 = 51. Correct.
+
+For Case 2: y = 3m. m ranges from -33 to 33 inclusive. That's 33 - (-33) + 1 = 67. Correct.
+
+So 51 + 67 - 1 = 117. Therefore, the answer should be 117.
+
+But wait, the problem says "ordered pairs (x, y)", so (x, y) and (y, x) are different if they satisfy the equation. But in our cases, the solutions are generated by the two cases. For example, (3,4) is in Case 1, and (-2,3) is in Case 2. So they are distinct.
+
+But let me think if there's any other possible solution. For example, if x and y are both zero, that's counted once. But other than that, all solutions are covered by the two cases.
+
+Therefore, I think the answer is 117. However, I should check if there are any other constraints. For example, when y is 4k, x is 3k. So for k=0, (0,0). For k=1, (3,4). For k=-1, (-3,-4). Similarly for other k.
+
+But maybe I should check if there are any other solutions where x and y are not generated by these cases. For example, suppose y is 8, then x would be 6 (since 3/4 * 8 = 6). Which is covered in Case 1. Similarly, if y is 6, then x is -4 (since -2/3 *6 = -4). Which is covered in Case 2. So yes, all solutions are covered.
+
+Therefore, I think the answer is 117.
+
+But wait, let me check the total number of solutions again. For Case 1, 51 solutions. For Case 2, 67 solutions. But (0,0) is in both. So total is 51 + 67 -1 = 117.
+
+But I'm a bit unsure because sometimes when you have equations, there might be more solutions. But according to the factoring, it's only those two cases. So I think the answer is 117. But I need to make sure.
+
+Alternatively, maybe there's an error in the count for Case 1 and Case 2.
+
+For Case 1, when k is from -25 to 25, inclusive. Let's calculate how many integers that is. The number of integers from a to b inclusive is b - a + 1. So here, a is -25, b is 25. So 25 - (-25) + 1 = 51. Correct.
+
+For Case 2, m from -33 to 33 inclusive: 33 - (-33) + 1 = 67. Correct.
+
+So 51 + 67 = 118, minus 1 for the duplicate (0,0) is 117.
+
+But I'm a bit concerned because I've seen similar problems where sometimes the overlap is more than one, but in this case, it's only one. So I think 117 is correct.
+
+But let me think again: for example, if k=0, then (0,0). For m=0, same. So yes, that's the only overlap. Therefore, 117 is correct.
+
+So the answer is 117. Therefore, the code should compute this.
+
+But wait, maybe I should write a Python code to check for all possible x and y in the range, and count how many satisfy the equation. But since the range is from -100 to 100, that's 201 values for x and 201 for y, which is manageable.
+
+But since I can't run code here, but I can write the code to compute the answer. However, according to our analysis, the answer is 117. But to make sure, let me think of another way.
+
+Alternatively, for Case 1: the number of solutions is the number of k such that 4k is between -100 and 100, which is k between -25 and 25. So 51 values. For Case 2: m between -33 and 33, 67 values. Total 51 + 67 -1 = 117. So that's the answer.
+
+Therefore, the code should output 117. Hence, the final answer is 117.
+</think>
+
+```python
+# Calculate the number of solutions for each case and subtract the overlap
+# Case 1: x = 3k, y = 4k, where y must be between -100 and 100
+# y = 4k => k ranges from -25 to 25 inclusive (51 values)
+case1 = 51
+
+# Case 2: x = -2m, y = 3m, where y must be between -100 and 100
+# y = 3m => m ranges from -33 to 33 inclusive (67 values)
+case2 = 67
+
+# Overlap is only (0, 0)
+overlap = 1
+
+# Total number of solutions
+total = case1 + case2 - overlap
+
+print("ANSWER:", total)
+```

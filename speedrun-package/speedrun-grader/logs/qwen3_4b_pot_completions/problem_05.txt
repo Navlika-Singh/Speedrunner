@@ -1,0 +1,667 @@
+=== PROMPT ===
+There are $8!= 40320$ eight-digit positive integers that use each of the digits 1, 2, 3, 4, 5, 6, 7, 8 exactly once. Let N be the number of these integers that are divisible by $22$. Find the difference between $N$ and 2025.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (7867 tokens, 89.1s) ===
+<think>
+Okay, so I need to find the number of eight-digit numbers formed by permuting the digits 1 through 8 that are divisible by 22. Then subtract 2025 from that number to get the answer. Let me think about how to approach this.
+
+First, I remember that a number is divisible by 22 if and only if it's divisible by both 2 and 11. So, the number must satisfy the divisibility rules for 2 and 11. Let me recall those rules.
+
+Divisibility by 2: The last digit must be even. Since we're using digits 1-8, the even digits are 2, 4, 6, 8. So the last digit has to be one of these four.
+
+Divisibility by 11: The difference between the sum of the digits in the odd positions and the sum of the digits in the even positions must be a multiple of 11 (including zero). 
+
+So, for an eight-digit number, positions 1,3,5,7 are odd positions, and 2,4,6,8 are even positions. Let me note that.
+
+Let me denote S_odd as the sum of digits in odd positions and S_even as the sum of digits in even positions. Then S_odd - S_even must be divisible by 11.
+
+But since all digits from 1 to 8 are used exactly once, the total sum of all digits is 1+2+3+4+5+6+7+8 = 36. Therefore, S_odd + S_even = 36. 
+
+So, if I let D = S_odd - S_even, then D must be divisible by 11. Also, since S_odd + S_even = 36, we can solve for S_odd and S_even in terms of D.
+
+Adding the two equations:
+
+S_odd + S_even = 36
+
+S_odd - S_even = D
+
+Adding them: 2*S_odd = 36 + D → S_odd = (36 + D)/2
+
+Similarly, S_even = (36 - D)/2
+
+Since S_odd and S_even must be integers (sums of integers), D must be even. But D is also a multiple of 11. Therefore, D must be a multiple of 22. But since the total sum is 36, let's see what possible values D can take.
+
+Let me think: Since S_odd and S_even are sums of four digits each. The minimum possible sum for S_odd is 1+2+3+4=10, and maximum is 5+6+7+8=26. Similarly for S_even. So S_odd ranges from 10 to 26, and S_even ranges from 10 to 26 as well. Therefore, D = S_odd - S_even can range from (10 - 26) = -16 to (26 - 10) = 16. So D must be between -16 and 16.
+
+But D must be a multiple of 11 and also even. The possible multiples of 11 in that range are -11, 0, 11. But D must also be even. Let's check:
+
+-11 is odd, 0 is even, 11 is odd. Therefore, the only possible value of D is 0. Therefore, S_odd - S_even = 0 → S_odd = S_even. Since S_odd + S_even = 36, then S_odd = S_even = 18. 
+
+So, the problem reduces to finding the number of permutations where the sum of the digits in the odd positions is 18, and the sum of the digits in the even positions is also 18. Also, the last digit (which is in an even position, since positions are 1-8, so position 8 is even) must be even. 
+
+Therefore, the problem becomes two parts: 
+
+1. Count the number of permutations where the sum of the four digits in the odd positions is 18, and the sum of the even positions is 18. 
+
+2. Among those permutations, ensure that the last digit (position 8) is even. 
+
+Wait, but since the even positions include position 8, which is the last digit. So, the even positions are positions 2,4,6,8. Therefore, the sum of the digits in even positions is 18, and the last digit (position 8) must be even. 
+
+So, first, I need to find all permutations where the sum of the four digits in the odd positions (positions 1,3,5,7) is 18, and the sum of the even positions (positions 2,4,6,8) is 18. Then, among those permutations, how many have the last digit (position 8) even. 
+
+But since the sum of the even positions is 18, and the digits in even positions are four digits, which include position 8. So, the sum of the even positions is 18. However, the digits in even positions must include an even digit (since position 8 is even, and the last digit must be even). But since the sum of the even positions is 18, which is even. Wait, the sum of the even positions is 18, which is even. The sum of four digits. But since the digits in even positions include an even digit (position 8), but the sum is even. 
+
+But maybe I need to think about how to count the number of such permutations. Let me think. 
+
+First, the total number of permutations where the sum of the odd positions is 18. Then, since the sum of the even positions is 18 as well. 
+
+But how to compute that? 
+
+First, I need to find the number of ways to choose four digits (for the odd positions) that sum to 18. Then, for each such combination, the remaining four digits will automatically sum to 18 (since total sum is 36). Then, for each such combination, the number of permutations is (number of ways to arrange the four digits in the odd positions) multiplied by (number of ways to arrange the four digits in the even positions). However, we also need to ensure that the last digit (position 8) is even. 
+
+So, the problem breaks down into:
+
+1. Find all subsets of four digits from 1-8 that sum to 18. Let me call the number of such subsets as K.
+
+2. For each subset, the digits in the even positions (the other four digits) must include an even digit (since position 8 is even). Wait, no. The even positions include position 8, which is part of the even digits. So, the digits in the even positions are four digits, which include position 8. However, the sum of the even positions is 18. But the digits in the even positions can be any four digits that sum to 18, but the last digit (position 8) must be even. 
+
+Wait, but the even positions are positions 2,4,6,8. So, the digits in these positions can be any four digits that sum to 18. However, the last digit (position 8) must be even. Therefore, for each subset of four digits that sum to 18 (for the even positions), we need to count the number of permutations where the last digit is even. 
+
+Alternatively, perhaps it's better to think of the entire process as follows:
+
+First, find all possible ways to split the digits into two groups of four digits: one group for the odd positions (positions 1,3,5,7) and the other for even positions (positions 2,4,6,8). The sum of each group must be 18. Then, for each such split, count the number of permutations where the last digit (position 8) is even. 
+
+So, first, find all possible subsets of four digits that sum to 18. Let me find how many such subsets there are. 
+
+Let me think about how to compute that. The digits are 1-8. Let me list all possible combinations of four distinct digits from 1-8 that add up to 18. 
+
+Alternatively, since the total sum is 36, and each group must sum to 18, so the number of subsets of four digits that sum to 18 is equal to the number of subsets of four digits that sum to 18. 
+
+But how to compute that? Let me think. 
+
+Alternatively, since the digits are 1-8, and we need four digits that sum to 18. Let me think of possible combinations. 
+
+But maybe I can compute this via code. However, since I need to write a Python code block, perhaps I can generate all combinations of four digits from 1-8 and check which ones sum to 18. Then, for each such combination, check whether the other four digits (the complement) also sum to 18 (which they will, since total is 36). 
+
+But since the problem is symmetric, each subset of four digits that sums to 18 corresponds to a complement subset that also sums to 18. So, the number of such subsets is equal to the number of ways to split the digits into two groups of four digits each, each summing to 18. 
+
+So, first, I need to find all combinations of four digits from 1-8 that sum to 18. Let me try to compute that. 
+
+Alternatively, maybe I can find the number of such subsets. Let me think of possible combinations. 
+
+Let me think of the possible combinations. 
+
+The digits are 1,2,3,4,5,6,7,8. Let me think of four numbers that sum to 18. 
+
+Let me try to find all such combinations. 
+
+One approach is to list all possible combinations. Let me try:
+
+Start with the largest numbers. Let's think of combinations with 8. 
+
+If 8 is included, then the remaining three numbers must sum to 10 (since 18 -8 =10). The remaining three numbers are from 1-7, distinct, and sum to 10. 
+
+Possible triplets:
+
+Looking for three distinct numbers from 1-7 that sum to 10. 
+
+Possible triplets:
+
+1, 2, 7 → sum 10
+
+1, 3, 6 → 10
+
+1, 4, 5 → 10
+
+2, 3, 5 → 10
+
+Are there others?
+
+Check 2, 4, 4 → no, duplicates. 3, 3, 4 → no. So those four triplets. 
+
+So, for 8 included, the combinations are:
+
+8,1,2,7 → sum 18
+
+8,1,3,6 → sum 18
+
+8,1,4,5 → sum 18
+
+8,2,3,5 → sum 18
+
+Now, combinations without 8. Then the four numbers must sum to 18, and all are from 1-7. Let's see. 
+
+The maximum sum without 8 is 7+6+5+4=22. So 18 is possible. 
+
+Let me find all four-number combinations from 1-7 that sum to 18. 
+
+Let me think of possible combinations. 
+
+Start with 7. 
+
+If 7 is included, then the remaining three numbers must sum to 11 (18 -7 = 11). The numbers are from 1-6, distinct. 
+
+Possible triplets that sum to 11:
+
+Looking for three distinct numbers from 1-6 that sum to 11. 
+
+Possible triplets:
+
+1, 4, 6 → 11
+
+1, 5, 5 → invalid
+
+2, 3, 6 → 11
+
+2, 4, 5 → 11
+
+3, 4, 4 → invalid
+
+So triplets: 1,4,6; 2,3,6; 2,4,5. 
+
+So combinations with 7 are:
+
+7,1,4,6 → sum 18
+
+7,2,3,6 → sum 18
+
+7,2,4,5 → sum 18
+
+Now, check if there are combinations without 7. Let's see. 
+
+If 7 is not included, then the four numbers are from 1-6. The maximum sum is 6+5+4+3=18. So the only possible combination is 3,4,5,6. Sum is 3+4+5+6=18. 
+
+So that's another combination: 3,4,5,6. 
+
+So total combinations without 8 are:
+
+- 7,1,4,6
+
+- 7,2,3,6
+
+- 7,2,4,5
+
+- 3,4,5,6
+
+So total of 4 combinations. 
+
+So overall, the total number of subsets of four digits that sum to 18 is:
+
+With 8: 4 combinations
+
+Without 8: 4 combinations
+
+Total of 8 subsets. 
+
+Wait, but let me check if there are more combinations. 
+
+Wait, for the case without 8, when 7 is not included, the only combination is 3,4,5,6. 
+
+But let me check if there are other combinations with 7. 
+
+For example, 7, 3, 5, 3? No, duplicates. 
+
+Another possible triplet for 7: 1, 2, 8? But 8 is not in the case. 
+
+Wait, no, we are considering combinations without 8. So the numbers are 1-7. 
+
+Wait, maybe there are more triplets that sum to 11. Let me check again. 
+
+Looking for three distinct numbers from 1-6 that sum to 11. 
+
+Possible triplets:
+
+1, 5, 5 → invalid.
+
+2, 3, 6 → 11.
+
+2, 4, 5 → 11.
+
+3, 4, 4 → invalid.
+
+1, 4, 6 → 11.
+
+Are there others? 1, 3, 7? But 7 is not in the case. Wait, no, since we are considering combinations without 8, and 7 is included here. 
+
+Wait, in the case where we have 7 included, the triplet is from 1-6. So yes, the triplets are as above. So 3 triplets. 
+
+So adding the 3,4,5,6 case. So total 4 combinations without 8. 
+
+So total subsets of four digits that sum to 18 is 4 (with 8) + 4 (without 8) = 8. 
+
+But wait, let me check if there are other subsets. For example, 8, 3, 4, 5. Sum is 8+3+4+5=20. No. 
+
+Wait, 8, 2, 4, 4? No duplicates. 
+
+Alternatively, maybe I missed some combinations. Let me check again. 
+
+For the case with 8:
+
+We had 8,1,2,7 (sum 18)
+
+8,1,3,6 (sum 18)
+
+8,1,4,5 (sum 18)
+
+8,2,3,5 (sum 18)
+
+That's four. 
+
+For the case without 8:
+
+7,1,4,6 → sum 18
+
+7,2,3,6 → sum 18
+
+7,2,4,5 → sum 18
+
+3,4,5,6 → sum 18
+
+That's four. 
+
+Total of 8 subsets. 
+
+So there are 8 possible subsets of four digits that sum to 18. Each of these subsets corresponds to a way to split the digits into odd and even positions. However, since the problem is symmetric, each subset corresponds to a split where the odd positions have the subset and the even positions have the complement. 
+
+But now, for each such subset, we need to calculate the number of permutations where the last digit (position 8) is even. 
+
+But how?
+
+Let me think. For each subset of four digits (let's say for the odd positions), the even positions are the complement. However, the last digit is in the even positions. Therefore, for each such split, the even positions consist of four digits. The last digit (position 8) must be even. So, for each split, the number of valid permutations is equal to the number of ways to arrange the odd positions (four digits) multiplied by the number of ways to arrange the even positions such that the last digit is even. 
+
+So, for each split, the number of valid permutations is:
+
+(number of permutations of odd positions) × (number of permutations of even positions with last digit even).
+
+But the number of permutations of odd positions is 4! (since there are four digits in the odd positions). Similarly for the even positions, but with a constraint on the last digit. 
+
+So, for each split, the even positions have four digits. Let me denote the even digits as E. The number of permutations of E where the last digit is even is equal to:
+
+(number of even digits in E) × 3! 
+
+Because, for the last position (position 8), we can choose any of the even digits in E (there are, say, k even digits in E), and then arrange the remaining three digits in the first three even positions (positions 2,4,6) in 3! ways. 
+
+So, for each split, we need to compute the number of even digits in the even positions (E). 
+
+But since the even positions are the complement of the subset (the four digits not in the subset). Let me think. 
+
+For each of the 8 subsets, we can determine whether the complement (the even positions) contains even digits. 
+
+But since the even digits in the entire set are 2,4,6,8. 
+
+So, for each of the 8 subsets, let's check how many even digits are in the complement (even positions). 
+
+But first, let me list the 8 subsets:
+
+Subsets with 8:
+
+1. {8,1,2,7} → odd positions. Then even positions are {3,4,5,6}. Even digits in even positions: 4,6 → two even digits. 
+
+2. {8,1,3,6} → odd positions. Even positions are {2,4,5,7}. Even digits: 2,4 → two even digits.
+
+3. {8,1,4,5} → odd positions. Even positions are {2,3,6,7}. Even digits: 2,6 → two even digits.
+
+4. {8,2,3,5} → odd positions. Even positions are {1,4,6,7}. Even digits: 4,6 → two even digits.
+
+Subsets without 8:
+
+5. {7,1,4,6} → odd positions. Even positions are {2,3,5,8}. Even digits: 2,8 → two even digits.
+
+6. {7,2,3,6} → odd positions. Even positions are {1,4,5,8}. Even digits: 4,8 → two even digits.
+
+7. {7,2,4,5} → odd positions. Even positions are {1,3,6,8}. Even digits: 6,8 → two even digits.
+
+8. {3,4,5,6} → odd positions. Even positions are {1,2,7,8}. Even digits: 2,8 → two even digits.
+
+So, for all 8 subsets, the even positions contain exactly two even digits. Therefore, for each of these subsets, when arranging the even positions, the number of valid permutations where the last digit is even is 2 × 3! = 2 × 6 = 12. 
+
+Therefore, for each of the 8 subsets, the number of valid permutations is 4! × 12. 
+
+Wait, 4! is the permutations for the odd positions. For each subset, the odd positions are four digits, so 4! ways. The even positions have 4 digits, with two even digits. The number of ways to arrange the even positions with last digit even is 2 × 3! = 12. 
+
+So total permutations per subset is 4! × 12 = 24 × 12 = 288. 
+
+Since there are 8 subsets, total N is 8 × 288 = 2304. 
+
+But wait, let me check. Wait, each subset corresponds to a unique split. But when we consider all subsets, are there overlaps? For example, is there a case where two different subsets could lead to the same split? Probably not, since each subset is unique. 
+
+But let me think. For example, the subset {8,1,2,7} and its complement {3,4,5,6} are unique. Similarly for others. So each of the 8 subsets is unique. Therefore, the total number of valid permutations is 8 × 24 × 12 = 8 × 288 = 2304. 
+
+But wait, let me check the calculation again. 
+
+Each subset contributes 4! × (number of valid permutations for even positions). 
+
+Number of valid permutations for even positions is 2 × 3! = 12. 
+
+So 4! × 12 = 24 × 12 = 288. 
+
+Multiply by 8 subsets: 288 × 8 = 2304. 
+
+So N is 2304. 
+
+But wait, but the problem says that N is the number of eight-digit numbers divisible by 22. So then, the answer is N - 2025. 
+
+So, 2304 - 2025 = 279. 
+
+But wait, is that correct? Let me check. 
+
+But wait, perhaps I made a mistake in the number of subsets. Let me confirm again. 
+
+Earlier, I found 8 subsets. But let me check again. 
+
+For the subsets with 8:
+
+1. {8,1,2,7} → sum 18
+
+2. {8,1,3,6} → sum 18
+
+3. {8,1,4,5} → sum 18
+
+4. {8,2,3,5} → sum 18
+
+Yes, four subsets.
+
+For subsets without 8:
+
+5. {7,1,4,6} → sum 18
+
+6. {7,2,3,6} → sum 18
+
+7. {7,2,4,5} → sum 18
+
+8. {3,4,5,6} → sum 18
+
+Yes, four subsets. So 8 subsets total. 
+
+So 8 × 288 = 2304. 
+
+But wait, let me think again: the even positions for each subset have two even digits. But is that always the case? 
+
+Looking at the subsets:
+
+For example, subset 1: even positions are {3,4,5,6} → even digits are 4 and 6 → two. 
+
+Subset 2: even positions {2,4,5,7} → 2 and 4 → two. 
+
+Subset 3: {2,3,6,7} → 2 and 6 → two. 
+
+Subset 4: {1,4,6,7} → 4 and 6 → two. 
+
+Subsets 5-8:
+
+Subset 5: even positions {2,3,5,8} → 2 and 8 → two. 
+
+Subset 6: {1,4,5,8} → 4 and 8 → two. 
+
+Subset 7: {1,3,6,8} → 6 and 8 → two. 
+
+Subset 8: {1,2,7,8} → 2 and 8 → two. 
+
+Yes, all have exactly two even digits. Therefore, for each of the 8 subsets, the number of valid permutations for the even positions is 2 * 3! = 12. 
+
+So total N is 8 * 4! * 12 = 8 * 24 * 12. Let me compute that again. 
+
+24 * 12 is 288. 288 * 8 is 2304. 
+
+So N is 2304. 
+
+Then, the problem asks for N - 2025. 
+
+2304 - 2025 = 279. 
+
+But wait, is that correct? Let me check. 
+
+But wait, perhaps there's an error in the calculation of the number of subsets. Let me think again. 
+
+Alternatively, perhaps I should compute this with code. Because maybe I missed some subsets. 
+
+Alternatively, maybe I should write code to generate all possible subsets of four digits from 1-8, check if their sum is 18, and count them. Then, for each such subset, check the number of even digits in the complement. 
+
+But since I already found 8 subsets, but maybe there are more. Let me think. 
+
+For example, another subset: {2, 5, 6, 5}? No, duplicates. 
+
+Wait, let me think of another combination. Let me check if there's another combination that sums to 18. 
+
+For example, {2, 4, 5, 7} → sum is 2+4+5+7=18. Is that in the list? 
+
+Yes, subset 7 is {7,2,4,5} → which is included. 
+
+Another combination: {3, 5, 6, 4} → sum 18. That's subset 8. 
+
+Another combination: {2, 3, 5, 8} → sum 2+3+5+8=18. Is that in the list? 
+
+Yes, subset 5 is {7,1,4,6} → no. Wait, subset 5 is {7,1,4,6} → sum 7+1+4+6=18. 
+
+But {2,3,5,8} is another subset. Is that included? 
+
+Wait, let me check. 
+
+If I have subset {2,3,5,8}, then the sum is 18. Is this one of the 8 subsets? 
+
+Looking back at the list of subsets:
+
+The subsets with 8 are:
+
+1. {8,1,2,7}
+
+2. {8,1,3,6}
+
+3. {8,1,4,5}
+
+4. {8,2,3,5}
+
+Yes, subset 4 is {8,2,3,5} → sum 8+2+3+5=18. 
+
+But {2,3,5,8} is the same as subset 4. 
+
+So that's already included. 
+
+Another possible subset: {2, 4, 6, 6} → invalid. 
+
+What about {2, 4, 7, 5} → sum 2+4+7+5=18. That's subset 7: {7,2,4,5} → yes, included. 
+
+Another subset: {3, 4, 5, 6} → included as subset 8. 
+
+Another subset: {2, 5, 6, 5} → invalid. 
+
+What about {1, 5, 6, 6} → invalid. 
+
+So, seems like there are exactly 8 subsets. 
+
+Therefore, the calculation of 8 * 24 * 12 = 2304 is correct. 
+
+So N is 2304. 
+
+Then, the answer is 2304 - 2025 = 279. 
+
+But wait, let me check with code. Because maybe I made a mistake in the number of subsets. Let me try to code this. 
+
+The code would generate all combinations of four digits from 1-8, check which ones sum to 18, then for each such combination, check the number of even digits in the complement. 
+
+But since I need to write a Python code block, let's proceed. 
+
+So the steps are:
+
+1. Generate all combinations of 4 digits from 1-8.
+
+2. For each combination, check if the sum is 18.
+
+3. For each such combination, compute the complement (the other 4 digits).
+
+4. Count the number of even digits in the complement.
+
+5. For each valid combination, the number of valid permutations is 4! * (number of even digits in complement) * 3!.
+
+But since for each combination, the number of even digits in the complement is 2, as we found, then the total is 8 * 24 * 12 = 2304. 
+
+But let me code this to confirm. 
+
+So the code would be:
+
+Import itertools.combinations.
+
+Generate all combinations of 4 digits from 1-8.
+
+For each combination, check if sum is 18.
+
+For each such combination, compute the complement (the other 4 digits).
+
+Count the number of even digits in the complement.
+
+Multiply by 4! * (number of even digits) * 3!.
+
+But since the number of even digits is 2 for all, the total is 8 * 24 * 12 = 2304. 
+
+But perhaps the code can compute this. 
+
+Let me write the code. 
+
+But since I need to write the code in Python, here's the plan:
+
+- Generate all 4-element combinations of digits 1-8.
+
+- For each combination, check if the sum is 18.
+
+- For those that do, compute the complement.
+
+- For the complement, count how many even digits are there.
+
+- For each such case, add 4! * (number of even digits) * 3! to the total.
+
+But since the code is to be written, and the answer is N - 2025, which is 2304 - 2025 = 279. 
+
+But perhaps I should code this to confirm. 
+
+Let me proceed to code. 
+
+The code would be:
+
+import itertools
+
+total = 0
+
+digits = list(range(1, 9))
+
+for combo in itertools.combinations(digits, 4):
+    if sum(combo) == 18:
+        complement = [d for d in digits if d not in combo]
+        even_count = sum(1 for d in complement if d % 2 == 0)
+        total += 24 * even_count * 6  # 4! * 3! * even_count
+
+N = total
+answer = N - 2025
+print("ANSWER:", answer)
+
+Wait, but 4! is 24, 3! is 6. So for each valid combination, the number of permutations is 24 * (even_count) * 6. 
+
+But in our case, even_count is 2 for all, so 24 * 2 * 6 = 288 per combination. 
+
+But let me check with code. 
+
+But when I run this code, it should compute the total. 
+
+But let me think: the code is correct? 
+
+Yes. For each combination that sums to 18, the complement is the other four digits. Then, the number of permutations for the even positions is even_count * 3! (since the last digit is even, choose one of even_count even digits for position 8, then arrange the remaining 3 digits in the other even positions (positions 2,4,6) in 3! ways). 
+
+Then, the number of permutations for the odd positions is 4! (since the combo is the odd positions). 
+
+So total for each combo is 4! * (even_count * 3!) = 24 * (even_count * 6) = 24 * 6 * even_count = 144 * even_count. 
+
+But in our case, even_count is 2 for each combo, so 144 * 2 = 288. 
+
+So the code is correct. 
+
+But let me check with the code. 
+
+Let me think: how many combinations are there that sum to 18? According to our earlier analysis, 8. 
+
+But let me check with code. 
+
+Let me run the code in my mind. 
+
+For example, the first combo is (1,2,3,4) sum 10. Not 18. 
+
+Then, when combo is (1,2,7,8), sum is 18. 
+
+Similarly, others. 
+
+But according to the code, the total would be 8 * 288 = 2304. 
+
+But perhaps there are more than 8 combinations? 
+
+Alternatively, perhaps the code is correct. 
+
+But let me think: the code would generate all combinations. 
+
+But perhaps the code is correct. 
+
+So the answer is 2304 - 2025 = 279. 
+
+But to make sure, let me think again. 
+
+Alternatively, perhaps there is a mistake in the code. For example, in the code, the complement is [d for d in digits if d not in combo]. But since combo is a tuple of four elements, and digits is a list, this would work. 
+
+Yes. 
+
+But let me think of the code's output. 
+
+If the code is correct, then the answer is 279. 
+
+But to be safe, let me think of another way. 
+
+Alternatively, since the number of subsets is 8, and each contributes 288, total is 2304. 
+
+But let me think of another way. 
+
+The total number of permutations where the sum of the odd positions is 18 and even positions is 18 is 8 * 4! * 4! = 8 * 24 * 24 = 4608. But then, since we have to consider that the last digit (position 8) is even. 
+
+But in the total of 4608, how many have the last digit even? 
+
+But since the even positions have four digits, and the last digit is one of them. 
+
+The total number of permutations for the even positions is 4! = 24. The number of those where the last digit is even is (number of even digits in even positions) * 3! = 2 * 6 = 12. 
+
+So the total number is 8 * 4! * 12 = 8 * 24 * 12 = 2304. Which matches. 
+
+So this confirms that N is 2304. 
+
+Therefore, the answer is 2304 - 2025 = 279. 
+
+So the final answer is 279. 
+
+But to be thorough, let me run the code in my mind. 
+
+The code would generate all combinations of four digits. For each, check if sum is 18. 
+
+Let me think of the 8 combinations:
+
+The code would find them all. 
+
+For each of them, even_count is 2. 
+
+So total is 8 * 24 * 12 = 2304. 
+
+Yes. 
+
+Therefore, the answer is 279.
+</think>
+
+```python
+import itertools
+
+total = 0
+digits = list(range(1, 9))
+
+for combo in itertools.combinations(digits, 4):
+    if sum(combo) == 18:
+        complement = [d for d in digits if d not in combo]
+        even_count = sum(1 for d in complement if d % 2 == 0)
+        total += 24 * even_count * 6  # 4! * 3! * even_count
+
+N = total
+answer = N - 2025
+print("ANSWER:", answer)
+```

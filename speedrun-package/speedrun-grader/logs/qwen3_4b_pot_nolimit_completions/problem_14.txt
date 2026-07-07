@@ -1,0 +1,1079 @@
+=== PROMPT ===
+Let $ABCDE$ be a convex pentagon with $AB=14$, $BC=7$, $CD=24$, $DE=13$, $EA=26$, and $\angle B=\angle E=60^{\circ}$. For each point $X$ in the plane, define $f(X)=AX+BX+CX+DX+EX$. The least possible value of $f(X)$ can be expressed as $m+n\sqrt{p}$, where $m$ and $n$ are positive integers and $p$ is not divisible by the square of any prime. Find $m+n+p$.
+
+=== FINISH_REASON: length ===
+=== OUTPUT (20000 tokens, 480.5s) ===
+<think>
+Okay, so I need to find the minimum value of the function f(X) = AX + BX + CX + DX + EX for a convex pentagon ABCDE with given side lengths and two angles of 60 degrees. The answer should be in the form m + n√p, and then find m + n + p. 
+
+First, I remember that problems involving minimizing the sum of distances from a point to several fixed points often relate to the Fermat-Torricelli problem or the geometric median. However, since this is a pentagon with specific angles given, maybe there's a way to use some geometric constructions or coordinate geometry here.
+
+The pentagon has AB=14, BC=7, CD=24, DE=13, EA=26. Angles at B and E are 60 degrees. So maybe I can try to model this pentagon in coordinate system to calculate coordinates of each point, then find the point X that minimizes the sum of distances. But with five points, it's not straightforward. Alternatively, maybe there's a way to use the fact that angles at B and E are 60 degrees to find some relationships or maybe even construct some equilateral triangles?
+
+Alternatively, since the problem mentions that the minimal value is expressed as m + n√p, maybe the optimal point X is related to some specific points in the pentagon, like the intersection of certain lines or maybe the Fermat points for some triangles?
+
+Wait, but for the Fermat-Torricelli problem, the minimal point is such that each of the three lines from the point to the vertices make 120-degree angles with each other. But here, we have five points. However, since two of the angles in the pentagon are 60 degrees, maybe there's a way to use that?
+
+Alternatively, maybe the minimal point X is located such that it's the intersection of some specific lines. But I need to think of how to approach this.
+
+Alternatively, maybe I can use coordinates. Let me try to assign coordinates to the pentagon. Let me start by placing point B at the origin, since angle B is 60 degrees. Let me think.
+
+Let me try to assign coordinates step by step. Let me place point B at (0, 0). Since angle at B is 60 degrees, and AB = 14, BC = 7. Let me assume that AB is along the x-axis. So point A would be at (14, 0). Then, since angle at B is 60 degrees, the direction from B to C makes 60 degrees with BA. Since BA is along the positive x-axis, then BC would make 60 degrees above the x-axis. So coordinates of point C can be found.
+
+Wait, BA is from B to A, which is along the x-axis. The angle at B is between BA and BC. So if BA is along positive x-axis, then BC is at 60 degrees from BA. So the direction from B to C is 60 degrees above the x-axis. So the coordinates of C can be calculated. Since BC = 7, then coordinates of C would be (7 cos 60°, 7 sin 60°) = (7 * 0.5, 7 * (√3)/2) = (3.5, (7√3)/2). So point C is at (3.5, (7√3)/2).
+
+Now, moving on to point D. The next side is CD = 24. But we need to figure out the coordinates of D. However, we don't know the angle at C. Similarly, we need to figure out the coordinates of D and E, but maybe we can proceed step by step.
+
+But then, we also have DE = 13 and EA = 26, with angle at E being 60 degrees. This seems complicated. Maybe I need to find coordinates of all points.
+
+Alternatively, maybe I can use vectors or coordinate geometry to find coordinates of all points. Let me try.
+
+So far, points A(14, 0), B(0, 0), C(3.5, (7√3)/2). Now, need to find coordinates of D and E. But how?
+
+We know CD = 24. Let me denote coordinates of D as (x, y). Then the distance between C and D is 24. So:
+
+(x - 3.5)^2 + (y - (7√3)/2)^2 = 24^2.
+
+But we need more information to find D. Then, from D to E is 13, and from E to A is 26, with angle at E being 60 degrees. Also, the pentagon is convex, so the points are ordered A-B-C-D-E-A.
+
+But without knowing angles or other sides, this seems challenging. Maybe there's another approach.
+
+Alternatively, maybe I can use the Law of Cosines on some triangles. For example, in triangle ABC, we have AB=14, BC=7, angle at B is 60 degrees. So we can compute AC. Wait, triangle ABC: AB=14, BC=7, angle at B is 60 degrees. So by the Law of Cosines, AC² = AB² + BC² - 2 AB * BC cos(angle B). Wait, no: Law of Cosines is c² = a² + b² - 2ab cos(C). So in triangle ABC, angle at B is 60 degrees. So AC² = AB² + BC² - 2 AB * BC cos(60°). So AC² = 14² + 7² - 2*14*7*(0.5) = 196 + 49 - 98 = 147. Therefore, AC = sqrt(147) = 7*sqrt(3). So AC is 7√3.
+
+But how does that help? Maybe not directly. Let's think about the rest of the pentagon.
+
+Then, moving to point D. CD is 24. Then DE is 13, and EA is 26. Also, angle at E is 60 degrees. So maybe if I can find coordinates of E such that EA=26 and angle at E is 60 degrees. But again, without knowing coordinates of D and E, this is challenging.
+
+Alternatively, maybe I can model the entire pentagon with coordinates. Let me try to proceed step by step.
+
+We have points A(14, 0), B(0, 0), C(3.5, (7√3)/2). Now, need to find D and E.
+
+Let me consider the side CD = 24. Let me assume that from point C, moving to D. But without knowing direction, it's hard. However, since the pentagon is convex, the points are ordered such that each consecutive point is connected. So after C comes D, then E, then back to A.
+
+Alternatively, maybe I can use the fact that EA = 26 and angle at E is 60 degrees. Let me think about point E. If I can find coordinates of E such that EA = 26 and angle at E is 60 degrees, but also connected to D with DE=13.
+
+Alternatively, maybe I can use vectors or coordinate geometry. Let me think.
+
+Alternatively, perhaps there's a way to construct the pentagon using coordinates. Let me try to assign coordinates step by step.
+
+Starting with A(14, 0), B(0, 0), C(3.5, (7√3)/2). Now, let me try to find coordinates of D. Since CD = 24, but I don't know the direction. However, since the pentagon is convex, the direction from C to D should be such that the overall shape remains convex.
+
+Alternatively, maybe I can find coordinates of D by considering the next side CD. But without knowing angles or other sides, this seems difficult. Maybe I need to use the fact that DE = 13 and EA = 26, with angle at E being 60 degrees. Let me think.
+
+Alternatively, maybe I can use complex numbers or coordinate geometry to find coordinates of D and E. Let me try.
+
+Let me denote coordinates of D as (x, y). Then, CD = 24, so:
+
+(x - 3.5)^2 + (y - (7√3)/2)^2 = 24^2.
+
+Then, DE = 13, so coordinates of E must satisfy distance from D to E is 13. Also, EA = 26, so distance from E to A(14, 0) is 26. Also, angle at E is 60 degrees. So angle between ED and EA is 60 degrees.
+
+This seems complicated, but maybe I can set up equations.
+
+Let me denote E as (p, q). Then, from E to D is 13, so:
+
+(p - x)^2 + (q - y)^2 = 13^2.
+
+From E to A is 26:
+
+(p - 14)^2 + (q - 0)^2 = 26^2.
+
+Also, angle at E is 60 degrees between ED and EA. The angle between vectors ED and EA is 60 degrees. The vectors ED = D - E = (x - p, y - q), and EA = A - E = (14 - p, 0 - q). The angle between ED and EA is 60 degrees, so the dot product formula gives:
+
+ED · EA = |ED| |EA| cos(60°).
+
+So:
+
+(x - p)(14 - p) + (y - q)(-q) = 13 * 26 * 0.5.
+
+Which simplifies to:
+
+(x - p)(14 - p) - q(y - q) = 169.
+
+This is getting very complex. There are too many variables here. Maybe I need another approach.
+
+Alternatively, maybe I can use the fact that the minimal sum of distances from a point to several points is related to the geometric median, but with five points, it's not straightforward. However, given the specific angles at B and E, maybe there's a way to find a point X that is related to those angles.
+
+Alternatively, since angles at B and E are 60 degrees, maybe the optimal point X is located such that it forms equilateral triangles with some sides?
+
+Alternatively, maybe the minimal value occurs at one of the existing points? For example, maybe at point B or E? Let's check.
+
+If X is at B, then f(B) = AB + BB + CB + DB + EB. But BB is zero, so AB + CB + DB + EB. But DB and EB are distances from B to D and E. But since we don't know coordinates of D and E, it's hard to compute. Similarly for X at E.
+
+Alternatively, maybe the minimal point is somewhere inside the pentagon. But how to find it?
+
+Alternatively, maybe the problem is related to the Fermat-Torricelli problem for multiple points. However, for five points, there's no general formula. But maybe in this case, since two of the points (B and E) have 60-degree angles, there's a way to combine them.
+
+Alternatively, maybe the minimal sum is achieved when X is the intersection of certain lines. For example, if we can find a point that balances the distances to all points.
+
+Alternatively, maybe I can use the fact that in the Fermat-Torricelli problem, if you have three points, the optimal point is such that each of the three lines from the point to the vertices makes 120-degree angles. But with five points, this is more complicated.
+
+Alternatively, maybe I can consider that the minimal sum is achieved when X is located such that the angles between the lines from X to each pair of points are optimized. But this is too vague.
+
+Alternatively, maybe the problem can be transformed into a system of equations. For example, if we assume that the minimal point X is such that the gradient of f(X) is zero. However, since f(X) is the sum of distances, the gradient would be the sum of the unit vectors in the directions from X to each point. Setting this to zero would give a system of equations. However, solving this system for five points is very complex analytically.
+
+But since this is an AIME problem, there's likely a clever geometric insight or construction that I'm missing. Let me think again about the given angles.
+
+We have angles at B and E equal to 60 degrees. Maybe there's a way to construct equilateral triangles on some sides?
+
+Alternatively, maybe the minimal point X is located at the intersection of the two lines that are the Fermat-Torricelli points for certain subsets of the points.
+
+Alternatively, maybe the problem can be simplified by considering that points B and E have 60-degree angles, so maybe there's a way to use those to form equilateral triangles.
+
+Alternatively, perhaps I can model the pentagon as parts of triangles. For example, since angle at B is 60 degrees, and AB=14, BC=7, maybe triangle ABC is part of an equilateral triangle?
+
+Wait, earlier we found that AC = 7√3. If I construct an equilateral triangle on AC, but not sure.
+
+Alternatively, maybe I can use coordinates again, but find coordinates of D and E. Let me try again.
+
+Starting with A(14, 0), B(0, 0), C(3.5, (7√3)/2). Now, need to find D and E.
+
+Let me think about the side CD = 24. Let me assume that from point C, moving to D. Since the pentagon is convex, the direction from C to D should be such that D is positioned so that the overall shape remains convex. But without knowing the angles, it's hard.
+
+Alternatively, maybe I can use the fact that from E, the angle is 60 degrees. Let me consider that. Suppose I can find coordinates of E such that EA = 26 and angle at E is 60 degrees. Let me assume that E is somewhere such that when connected to D and A, the angle at E is 60 degrees.
+
+Alternatively, perhaps I can use vectors. Let me think. If I can find coordinates of D and E, then I can compute all distances.
+
+Alternatively, maybe there's a way to use the Law of Cosines on triangle DEA or something else. But I need more information.
+
+Alternatively, maybe I can use the fact that the pentagon is convex and the order of the points is A-B-C-D-E-A. So after point C comes D, then E, then back to A.
+
+Let me think of the coordinates of D and E. Since we have CD = 24, DE = 13, EA = 26. Also, angle at E is 60 degrees. Maybe I can use coordinates for E in terms of D, and then relate to A.
+
+Let me denote E as (p, q). Then, from E to A is 26, so:
+
+(p - 14)^2 + q^2 = 26^2 = 676.
+
+Also, angle at E is 60 degrees between ED and EA. So, as before, vectors ED and EA have an angle of 60 degrees between them. So:
+
+ED · EA = |ED| |EA| cos(60°).
+
+Which is:
+
+(x - p)(14 - p) + (y - q)(-q) = 13 * 26 * 0.5 = 169.
+
+But I also have DE = 13, so:
+
+(x - p)^2 + (y - q)^2 = 13^2 = 169.
+
+So, if I can find coordinates of D (x, y) and E (p, q), then these equations would hold. But I also have CD = 24, so:
+
+(x - 3.5)^2 + (y - (7√3)/2)^2 = 24^2 = 576.
+
+This seems like a system of equations with variables x, y, p, q. However, it's four variables and four equations. But solving this system seems complicated. Maybe there's another relation?
+
+Alternatively, since the pentagon is convex, the points D and E are connected in order, so the coordinates must satisfy certain convexity conditions. But I'm not sure how to use that.
+
+Alternatively, maybe I can assume that point D lies somewhere along a certain line or direction. For example, from point C, moving in some direction to D, then from D to E, then from E to A.
+
+Alternatively, maybe I can use the fact that EA = 26 and angle at E is 60 degrees to find coordinates of E in terms of some variables. Let me try.
+
+Let me consider point E such that EA = 26 and angle at E is 60 degrees. Let me assume that E is located such that when connected to D and A, the angle between ED and EA is 60 degrees. 
+
+Alternatively, maybe I can use complex numbers. Let me think of point E as a complex number, and use rotations. Since angle at E is 60 degrees, maybe there's a rotation that relates vectors ED and EA.
+
+But this might not be straightforward. Alternatively, if I consider triangle EDA, with EA=26, DE=13, and angle at E is 60 degrees. Wait, that's a triangle with two sides and the included angle. So we can compute the third side DA using the Law of Cosines.
+
+Wait, in triangle EDA, sides ED=13, EA=26, angle at E is 60 degrees. So DA² = ED² + EA² - 2 * ED * EA * cos(60°).
+
+So DA² = 13² + 26² - 2 * 13 * 26 * 0.5.
+
+Calculating:
+
+13² = 169, 26² = 676. 2*13*26*0.5 = 13*26 = 338.
+
+So DA² = 169 + 676 - 338 = 845 - 338 = 507. Therefore DA = sqrt(507) = sqrt(13*39) = sqrt(13*13*3) = 13√3. Wait, 507 divided by 13 is 39, and 39 is 13*3. So sqrt(507) = sqrt(13*39) = sqrt(13*13*3) = 13√3. Yes! So DA = 13√3.
+
+So the distance between D and A is 13√3. Therefore, DA = 13√3. So if I can find coordinates of D and A, which is (14, 0), then the distance between D(x, y) and A(14, 0) is 13√3. So:
+
+(x - 14)^2 + (y - 0)^2 = (13√3)^2 = 507.
+
+So that's another equation for D's coordinates:
+
+(x - 14)^2 + y^2 = 507.
+
+Earlier, we had from CD = 24:
+
+(x - 3.5)^2 + (y - (7√3)/2)^2 = 576.
+
+So now we have two equations for x and y:
+
+1. (x - 3.5)^2 + (y - (7√3)/2)^2 = 576.
+
+2. (x - 14)^2 + y^2 = 507.
+
+Let me expand both equations and solve for x and y.
+
+First equation:
+
+(x - 3.5)^2 + (y - (7√3)/2)^2 = 576.
+
+Expanding:
+
+x² - 7x + 3.5² + y² - 7√3 y + (7√3 / 2)^2 = 576.
+
+Similarly, second equation:
+
+(x - 14)^2 + y^2 = 507 → x² - 28x + 196 + y² = 507 → x² + y² - 28x = 507 - 196 = 311.
+
+Let me compute the first equation's expansion:
+
+First, 3.5 is 7/2. So (x - 7/2)^2 = x² - 7x + 49/4.
+
+Similarly, (y - (7√3)/2)^2 = y² - 7√3 y + (49 * 3)/4 = y² - 7√3 y + 147/4.
+
+So adding both parts:
+
+x² - 7x + 49/4 + y² - 7√3 y + 147/4 = 576.
+
+Combine terms:
+
+x² + y² -7x -7√3 y + (49 + 147)/4 = 576.
+
+Which is:
+
+x² + y² -7x -7√3 y + 196/4 = 576 → x² + y² -7x -7√3 y + 49 = 576.
+
+So x² + y² -7x -7√3 y = 576 - 49 = 527.
+
+Now, from the second equation, we have x² + y² = 311 + 28x.
+
+Substituting into the first equation:
+
+(311 + 28x) -7x -7√3 y = 527.
+
+Simplify:
+
+311 + 21x -7√3 y = 527.
+
+Rearranged:
+
+21x -7√3 y = 527 - 311 = 216.
+
+Divide both sides by 7:
+
+3x - √3 y = 216 / 7.
+
+Hmm, this seems messy. Let me check calculations again to make sure.
+
+Wait, from the second equation: x² + y² = 311 + 28x.
+
+Then substituting into the first equation's expanded form:
+
+x² + y² -7x -7√3 y = 527 → (311 + 28x) -7x -7√3 y = 527 → 311 + 21x -7√3 y = 527 → 21x -7√3 y = 527 - 311 = 216. Yes.
+
+So 21x -7√3 y = 216 → 3x - √3 y = 216/7. Wait, 216 divided by 7 is not a whole number. Maybe I made a mistake in calculations earlier.
+
+Wait, let me check the expansion of the first equation again. Let me recompute the first equation:
+
+Original first equation: (x - 3.5)^2 + (y - (7√3)/2)^2 = 576.
+
+Expanding:
+
+x² - 7x + (3.5)^2 + y² - 7√3 y + ((7√3)/2)^2 = 576.
+
+Compute (3.5)^2: 3.5 is 7/2, so (7/2)^2 = 49/4.
+
+((7√3)/2)^2 = (49 * 3)/4 = 147/4.
+
+So adding 49/4 + 147/4 = 196/4 = 49. So the equation becomes x² + y² -7x -7√3 y + 49 = 576 → x² + y² -7x -7√3 y = 576 - 49 = 527. Correct.
+
+Then from second equation, x² + y² = 311 + 28x.
+
+Substituting into first equation gives 311 + 28x -7x -7√3 y = 527 → 311 + 21x -7√3 y = 527 → 21x -7√3 y = 216. Correct.
+
+So 21x -7√3 y = 216. Divide both sides by 7: 3x - √3 y = 216/7 ≈ 30.857. Hmm, not a nice number. Maybe I made a mistake earlier in calculating DA?
+
+Wait, earlier I calculated DA using Law of Cosines in triangle EDA. Let me check that again.
+
+In triangle EDA, ED = 13, EA = 26, angle at E is 60 degrees. So DA² = ED² + EA² - 2*ED*EA*cos(60°).
+
+Yes, which is 13² + 26² - 2*13*26*(1/2) = 169 + 676 - 338 = 507. Correct. So DA = sqrt(507) = 13√3. Correct.
+
+So the equations are correct. Therefore, solving for x and y:
+
+3x - √3 y = 216/7.
+
+But this seems messy. Maybe I can solve for y in terms of x:
+
+√3 y = 3x - 216/7 → y = (3x - 216/7)/√3 = (3x)/√3 - (216/7)/√3 = √3 x - (216)/(7√3).
+
+Rationalizing the second term: 216/(7√3) = (216√3)/(7*3) = 72√3/7.
+
+So y = √3 x - (72√3)/7.
+
+Now, substitute this into the second equation: (x - 14)^2 + y^2 = 507.
+
+So:
+
+(x - 14)^2 + [√3 x - (72√3)/7]^2 = 507.
+
+Let me compute this step by step.
+
+First, expand (x - 14)^2 = x² - 28x + 196.
+
+Second term: [√3 x - (72√3)/7]^2 = [√3 (x - 72/7)]² = 3*(x - 72/7)^2.
+
+So expanding that:
+
+3*(x² - (144/7)x + (72/7)^2) = 3x² - (432/7)x + 3*(5184/49) = 3x² - (432/7)x + 15552/49.
+
+Now, adding the two parts:
+
+x² -28x + 196 + 3x² - (432/7)x + 15552/49 = 507.
+
+Combine like terms:
+
+(1x² + 3x²) + (-28x - 432/7 x) + (196 + 15552/49) = 507.
+
+Which is:
+
+4x² - [ (28*7 + 432)/7 ]x + [ (196*49 + 15552)/49 ] = 507.
+
+Calculate coefficients:
+
+For the x term:
+
+28*7 = 196, so 196 + 432 = 628. So -628/7 x.
+
+For the constant term:
+
+196*49: Let's compute 200*49 = 9800, minus 4*49 = 196 → 9800 - 196 = 9604. Then 9604 + 15552 = 25156. So 25156/49.
+
+Thus, the equation becomes:
+
+4x² - (628/7)x + 25156/49 = 507.
+
+Multiply all terms by 49 to eliminate denominators:
+
+4*49 x² - 628*7 x + 25156 = 507*49.
+
+Calculate each term:
+
+4*49 = 196.
+
+628*7: 600*7=4200, 28*7=196 → 4200+196=4396.
+
+507*49: Let's compute 500*49 + 7*49 = 24500 + 343 = 24843.
+
+So the equation is:
+
+196x² - 4396x + 25156 = 24843.
+
+Subtract 24843 from both sides:
+
+196x² - 4396x + 25156 - 24843 = 0 → 196x² - 4396x + 313 = 0.
+
+So the quadratic equation is 196x² - 4396x + 313 = 0.
+
+This seems very complicated. Let me check calculations again, because these numbers are very large and possibly I made a mistake.
+
+Wait, let me check the calculation of the constant term again. Original equation after expanding:
+
+(x - 14)^2 + [√3 x - (72√3)/7]^2 = 507.
+
+Which became:
+
+x² -28x + 196 + 3x² - (432/7)x + 15552/49 = 507.
+
+Then combining terms:
+
+4x² - (28 + 432/7)x + 196 + 15552/49 = 507.
+
+Wait, 28 is 196/7, so 196/7 + 432/7 = 628/7. So the coefficient of x is -628/7. Correct.
+
+For the constant term: 196 + 15552/49. Let me compute 196 as 196*49/49 = 9604/49. Then adding 15552/49 gives 9604 + 15552 = 25156, yes. Then 25156/49. Correct.
+
+Then multiplying by 49 gives 4x²*49 - 628*7x + 25156 = 507*49. Wait, no, the equation after multiplying by 49 is:
+
+4x² * 49 - 628/7 x * 49 + 25156 = 507 * 49.
+
+Wait, no, the original equation after multiplying by 49 is:
+
+4x² * 49 - (628/7)x * 49 + 25156 = 507 * 49.
+
+Which is:
+
+196x² - 628*7 x + 25156 = 24843.
+
+Yes, because 628/7 * 49 = 628 * 7. So that's correct. Then 196x² - 4396x + 25156 = 24843 → 196x² - 4396x + 313 = 0. Yes.
+
+So solving this quadratic equation for x:
+
+x = [4396 ± sqrt(4396² - 4*196*313)] / (2*196).
+
+This seems very messy. Maybe there is a calculation mistake earlier. Alternatively, maybe there's a smarter way.
+
+Alternatively, maybe I made a mistake in assuming that DA = 13√3? Let me check that again.
+
+In triangle EDA, ED = 13, EA = 26, angle at E is 60 degrees. So DA² = 13² + 26² - 2*13*26*cos(60°).
+
+Yes, cos(60°) is 0.5, so:
+
+DA² = 169 + 676 - 2*13*26*0.5 = 845 - 338 = 507. Yes, correct. So DA = sqrt(507) = 13√3. Correct.
+
+So the equations are correct. Therefore, this quadratic equation must be solved. Let me try to compute the discriminant:
+
+D = 4396² - 4*196*313.
+
+This is going to be a very large number. Let me compute it step by step.
+
+First, compute 4396²:
+
+Well, 4396^2 = (4400 - 4)^2 = 4400² - 2*4400*4 + 4² = 19,360,000 - 35,200 + 16 = 19,324,816.
+
+Then compute 4*196*313:
+
+4*196 = 784.
+
+784*313: Let's compute 784*300 = 235,200, 784*13 = 10,192. Total is 235,200 + 10,192 = 245,392.
+
+So D = 19,324,816 - 245,392 = 19,079,424.
+
+Now, sqrt(19,079,424). Let me see. Let me check if this is a perfect square.
+
+Let me try 4368^2 = ?
+
+Well, 4368^2: Let me compute (4300 + 68)^2 = 4300² + 2*4300*68 + 68².
+
+4300² = 18,490,000.
+
+2*4300*68 = 8600*68 = let's compute 8600*60 = 516,000, 8600*8 = 68,800 → total 584,800.
+
+68² = 4,624.
+
+Total: 18,490,000 + 584,800 = 19,074,800 + 4,624 = 19,079,424. Exactly! So sqrt(D) = 4368.
+
+Thus, x = [4396 ± 4368]/(2*196).
+
+Calculate both possibilities:
+
+First solution: [4396 + 4368]/392 = (8764)/392. Let me divide numerator and denominator by 4: 2191/98. Let me compute that: 98*22 = 2156, 2191-2156=35 → 22 + 35/98 = 22 + 5/14 ≈ 22.357.
+
+Second solution: [4396 - 4368]/392 = 28/392 = 1/14 ≈ 0.0714.
+
+Now, since the pentagon is convex, and point D is after C, which is at (3.5, (7√3)/2 ≈ 3.5, 6.062). The coordinates of D must be such that the pentagon remains convex. If x is 1/14 ≈ 0.0714, that would be very close to point B (which is at (0,0)), but since the pentagon is convex, D should be to the right of C. So x=1/14 is probably not correct. So we take x = 2191/98 ≈ 22.357.
+
+So x = 2191/98. Let me simplify this fraction. 2191 divided by 7 is 313, since 7*313 = 2191. And 98 is 14*7. So 2191/98 = 313/14. So x = 313/14 ≈ 22.357.
+
+Now, with x = 313/14, we can find y from earlier equation: y = √3 x - 72√3/7.
+
+Let me compute that:
+
+y = √3 (313/14 - 72/7) = √3 (313/14 - 144/14) = √3 (169/14) = (169√3)/14.
+
+So coordinates of D are (313/14, 169√3/14).
+
+Now, with D found, we can find coordinates of E. Since DE = 13, and E is connected to A(14, 0) with EA = 26, and angle at E is 60 degrees. But we already used that to find DA = 13√3. Now, since we have D, we can find E.
+
+But how? Well, since we have DA = 13√3 and EA = 26, and angle at E is 60 degrees, but we already used that to find DA. Now, we need to find E such that DE = 13 and EA = 26. But since we have DA = 13√3, and D is known, maybe E is located somewhere on the circle centered at A with radius 26 and on the circle centered at D with radius 13. But since we already used the angle condition to find DA, maybe E is uniquely determined.
+
+Alternatively, since we have coordinates of D, we can find E by solving the equations.
+
+We have E(p, q) such that:
+
+1. (p - 14)^2 + q^2 = 26^2 = 676.
+
+2. (p - 313/14)^2 + (q - 169√3/14)^2 = 13^2 = 169.
+
+Let me write these equations:
+
+Equation 1: (p - 14)^2 + q^2 = 676.
+
+Equation 2: (p - 313/14)^2 + (q - 169√3/14)^2 = 169.
+
+Let me expand equation 2:
+
+(p - 313/14)^2 + (q - 169√3/14)^2 = 169.
+
+Expanding:
+
+p² - 2*(313/14)p + (313/14)^2 + q² - 2*(169√3/14)q + (169√3/14)^2 = 169.
+
+Now, from equation 1, we have p² + q² = 676 + 28p - 196. Wait, no, equation 1 is (p - 14)^2 + q^2 = 676 → p² - 28p + 196 + q² = 676 → p² + q² = 676 + 28p - 196 = 28p + 480.
+
+So p² + q² = 28p + 480.
+
+Substituting into equation 2:
+
+(28p + 480) - 2*(313/14)p + (313/14)^2 - 2*(169√3/14)q + (169√3/14)^2 = 169.
+
+This is getting complicated, but let me compute each term.
+
+First, expand the terms:
+
+Let me denote equation 2 as:
+
+(p² + q²) - 2*(313/14)p - 2*(169√3/14)q + (313/14)^2 + (169√3/14)^2 = 169.
+
+Substituting p² + q² = 28p + 480:
+
+28p + 480 - 2*(313/14)p - 2*(169√3/14)q + [(313^2 + (169^2)*3)/14^2] = 169.
+
+Let me compute the constants:
+
+First, compute 313^2: 313^2 = (300 + 13)^2 = 300^2 + 2*300*13 + 13^2 = 90000 + 7800 + 169 = 97969.
+
+Then, 169^2 * 3: 169^2 = 28561, multiplied by 3 is 85683.
+
+So total numerator is 97969 + 85683 = 183652. Divided by 14^2 = 196.
+
+So the constant term is 183652 / 196.
+
+Simplify that: 183652 ÷ 4 = 45913, 196 ÷ 4 = 49. So 45913 / 49. Let me compute 49*937 = 45913? 49*900 = 44100, 49*37 = 1813 → 44100 + 1813 = 45913. Yes. So 45913 / 49 = 937.
+
+So the constant term is 937.
+
+Now, the equation becomes:
+
+28p + 480 - 2*(313/14)p - 2*(169√3/14)q + 937 = 169.
+
+Simplify terms:
+
+Combine constants: 480 + 937 = 1417.
+
+So:
+
+28p - 2*(313/14)p - 2*(169√3/14)q + 1417 = 169.
+
+Simplify coefficients:
+
+28p is 28p. 2*(313/14) is (626/14) = 313/7 ≈ 44.714. So:
+
+28p - (313/7)p = (28 - 313/7)p = (196/7 - 313/7)p = (-117/7)p.
+
+So:
+
+-117/7 p - 2*(169√3/14)q + 1417 = 169.
+
+Rearranged:
+
+-117/7 p - (169√3/7)q = 169 - 1417 = -1248.
+
+Multiply both sides by 7:
+
+-117p - 169√3 q = -1248 * 7 = -8736.
+
+Divide both sides by -1:
+
+117p + 169√3 q = 8736.
+
+Now, we can simplify this equation. Let me see if there's a common factor. 117 and 169: 117 = 13*9, 169 = 13^2. So factor out 13:
+
+13*(9p + 13√3 q) = 8736 → 9p + 13√3 q = 8736 / 13.
+
+Calculate 8736 ÷ 13: 13*672 = 8736 (since 13*700 = 9100, minus 13*28 = 364 → 9100 - 364 = 8736). So 9p + 13√3 q = 672.
+
+So now we have:
+
+9p + 13√3 q = 672.
+
+Now, we need another equation to solve for p and q. From equation 1: (p - 14)^2 + q^2 = 676.
+
+But we also have this new equation. Let me see if we can express q in terms of p or vice versa.
+
+Let me solve for q from the equation 9p + 13√3 q = 672:
+
+13√3 q = 672 - 9p → q = (672 - 9p)/(13√3).
+
+Rationalizing the denominator:
+
+q = (672 - 9p) / (13√3) * √3/√3 = (672√3 - 9p√3) / (13*3) = (672√3 - 9p√3)/39 = [√3(672 - 9p)] / 39.
+
+Now, substitute this into equation 1:
+
+(p - 14)^2 + [√3(672 - 9p)/39]^2 = 676.
+
+This seems complicated, but let me compute it step by step.
+
+First, expand (p - 14)^2 = p² - 28p + 196.
+
+Second term: [√3(672 - 9p)/39]^2 = 3*(672 - 9p)^2 / (39^2).
+
+So the equation becomes:
+
+p² - 28p + 196 + [3*(672 - 9p)^2]/(1521) = 676.
+
+Multiply all terms by 1521 to eliminate denominators:
+
+1521p² - 28p*1521 + 196*1521 + 3*(672 - 9p)^2 = 676*1521.
+
+This is going to be very large, but perhaps there is a simplification.
+
+Alternatively, maybe I can find p from the previous equations. Let me think.
+
+Alternatively, since we have coordinates of D and E is connected to D with DE=13 and to A with EA=26, and we already used the angle condition to find DA, maybe there's a unique solution for E. However, solving this equation is very tedious.
+
+Alternatively, maybe there's a geometric insight. Since we have DA = 13√3, and EA = 26, which is twice of 13. Also, angle at E is 60 degrees. Maybe triangle EDA is a 30-60-90 triangle or something?
+
+Wait, in triangle EDA, ED = 13, EA = 26, DA = 13√3. Let me check the angles. Using the Law of Sines:
+
+sin(angle at D)/EA = sin(angle at E)/DA.
+
+But angle at E is 60 degrees. So sin(60°)/DA = sin(angle at D)/EA → sin(60°)/13√3 = sin(angle at D)/26.
+
+Compute sin(60°) = √3/2. So:
+
+(√3/2) / (13√3) = sin(angle at D)/26 → (1/26) = sin(angle at D)/26 → sin(angle at D) = 1 → angle at D is 90 degrees. So triangle EDA is a right triangle at D with angle at E = 60°, angle at D = 90°, and angle at A = 30°.
+
+So, this is a 30-60-90 triangle. Therefore, coordinates of E can be determined based on this.
+
+Since DA is 13√3, and EA is 26, and angle at D is 90°, then E is located such that DE is perpendicular to DA.
+
+Wait, but DA is from D to A. So if angle at D is 90°, then DE is perpendicular to DA. So vector DE is perpendicular to vector DA.
+
+Vector DA is A - D = (14 - 313/14, 0 - 169√3/14). Let me compute that.
+
+First, 14 is 196/14, so 196/14 - 313/14 = (196 - 313)/14 = (-117)/14.
+
+The y-component is -169√3/14.
+
+So vector DA is (-117/14, -169√3/14).
+
+Vector DE is E - D = (p - 313/14, q - 169√3/14).
+
+Since DE is perpendicular to DA, their dot product is zero:
+
+(-117/14)(p - 313/14) + (-169√3/14)(q - 169√3/14) = 0.
+
+Multiply through by 14 to eliminate denominators:
+
+-117(p - 313/14) -169√3(q - 169√3/14) = 0.
+
+Wait, this seems complicated. Alternatively, since DA is perpendicular to DE, and we know DA and DE lengths, maybe we can find E's coordinates.
+
+Alternatively, since triangle EDA is a right triangle at D, with ED = 13, DA = 13√3, and EA = 26. So from point D, moving perpendicular to DA for length 13 to reach E.
+
+But how to find the direction of the perpendicular?
+
+Vector DA is from D to A: A - D = (14 - 313/14, 0 - 169√3/14) = (-117/14, -169√3/14).
+
+A perpendicular vector would be ( -169√3/14, 117/14 ) or (169√3/14, -117/14). Because the dot product of DA and this vector is (-117/14)(-169√3/14) + (-169√3/14)(117/14) = 0.
+
+So, the direction of DE is perpendicular to DA. Since the pentagon is convex, we need to determine which direction to go. Assuming that the pentagon is convex, and the order is A-B-C-D-E-A, then from D, moving to E should be such that the overall shape is convex. So, if DA is pointing from D to A, then the perpendicular direction should be such that E is positioned to maintain convexity.
+
+But this is getting too vague. Let me try to compute coordinates.
+
+Let me take the perpendicular vector as ( -169√3/14, 117/14 ). This is a vector perpendicular to DA. To get DE of length 13, we need to scale this vector.
+
+First, compute the length of the perpendicular vector:
+
+sqrt( (-169√3/14)^2 + (117/14)^2 ) = (1/14) * sqrt( (169^2 * 3) + 117^2 ).
+
+Compute 169^2 = 28561, 28561 * 3 = 85683. 117^2 = 13689. Sum is 85683 + 13689 = 99372. sqrt(99372) = let's see. 315^2 = 99225, 316^2 = 99856. So between 315 and 316. But this is not helpful.
+
+Alternatively, note that vector DA is (-117/14, -169√3/14). The perpendicular vector is ( -169√3/14, 117/14 ). Let me compute its magnitude:
+
+sqrt( (169√3)^2 + 117^2 ) / 14.
+
+But since DA has length sqrt( (-117/14)^2 + (-169√3/14)^2 ) = sqrt( (117^2 + 169^2 * 3) ) / 14. Which is sqrt(117^2 + 169^2 * 3)/14. But earlier, in the DA calculation, we had DA = 13√3, so sqrt(117^2 + 169^2 * 3)/14 = 13√3 → sqrt(117^2 + 169^2 * 3) = 13√3 * 14 = 182√3.
+
+But this seems complex. However, the perpendicular vector's length is sqrt( (169√3)^2 + 117^2 ) / 14. Let me compute that:
+
+(169√3)^2 = 169^2 * 3 = 28561 * 3 = 85683.
+
+117^2 = 13689.
+
+Sum: 85683 + 13689 = 99372.
+
+So sqrt(99372) = sqrt(4*24843) = 2*sqrt(24843). Hmm, not helpful.
+
+But since we need a vector of length 13 in this direction, we can scale the perpendicular vector.
+
+Let me denote the perpendicular vector as v = ( -169√3/14, 117/14 ). Let me find the unit vector in this direction:
+
+unit_v = v / |v|.
+
+Then, DE vector is 13 * unit_v.
+
+But this is getting too complicated. Alternatively, since we know that in the right triangle, DE is perpendicular to DA, and DA is 13√3, DE is 13, so the length of DA is 13√3, which is sqrt( (13)^2 + (13√3)^2 )? No, in a right triangle with legs 13 and 13√3, the hypotenuse would be sqrt(13² + (13√3)^2) = 13*sqrt(1 + 3) = 13*2 = 26, which matches EA = 26. So yes, this is correct.
+
+Therefore, the vector from D to E is perpendicular to DA and has length 13. So, if I can find the direction of this vector, I can find E.
+
+But since DA is from D to A, the vector DA is A - D = (-117/14, -169√3/14). A perpendicular vector would be ( -169√3/14, 117/14 ) as before. Let me check the dot product:
+
+DA • perpendicular = (-117/14)(-169√3/14) + (-169√3/14)(117/14) = (117*169√3)/14² - (169√3*117)/14² = 0. Correct.
+
+Now, the length of this perpendicular vector is sqrt( (169√3/14)^2 + (117/14)^2 ) = sqrt( (169^2 * 3 + 117^2)/14² ) = sqrt( (28561*3 + 13689)/196 ) = sqrt( (85683 + 13689)/196 ) = sqrt(99372/196) = sqrt(99372)/14.
+
+But from earlier, we know that DA has length 13√3, and the perpendicular vector's length is such that when scaled, it gives DE = 13.
+
+But this is too complex. Alternatively, since we know that the vector DE is perpendicular to DA and has length 13, and DA has length 13√3, then the vector DE is (DA rotated by 90 degrees) scaled appropriately.
+
+Alternatively, since DA is from D to A, and DE is perpendicular to DA, then E can be found by moving from D in the direction perpendicular to DA for length 13.
+
+But how to compute this direction?
+
+Alternatively, since we know that in the right triangle, the coordinates of E can be determined by moving from D in the direction perpendicular to DA. Let me try to find the coordinates.
+
+Let me denote vector DA = (dx, dy) = (-117/14, -169√3/14). A perpendicular vector is (-dy, dx) or (dy, -dx). Let me choose one of them.
+
+Let me take the perpendicular vector as (169√3/14, -117/14). Wait, because if DA is (dx, dy), then a perpendicular vector is (-dy, dx). Let me check:
+
+DA is (dx, dy) = (-117/14, -169√3/14). So -dy = 169√3/14, dx = -117/14. So the perpendicular vector is (169√3/14, -117/14). This vector is perpendicular to DA.
+
+Now, the length of this vector is sqrt( (169√3/14)^2 + (-117/14)^2 ) = same as before, which is sqrt(99372)/14. Let me call this length L. Then, to get a vector of length 13 in this direction, we need to scale it by 13/L.
+
+So the vector DE is (169√3/14, -117/14) * (13/L).
+
+But this is too complex. However, since we know that in the right triangle, the vector DE is perpendicular to DA, and we have the coordinates of D, maybe we can find E by adding this vector to D.
+
+But without knowing L, it's difficult. However, since we already have the coordinates of D and A, and the fact that E is such that DE = 13 and EA = 26, and DA = 13√3, maybe there is a simpler way.
+
+Alternatively, since we have DA = 13√3 and DE = 13, and angle at D is 90°, then E can be found by moving from D in a direction perpendicular to DA for 13 units.
+
+But to find the exact coordinates, perhaps I can parameterize it.
+
+Let me define the direction of DE as a unit vector perpendicular to DA. Let me compute the unit vector.
+
+Let me compute the length of DA: 13√3, as given.
+
+The perpendicular vector is (169√3/14, -117/14). Let me compute its length:
+
+sqrt( (169√3/14)^2 + (117/14)^2 ) = (1/14) * sqrt( (169^2 * 3) + 117^2 ) = (1/14) * sqrt( 28561*3 + 13689 ) = (1/14) * sqrt(85683 + 13689) = (1/14)*sqrt(99372).
+
+Now, 99372 = 4 * 24843 = 4 * 3 * 8281 = 4 * 3 * 91^2. Wait, 91^2 is 8281. So 99372 = 4 * 3 * 91^2. So sqrt(99372) = 2 * sqrt(3) * 91 = 182√3.
+
+So the length of the perpendicular vector is 182√3 / 14 = 13√3.
+
+Wait, that's interesting! So the length of the perpendicular vector is 13√3. But we need a vector of length 13 in this direction. So the unit vector is (169√3/14, -117/14) divided by 13√3.
+
+So the unit vector is (169√3/14) / (13√3), (-117/14) / (13√3) = (169/14 / 13, -117/(14*13√3)).
+
+Simplify:
+
+169/13 = 13, so first component is 13/14.
+
+Second component: -117/(14*13√3) = -9/(14√3) = -3√3/14.
+
+So the unit vector is (13/14, -3√3/14).
+
+Therefore, the vector DE is 13 * (13/14, -3√3/14) = (169/14, -39√3/14).
+
+So coordinates of E are D + DE vector:
+
+D is (313/14, 169√3/14).
+
+Adding (169/14, -39√3/14):
+
+x-coordinate: 313/14 + 169/14 = (313 + 169)/14 = 482/14 = 241/7 ≈ 34.428.
+
+y-coordinate: 169√3/14 - 39√3/14 = (169 - 39)√3/14 = 130√3/14 = 65√3/7.
+
+So E is at (241/7, 65√3/7).
+
+Let me verify this. Let's check if DE is 13:
+
+DE vector is (169/14, -39√3/14). Length squared is (169^2 + (39^2)*3)/14^2.
+
+Compute 169^2 = 28561, 39^2 = 1521, 1521*3 = 4563. Total is 28561 + 4563 = 33124. 33124 / 14^2 = 33124 / 196 = 169. So sqrt(169) = 13. Correct.
+
+Also, check EA: distance from E(241/7, 65√3/7) to A(14, 0).
+
+Convert 14 to 98/7, 0 is 0.
+
+Δx = 241/7 - 98/7 = 143/7.
+
+Δy = 65√3/7 - 0 = 65√3/7.
+
+Distance squared: (143/7)^2 + (65√3/7)^2 = (143^2 + 65^2 * 3)/49.
+
+Compute 143^2 = 20449, 65^2 = 4225, 4225 * 3 = 12675. Total: 20449 + 12675 = 33124. 33124/49 = 676. sqrt(676) = 26. Correct.
+
+So E is at (241/7, 65√3/7).
+
+Now, we have all coordinates:
+
+A(14, 0) = (98/7, 0).
+
+B(0, 0).
+
+C(3.5, (7√3)/2) = (7/2, 7√3/2) = (49/14, 49√3/14).
+
+Wait, but let me write all points with denominator 7 for consistency:
+
+A: (98/7, 0).
+
+B: (0, 0).
+
+C: (3.5, (7√3)/2) = (7/2, 7√3/2) = (49/14, 49√3/14). But 7/2 = 49/14, yes.
+
+D: (313/14, 169√3/14).
+
+E: (241/7, 65√3/7) = (482/14, 130√3/14).
+
+Now, with all points defined, the next step is to find the point X that minimizes f(X) = AX + BX + CX + DX + EX.
+
+This is the geometric median problem for five points. However, solving this analytically is complex, but given the symmetry or specific properties, maybe there's a way to find it.
+
+But since the problem states that the minimal value is m + n√p, it suggests that the optimal point X is likely at a specific location, possibly related to the given angles or the constructed points.
+
+Alternatively, maybe X is the intersection of certain lines or the Fermat-Torricelli point for some subset of the points.
+
+Alternatively, since angles at B and E are 60 degrees, maybe X is located such that it forms 60-degree angles with some of the points.
+
+Alternatively, since we have coordinates for all points, maybe we can use numerical methods to approximate the minimum, but since this is a math competition problem, there must be an exact solution.
+
+Alternatively, perhaps the minimal sum is achieved at the intersection of the diagonals or some other special point.
+
+Alternatively, since we have coordinates for all points, maybe we can use the fact that the optimal X is the geometric median, and use some properties.
+
+But how?
+
+Alternatively, maybe the minimal sum is achieved at point B or E, but let's check.
+
+For example, if X is at B(0, 0):
+
+f(B) = AB + BB + CB + DB + EB = 14 + 0 + 7 + DB + EB.
+
+Compute DB: distance from D(313/14, 169√3/14) to B(0, 0):
+
+sqrt( (313/14)^2 + (169√3/14)^2 ) = (1/14)sqrt(313^2 + (169^2)*3).
+
+Compute 313^2 = 97969, 169^2 = 28561, 28561*3 = 85683. Total is 97969 + 85683 = 183652. sqrt(183652) = 428.57? Wait, earlier we had that 183652 = 49 * 3750.04... Wait, no, earlier when we computed the constant term for E, we had 183652/196 = 937. So sqrt(183652) = 14 * sqrt(937). But 937 is a prime? Let me check. 937 divided by primes up to sqrt(937) ≈ 30.6. 937/2 no, 3? 9+3+7=19 no. 5? No. 7? 7*133=931, 937-931=6 no. 11? 11*85=935, 937-935=2 no. 13? 13*72=936, 937-936=1 no. So 937 is prime. So DB = 14√937 / 14 = √937. Wait, no: sqrt(183652) = sqrt(14^2 * 937) = 14√937. So DB is 14√937 / 14 = √937? No, wait: the distance is sqrt( (313/14)^2 + (169√3/14)^2 ) = sqrt( (313^2 + 169^2 * 3)/14^2 ) = sqrt(183652)/14 = (14√937)/14 = √937. So DB = √937.
+
+Similarly, EB is distance from E(241/7, 65√3/7) to B(0,0):
+
+sqrt( (241/7)^2 + (65√3/7)^2 ) = sqrt( (241^2 + 65^2 * 3)/49 ) = sqrt( (58081 + 12675)/49 ) = sqrt(70756/49) = sqrt(70756)/7. Compute 70756: 266^2 = 70756 (since 260^2 = 67600, 266^2 = (260 + 6)^2 = 260^2 + 12*260 + 36 = 67600 + 3120 + 36 = 70756). So sqrt(70756) = 266. So EB = 266/7 = 38.
+
+So f(B) = 14 + 7 + √937 + 38 = 59 + √937. This is likely not the minimum, since √937 is about 30.6, so total is about 89.6, but the answer is supposed to be in the form m + n√p with p square-free. However, 937 is a prime, so it's possible, but I need to check if this is the minimum.
+
+Alternatively, maybe X is at E. Let's compute f(E):
+
+f(E) = AE + BE + CE + DE + EE = 26 + BE + CE + DE + 0.
+
+BE is 38 as above.
+
+DE is 13.
+
+CE is distance from C(7/2, 7√3/2) to E(241/7, 65√3/7).
+
+Convert C to 49/14, 49√3/14. E is 482/14, 130√3/14.
+
+Δx = 482/14 - 49/14 = 433/14.
+
+Δy = 130√3/14 - 49√3/14 = 81√3/14.
+
+Distance squared: (433/14)^2 + (81√3/14)^2 = (433^2 + 81^2 * 3)/14^2.
+
+Compute 433^2: let's see, 400^2 = 160000, 33^2 = 1089, 2*400*33 = 26400. So (400 + 33)^2 = 160000 + 26400 + 1089 = 187489.
+
+81^2 = 6561, 6561 * 3 = 19683. Total numerator: 187489 + 19683 = 207172. Divided by 14^2 = 196. So sqrt(207172/196) = sqrt(207172)/14. Let me see if 207172 is divisible by 4: 207172 / 4 = 51793. So sqrt(4*51793)/14 = 2*sqrt(51793)/14 = sqrt(51793)/7. Not sure about this, but it's likely larger than the previous value. So f(E) would be 26 + 38 + sqrt(51793)/7 + 13 + 0, which is much larger. So probably not the minimum.
+
+Alternatively, maybe the minimal point is somewhere else. Since the problem states that the minimal value is m + n√p, and given the coordinates of all points, perhaps the minimal point X is the intersection of the diagonals or some other special point.
+
+Alternatively, maybe the minimal point is the Fermat-Torricelli point for the points B, E, and others. But with five points, it's complex.
+
+Alternatively, since angles at B and E are 60 degrees, perhaps the optimal point X is such that it forms 60-degree angles with some of the points.
+
+Alternatively, since we have coordinates for all points, maybe we can use calculus to find the minimum of f(X). However, this would involve taking partial derivatives and solving equations, which is complex.
+
+Alternatively, since this is a math competition problem, there might be a geometric insight. For example, maybe the minimal sum is achieved when X is the intersection of the two lines that are the Fermat-Torricelli points for triangles involving B and E.
+
+Alternatively, since we have coordinates for all points, maybe we can use the fact that the optimal X is the point where the sum of the unit vectors from X to each of the points is zero. This is the condition for the geometric median. However, solving this system is complex.
+
+Alternatively, maybe the minimal sum is achieved at the intersection of the lines connecting certain points. For example, if we consider the lines from B and E at 60 degrees.
+
+Alternatively, since angles at B and E are 60 degrees, maybe the optimal point X is located at the intersection of the two lines that are each at 60 degrees from B and E.
+
+But this is too vague.
+
+Alternatively, since we have coordinates for all points, perhaps I can use numerical methods to approximate the minimum. However, since this is a math competition problem, there must be an exact solution.
+
+Wait, perhaps the minimal value occurs at the intersection of the diagonals AC and DE, or something like that.
+
+Let me check coordinates of AC and DE.
+
+Point A is (98/7, 0), point C is (7/2, 7√3/2) = (49/14, 49√3/14).
+
+Point D is (313/14, 169√3/14), point E is (241/7, 65√3/7) = (482/14, 130√3/14).
+
+Let me find equations for AC and DE.
+
+First, line AC: from A(98/7, 0) to C(49/14, 49√3/14).
+
+Convert A to (196/14, 0). C is (49/14, 49√3/14). So the vector from A to C is (-147/14, 49√3/14) = (-21/2, 7√3/2).
+
+Parametric equations for AC: x = 196/14 - (21/2)t, y = 0 + (7√3/2)t, where t ∈ [0, 1].
+
+Line DE: from D(313/14, 169√3/14) to E(482/14, 130√3/14).
+
+Vector from D to E is (482/14 - 313/14, 130√3/14 - 169√3/14) = (169/14, -39√3/14).
+
+Parametric equations for DE: x = 313/14 + (169/14)s, y = 169√3/14 - (39√3/14)s, where s ∈ [0, 1].
+
+To find intersection, set the coordinates equal:
+
+196/14 - (21/2)t = 313/14 + (169/14)s.
+
+0 + (7√3/2)t = 169√3/14 - (39√3/14)s.
+
+Simplify the second equation:
+
+(7√3/2)t = (169√3/14 - 39√3 s/14).
+
+Divide both sides by √3:
+
+7/2 t = 169/14 - 39s/14.
+
+Multiply both sides by 14:
+
+49t = 169 - 39s → 49t + 39s = 169. (Equation 1)
+
+First equation:
+
+196/14 - (21/2)t = 313/14 + (169/14)s.
+
+Multiply all terms by 14:
+
+196 - 147t = 313 + 169s.
+
+Rearrange:
+
+-147t - 169s = 313 - 196 = 117.
+
+So 147t + 169s = -117. (Equation 2)
+
+Now, we have two equations:
+
+1. 49t + 39s = 169.
+
+2. 147t + 169s = -117.
+
+Let me solve these equations.
+
+Multiply equation 1 by 3: 147t + 117s = 507.
+
+Subtract equation 2: (147t + 117s) - (147t + 169s) = 507 - (-117).
+
+This gives: -52s = 624 → s = 624 / (-52) = -12.
+
+But s = -12 is outside the range [0, 1], so the lines AC and DE do not intersect within the segments. Hence, this is not the case.
+
+Alternatively, maybe the minimal point is outside the pentagon.
+
+Alternatively, perhaps the minimal point is at the intersection of other lines.
+
+Alternatively, since this is getting too complex, perhaps I should consider that the minimal value is achieved at the point where the sum of the vectors from X to each point is zero, but this requires solving complex equations.
+
+Alternatively, since the problem states that the minimal value is m + n√p, and given the coordinates of all points, maybe I can use the coordinates to compute the sum of distances from a specific point.
+
+Wait, let me think about the given angles at B and E. Since angle at B is 60 degrees, and angle at E is 60 degrees, perhaps the minimal point X is such that it forms 60-degree angles with B and E.
+
+Alternatively, perhaps X is the Fermat-Torricelli point for the points B, E, and some other points.
+
+But I'm not sure. Alternatively, since we have coordinates for all points, maybe I can use the fact that the minimal sum is achieved at the point where the gradients cancel out, and use numerical methods to approximate it.
+
+But since this is a math competition problem, there must be an exact solution. Let me think again about the problem.
+
+Given the pentagon with AB=14, BC=7, CD=24, DE=13, EA=26, angles at B and E are 60 degrees. The minimal value of f(X) is m + n√p.
+
+Maybe the minimal point X is the intersection of the two lines that are the Fermat-Torricelli points for triangles involving B and E.
+
+Alternatively, since angle at B is 60 degrees, maybe the optimal point X is located such that it forms an equilateral triangle with B and another point.
+
+Alternatively, let me think about the fact that in the pentagon, we have two 60-degree angles. Maybe the minimal point is at the intersection of the two lines that are each at 60 degrees from B and E.
+
+Alternatively, since the problem is from AIME, and the answer is m + n√p, perhaps the minimal value is achieved at a point where the sum can be computed using the coordinates.
+
+Alternatively, maybe the minimal value is achieved at the point where the sum of the vectors from X to each of the points is zero, and this point can be found by solving the system of equations.
+
+But how to do this?
+
+Let me denote X as (x, y). Then, the gradient of f(X) is the sum of the unit vectors from X to each of the points. Setting this to zero gives:
+
+( (x - A_x)/d_A + (x - B_x)/d_B + (x - C_x)/d_C + (x - D_x)/d_D + (x - E_x)/d_E, (y - A_y)/d_A + (y - B_y)/d_B + (y - C_y)/d_C + (y - D_y)/d_D + (y - E_y)/d_E ) = (0, 0).
+
+Where d_A = distance from X to A, etc.
+
+This is a system of nonlinear equations, which is very difficult to solve analytically. However, since this is a math competition problem, there must be a geometric insight.
+
+Let me think about the coordinates of all points. Maybe the minimal point is the intersection of the diagonals AC and DE, but earlier that didn't work. Or maybe some other diagonals.
+
+Alternatively, since we have coordinates for all points, perhaps I can use the fact that the minimal value is achieved at the point where the sum of the distances is minimized, and use the coordinates to calculate it.
+
+But how?
+
+Alternatively, since the problem is from AIME, and the answer is in the form m + n√p, maybe the minimal value is achieved at a point that is a combination of the given points, and the distances can be calculated using the coordinates.
+
+Alternatively, let me try to compute the sum of distances from point C, which is (7/2, 7√3/2). Let's compute f(C) = AC + BC + CC + DC + EC.
+
+AC is 7√3, BC is 7, CC is 0, DC is 24, EC is distance from C to E.
+
+Compute EC: C is (7/2, 7√3/2), E is (241/7, 65√3/7).
+
+Convert C to (49/14, 49√3/14).
+
+E is (482/14, 130√3/14).
+
+Δx = 482/14 - 49/14 = 433/14.
+
+Δy = 130√3/14 - 49√3/14 = 81√3/14.
+
+Distance squared is (433^2 + (81√3)^2)/14^2 = (187489 + 81^2 * 3)/196.
+
+Compute 81^2 = 6561, 6561*3 = 19683. Total numerator: 187489 + 19683 = 207172. So distance is sqrt(207172)/14. Let me see if this simplifies. 207172 divided by 4 is 51793, which is a prime? Maybe. So EC = sqrt(51793)/7. This is likely not helpful.
+
+So f(C) = 7√3 + 7 + 24 + sqrt(51793)/7. This seems complex, and likely not the minimal value.
+
+Alternatively, maybe the minimal value is achieved at the intersection of the lines from B and E at 60 degrees.
+
+Let me think about the angle at B is 60 degrees. If I construct an equilateral triangle on AB, or on BC.
+
+For example, at point B, with angle 60 degrees, if I construct an equilateral triangle on AB, it would have side length 14. Similarly for BC.
+
+But I'm not sure.
+
+Alternatively, since angle at B is 60 degrees, and AB=14, BC=7, maybe the point X is at the intersection of the two lines that are each at 60 degrees from B and E.
+
+But this is too vague.
+
+Alternatively, since the problem involves two 60-degree angles, maybe the minimal point X is such that it forms 60-degree angles with B and E.
+
+Alternatively, since this is taking too long, and I have the coordinates of all points, maybe I can use the coordinates to approximate the minimum using a numerical method. However, since this is a math competition problem, there must be an exact solution.
+
+Wait, let me think about the problem again. The pentagon has two 60-degree angles, and the minimal sum of distances is to be found. Maybe the minimal point is the intersection of the two lines that are each at 60 degrees from B and E.
+
+For example, from B, draw a line at 60 degrees to AB and BC, and from E, draw a line at 60 degrees to DE and EA, and their intersection is the optimal point.
+
+But how to determine this?
+
+Alternatively, since angle at B is 60 degrees, maybe the optimal point X is such that it forms a 60-degree angle with B and some other point.
+
+Alternatively, let me recall that in the Fermat-Torricelli problem, for three points, the optimal point is such that each of the three lines from the point to the vertices makes 120-degree angles with each other. But with five points, this is complex.
+
+Alternatively, since the problem has two 60-degree angles, maybe the optimal point X is such that it forms 60-degree angles with B and E, and the other points.
+
+But I'm not sure.
+
+Alternatively, let me think about the coordinates of the points and try to find a point X that minimizes the sum of distances.
+
+Given the complexity, perhaps the minimal value is achieved at the point where the sum of the vectors from X to each of the points is zero. Let me try to set up the equations for this.
+
+Let me denote X as (x, y). The gradient of f(X) is the sum of the unit vectors from X to each of the points A, B, C, D, E. Setting this to zero gives:
+
+sum_{P} (P - X)/|P - X| = 0.
+
+This is a system of two equations, but solving it analytically is difficult. However, perhaps with the given coordinates, there is a point that satisfies this.
+
+Alternatively, since this is a math competition problem, and the answer is m + n√p, maybe the minimal value is achieved at a point that is a combination of the given points, and the distances can be computed using the coordinates.
+
+Alternatively, let me think about the fact that the minimal sum might be achieved at the intersection of the diagonals AC and DE, even though earlier calculation showed it's outside the segment. Let me check the coordinates of the intersection point.
+
+Earlier, solving the equations for AC and DE gave s = -12, which is outside the segment. But perhaps the lines extend beyond the segments, and the intersection is at that point.
+
+Let me find the coordinates of the intersection point.
+
+From the previous equations:
+
+From equation 1: 49t + 39s = 169.
+
+From equation 2: 147t + 169s = -117.
+
+Solving, we found s = -12, t = (169 - 39s)/49 = (169 - 39*(-12))/49 = (169 + 468)/49 = 637/49 = 13.
+
+So t = 13, s = -12.
+
+So the intersection point is on line AC at t = 13, which is beyond point C (since t=1 for C). Let me compute the coordinates:
+
+x = 196/14 - (21/

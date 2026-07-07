@@ -1,0 +1,47 @@
+=== PROMPT ===
+Six points $A, B, C, D, E$ and $F$ lie in a straight line in that order. Suppose that $G$ is a point not on the line and that $AC = 26$, $BD = 22$, $CE = 31$, $DF = 33$, $AF = 73$, $CG = 40$, and $DG = 30$. Find the area of $\triangle BGE$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (9998 tokens, 146.3s) ===
+
+
+Let the points $A, B, C, D, E, F$ lie on the x-axis. We can assign coordinates to these points such that $x_A = 0$. Since they lie in that order, $x_A < x_B < x_C < x_D < x_E < x_F$.
+We are given the following distances along the line:
+1.  $AC = 26 \implies x_C - x_A = 26 \implies x_C = 26$.
+2.  $AF = 73 \implies x_F - x_A = 73 \implies x_F = 73$.
+3.  $CE = 31 \implies x_E - x_C = 31 \implies x_E = 26 + 31 = 57$.
+4.  $DF = 33 \implies x_F - x_D = 33 \implies 73 - x_D = 33 \implies x_D = 40$.
+5.  $BD = 22 \implies x_D - x_B = 22 \implies 40 - x_B = 22 \implies x_B = 18$.
+
+We verify the order of the coordinates: $0, 18, 26, 40, 57, 73$. The condition $x_A < x_B < x_C < x_D < x_E < x_F$ is satisfied.
+
+Now consider the point $G$. Let $G = (x_G, y_G)$. The coordinates of points $C$ and $D$ on the x-axis are $(26, 0)$ and $(40, 0)$ respectively. We are given the distances $CG = 40$ and $DG = 30$.
+Using the distance formula:
+$$ (x_G - 26)^2 + y_G^2 = 40^2 = 1600 $$
+$$ (x_G - 40)^2 + y_G^2 = 30^2 = 900 $$
+
+We can find the x-coordinate of $G$ by subtracting the second equation from the first:
+$$ [(x_G - 26)^2 + y_G^2] - [(x_G - 40)^2 + y_G^2] = 1600 - 900 $$
+$$ (x_G - 26)^2 - (x_G - 40)^2 = 700 $$
+$$ (x_G^2 - 52x_G + 676) - (x_G^2 - 80x_G + 1600) = 700 $$
+$$ 28x_G - 924 = 700 $$
+$$ 28x_G = 1624 $$
+$$ x_G = \frac{1624}{28} = 58 $$
+
+Now we find the height of $G$ above the line, which is $|y_G|$. Using the equation for $DG^2$:
+$$ (58 - 40)^2 + y_G^2 = 900 $$
+$$ (18)^2 + y_G^2 = 900 $$
+$$ 324 + y_G^2 = 900 $$
+$$ y_G^2 = 576 $$
+$$ |y_G| = \sqrt{576} = 24 $$
+
+We need to find the area of $\triangle BGE$. The vertices $B$ and $E$ lie on the x-axis at $x_B = 18$ and $x_E = 57$. The length of the base $BE$ is:
+$$ BE = x_E - x_B = 57 - 18 = 39 $$
+
+The height of $\triangle BGE$ with respect to this base is the vertical distance of $G$ from the line, which is $|y_G| = 24$.
+The area of $\triangle BGE$ is:
+$$ \text{Area} = \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2} \times 39 \times 24 $$
+$$ \text{Area} = 39 \times 12 $$
+$$ \text{Area} = 468 $$
+
+\boxed{468}

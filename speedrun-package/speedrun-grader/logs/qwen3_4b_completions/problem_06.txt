@@ -1,0 +1,133 @@
+=== PROMPT ===
+An isosceles trapezoid has an inscribed circle tangent to each of its four sides. The radius of the circle is $3$, and the area of the trapezoid is $72$. Let the parallel sides of the trapezoid have lengths $r$ and $s$, with $r \neq s$. Find $r^2+s^2$
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (7304 tokens, 119.1s) ===
+
+
+To solve the problem, we are given:
+
+- An isosceles trapezoid with an **inscribed circle** (i.e., it is **tangential**).
+- The **radius** of the circle is $ r = 3 $.
+- The **area** of the trapezoid is $ 72 $.
+- The **parallel sides** have lengths $ r $ and $ s $, with $ r \ne s $.
+- We are to find $ r^2 + s^2 $.
+
+---
+
+### Step 1: Use the Tangential Trapezoid Property
+
+A **tangential trapezoid** has the property that the **sum of the lengths of the two bases** is equal to the **sum of the lengths of the two legs**.
+
+Let the lengths of the bases be $ r $ and $ s $, and the lengths of the legs be $ x $. Then:
+
+$$
+r + s = 2x
+$$
+
+---
+
+### Step 2: Use the Area Formula
+
+The area of a trapezoid is:
+
+$$
+\text{Area} = \frac{1}{2}(r + s) \cdot h
+$$
+
+We are given the area is 72. Also, for a **tangential trapezoid**, the **height** $ h $ is equal to **twice the inradius**:
+
+$$
+h = 2r = 2 \cdot 3 = 6
+$$
+
+So:
+
+$$
+\frac{1}{2}(r + s) \cdot 6 = 72 \Rightarrow 3(r + s) = 72 \Rightarrow r + s = 24
+$$
+
+From the tangential trapezoid property:
+
+$$
+r + s = 2x \Rightarrow 2x = 24 \Rightarrow x = 12
+$$
+
+So each leg is 12 units long.
+
+---
+
+### Step 3: Use the Pythagorean Theorem
+
+In an isosceles trapezoid with legs of length 12 and height 6, the **difference** between the bases is $ |r - s| $, and this is split evenly between the two right triangles formed by the legs and the height.
+
+Let $ \frac{r - s}{2} = a $. Then:
+
+$$
+a^2 + 6^2 = 12^2 \Rightarrow a^2 + 36 = 144 \Rightarrow a^2 = 108 \Rightarrow a = \sqrt{108} = 6\sqrt{3}
+$$
+
+So:
+
+$$
+\frac{r - s}{2} = 6\sqrt{3} \Rightarrow r - s = 12\sqrt{3}
+$$
+
+---
+
+### Step 4: Solve for $ r $ and $ s $
+
+We now have the two equations:
+
+$$
+r + s = 24 \quad \text{(1)} \\
+r - s = 12\sqrt{3} \quad \text{(2)}
+$$
+
+Add (1) and (2):
+
+$$
+2r = 24 + 12\sqrt{3} \Rightarrow r = 12 + 6\sqrt{3}
+$$
+
+Subtract (2) from (1):
+
+$$
+2s = 24 - 12\sqrt{3} \Rightarrow s = 12 - 6\sqrt{3}
+$$
+
+---
+
+### Step 5: Compute $ r^2 + s^2 $
+
+We use the identity:
+
+$$
+r^2 + s^2 = (r + s)^2 - 2rs
+$$
+
+We already know:
+
+$$
+r + s = 24 \Rightarrow (r + s)^2 = 24^2 = 576
+$$
+
+We compute $ rs $:
+
+$$
+rs = (12 + 6\sqrt{3})(12 - 6\sqrt{3}) = 12^2 - (6\sqrt{3})^2 = 144 - 108 = 36
+$$
+
+So:
+
+$$
+r^2 + s^2 = 576 - 2 \cdot 36 = 576 - 72 = \boxed{504}
+$$
+
+---
+
+### Final Answer
+
+$$
+\boxed{504}
+$$

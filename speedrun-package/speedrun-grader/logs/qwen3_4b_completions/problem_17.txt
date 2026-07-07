@@ -1,0 +1,93 @@
+=== PROMPT ===
+Find the sum of all positive integers $n$ such that $n+2$ divides the product $3(n+3)(n^2+9)$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (4628 tokens, 498.7s) ===
+
+
+To solve the problem, we are given that:
+
+$$
+n + 2 \mid 3(n + 3)(n^2 + 9)
+$$
+
+Our goal is to find all **positive integers** $ n $ for which this divisibility condition holds, and then compute the **sum** of all such $ n $.
+
+---
+
+### Step 1: Understanding the Divisibility Condition
+
+Let $ d = n + 2 $. Then $ n = d - 2 $, and we substitute into the expression:
+
+$$
+3(n + 3)(n^2 + 9) = 3((d - 2) + 3)((d - 2)^2 + 9)
+$$
+
+Simplify the terms:
+
+- $ n + 3 = d + 1 $
+- $ n^2 + 9 = (d - 2)^2 + 9 = d^2 - 4d + 4 + 9 = d^2 - 4d + 13 $
+
+So the expression becomes:
+
+$$
+3(d + 1)(d^2 - 4d + 13)
+$$
+
+We are told that $ d = n + 2 $ divides this expression. Therefore:
+
+$$
+d \mid 3(d + 1)(d^2 - 4d + 13)
+$$
+
+Now, since $ d $ divides the entire expression, it must divide the **constant term** of the expression modulo $ d $. That is:
+
+$$
+3(d + 1)(d^2 - 4d + 13) \equiv 3 \cdot 1 \cdot 13 = 39 \pmod{d}
+$$
+
+Thus, for $ d $ to divide the expression, it must divide 39. That is:
+
+$$
+d \mid 39
+$$
+
+---
+
+### Step 2: Find All Positive Divisors of 39
+
+The positive divisors of 39 are:
+
+$$
+1, 3, 13, 39
+$$
+
+Since $ d = n + 2 $, and $ n $ is a **positive integer**, we must have $ d \geq 3 $. So the valid divisors of 39 that satisfy this are:
+
+$$
+d = 3, 13, 39
+$$
+
+Therefore, the corresponding values of $ n $ are:
+
+- $ d = 3 \Rightarrow n = 1 $
+- $ d = 13 \Rightarrow n = 11 $
+- $ d = 39 \Rightarrow n = 37 $
+
+---
+
+### Step 3: Compute the Sum
+
+Now, sum the values of $ n $:
+
+$$
+1 + 11 + 37 = 49
+$$
+
+---
+
+### Final Answer
+
+$$
+\boxed{49}
+$$

@@ -1,0 +1,498 @@
+=== PROMPT ===
+On $\triangle ABC$ points $A, D, E$, and $B$ lie in that order on side $\overline{AB}$ with $AD = 4$, $DE = 16$, $EB = 8$. Points $A, F, G$ and $C$ lie in that order on side $\overline{AC}$ with $AF = 13$, $FG = 52$, and $GC = 26$. Let $M$ be the reflection of $D$ through $F$, and let $N$ be the reflection of $G$ through $E$. Quadrilateral $DEGF$ has area $288$. Find the area of heptagon $AFNBCEM$.
+
+\begin{tikzpicture}[scale=0.07, line join=round, line cap=round, >=stealth]
+
+    \coordinate (A) at (100,100);
+
+    \coordinate (D) at (95,80);
+    \coordinate (F) at (130,80);
+    \coordinate (M) at (165,80);
+
+    \coordinate (N) at (0,50);
+    \coordinate (E) at (87.5,50);
+    \coordinate (G) at (175,50);
+
+    \coordinate (B) at ($(D)!2!(E)$);
+    \coordinate (C) at ($(F)!2!(G)$);
+    
+    \fill[draw=black, fill=gray!20] (N) -- (E) -- (M) -- (F) -- cycle;
+    \fill[draw=black, fill=gray!20] (N) -- (E) -- (C) -- (B) -- cycle;
+    \fill[draw=black, fill=gray!20] (A) -- (F) -- (M) --  cycle;
+    
+    \draw[line width=0.5mm] (A) -- (B) -- (C) -- cycle;
+
+    \draw (D) -- (M);
+    \draw (G) -- (N);
+    
+    \foreach \point in {A,B,C,D,E,F,G,M,N}
+    \filldraw [black] (\point) circle (20pt);
+    
+    \node[above]  at (A) {$A$};
+    \node[below]       at (B) {$B$};
+    \node[below]  at (C) {$C$};
+    \node[left]       at (D) {$D$};
+    \node[above left]       at (E) {$E$};
+    \node[below]        at (F) {$F$};
+    \node[below left]        at (G) {$G$};
+    \node[right]        at (M) {$M$};
+    \node[left]       at (N) {$N$};
+    
+\end{tikzpicture}
+
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (8866 tokens, 184.5s) ===
+<think>
+Okay, let's try to tackle this problem. First, I need to understand the setup. We have triangle ABC with points D, E on AB and points F, G on AC. The coordinates given in the TikZ picture might be helpful, but maybe I should work with the lengths provided instead. 
+
+The problem mentions reflections: M is the reflection of D through F, and N is the reflection of G through E. Also, quadrilateral DEGF has an area of 288. We need to find the area of the heptagon AFNBCEM.
+
+Let me start by figuring out the positions of the points on AB and AC. On AB, the points are A, D, E, B in order. The lengths are AD=4, DE=16, EB=8. So the total length of AB is 4 + 16 + 8 = 28. Similarly, on AC, points are A, F, G, C. The lengths are AF=13, FG=52, GC=26. So AC is 13 + 52 + 26 = 91.
+
+Now, reflections. Reflecting D over F to get M. Since reflection over a point means that F is the midpoint between D and M. So the distance from D to F is the same as from F to M. Let's compute the coordinates. Wait, but maybe I need to find coordinates for all points? Or maybe use ratios?
+
+Alternatively, maybe I can assign coordinates to the triangle. Let me think. Let me set coordinate system with A at (0, 0) for simplicity. Wait, but in the TikZ picture, A is at (100,100), but maybe that's not necessary. Maybe I can assign coordinates based on the lengths.
+
+But perhaps using coordinate geometry would help. Let me try that.
+
+Let me assign coordinates. Let me set point A at (0, 0). Let me assume AB is along the x-axis. Wait, but in the TikZ picture, AB is horizontal? The coordinates given for D, F, M are all at y=80, and E, G, N are at y=50. So maybe AB is horizontal, AC is some other direction. But maybe I can assign coordinates based on the given lengths.
+
+Alternatively, maybe I can use vectors or ratios. Let me think about the reflections first.
+
+For point M: reflection of D over F. So F is the midpoint of D and M. Therefore, the coordinate of M is such that F = (D + M)/2. Therefore, M = 2F - D.
+
+Similarly, N is the reflection of G over E. So E is the midpoint of G and N. Therefore, N = 2E - G.
+
+So if I can find coordinates for D, E, F, G, then I can compute M and N.
+
+But how do I find coordinates for these points? Maybe I need to assign coordinates to the triangle. Let me try to assign coordinates such that A is at (0, 0), and AB is along the x-axis. Let me let AB be from (0, 0) to (28, 0) since AB is 28 units long. Then points D, E, B are at positions:
+
+AD = 4, so D is at (4, 0). DE = 16, so E is at 4 + 16 = 20. Then EB = 8, so B is at 20 + 8 = 28. So AB is from (0,0) to (28, 0). 
+
+Now for AC. The problem says points A, F, G, C are in order with AF=13, FG=52, GC=26. So AC is 13 + 52 + 26 = 91. Let me assign coordinates for AC. Let me assume AC is along some line. But since the triangle is arbitrary, maybe I need to assign coordinates such that A is (0, 0), and C is (0, 91), but that would make AC vertical. However, in the TikZ picture, AC seems to be a different direction. Alternatively, maybe I can assign coordinates with A at (0, 0), B at (28, 0), and C at (0, 91). But then the coordinates of F and G would be along AC. Wait, but in that case, AF is 13, so F would be at (0, 13), since AC is vertical. But then FG is 52, so G would be at (0, 13 + 52) = (0, 65), and then GC is 26, so C is at (0, 65 + 26) = (0, 91). That seems possible. But then the triangle ABC would have coordinates A(0,0), B(28, 0), C(0, 91). 
+
+But then, the problem mentions quadrilateral DEGF has area 288. Let's check if that's consistent. Let me compute the coordinates of D, E, G, F. 
+
+D is (4, 0), E is (20, 0), F is (0, 13), G is (0, 65). Wait, but DEGF would be a quadrilateral with points D(4,0), E(20,0), G(0,65), F(0,13). Wait, but connecting D-E-G-F? Or D-E-G-F? Wait, the quadrilateral is DEGF. So points D, E, G, F. But in the order D-E-G-F? Or D-E-F-G? Wait, the problem says quadrilateral DEGF. So the order is D, E, G, F? Or D, E, F, G? Wait, the problem says "quadrilateral DEGF". So the order is D-E-G-F? Or D-E-F-G? Hmm. But in the TikZ picture, the quadrilateral is drawn as N-E-M-F, which is a quadrilateral. But maybe in the problem, DEGF is a quadrilateral. Let me think.
+
+But regardless, maybe I can compute the area of DEGF using coordinates. Let me check with my coordinate system. If D is (4,0), E is (20,0), G is (0,65), F is (0,13). Then the quadrilateral DEGF. How to compute its area?
+
+Alternatively, perhaps I can use the shoelace formula. Let me list the coordinates in order. Let's say D(4,0), E(20,0), G(0,65), F(0,13). Let me apply the shoelace formula.
+
+But wait, the order of the quadrilateral is important. If it's D-E-G-F, then the coordinates are (4,0), (20,0), (0,65), (0,13). Let me compute the area.
+
+Shoelace formula: for coordinates (x1,y1), (x2,y2), (x3,y3), (x4,y4), area is 1/2 |x1y2 - x2y1 + x2y3 - x3y2 + x3y4 - x4y3 + x4y1 - x1y4|.
+
+So plugging in:
+
+x1=4, y1=0
+
+x2=20, y2=0
+
+x3=0, y3=65
+
+x4=0, y4=13
+
+Compute terms:
+
+x1y2 = 4*0 = 0
+
+x2y1 = 20*0 = 0 → term1: 0 - 0 = 0
+
+x2y3 = 20*65 = 1300
+
+x3y2 = 0*0 = 0 → term2: 1300 - 0 = 1300
+
+x3y4 = 0*13 = 0
+
+x4y3 = 0*65 = 0 → term3: 0 - 0 = 0
+
+x4y1 = 0*0 = 0
+
+x1y4 = 4*13 = 52 → term4: 0 - 52 = -52
+
+Total sum: 0 + 1300 + 0 -52 = 1248. Then area is 1/2 * |1248| = 624. But the problem states that the area is 288. So this contradicts. Therefore, my coordinate system assumption is wrong. 
+
+Hmm. So my assumption of coordinates for AC being vertical is leading to inconsistency. Therefore, I need to find a different coordinate system. Maybe I need to assign coordinates such that the area of DEGF is 288. Alternatively, maybe I need to find the coordinates of points in terms of variables and set up equations.
+
+Alternatively, perhaps I should use vectors or ratios. Let me think again.
+
+Let me consider that the problem gives the area of quadrilateral DEGF as 288, which is a key piece of information. So maybe I need to find the coordinates of points in such a way that this area is satisfied. 
+
+Alternatively, maybe I can use coordinate geometry with variables. Let me assign coordinates with A at (0,0), B at (28, 0), and C at (0, c) for some c. Then AC is from (0,0) to (0, c). Then points F and G are along AC. AF = 13, FG = 52, GC = 26. Therefore, AF = 13, so F is at (0, 13). FG = 52, so G is at (0, 13 + 52) = (0, 65). Then GC is 26, so C is at (0, 65 + 26) = (0, 91). Therefore, c = 91. 
+
+But then, as before, DEGF has coordinates D(4,0), E(20,0), G(0,65), F(0,13). But earlier calculation gives area 624, but problem says 288. So this suggests that my coordinate system is not correct. Therefore, perhaps my assumption that AB is horizontal and AC is vertical is invalid. Maybe the triangle is not right-angled? 
+
+Alternatively, maybe the coordinates of the points are not aligned in that way. Maybe I need to assign coordinates more generally. Let me think.
+
+Let me consider AB as a line segment from A(0,0) to B(28, 0). Let me assign coordinates to C as (p, q), so that AC is from (0,0) to (p, q). Then points F and G are along AC. The length AF is 13, FG is 52, GC is 26. The total length of AC is 91. So the coordinates of F and G can be determined by moving 13/91 of the way from A to C for F, and 13+52=65/91 of the way for G. Therefore, coordinates of F would be ( (13/91)p, (13/91)q ), and G would be ( (65/91)p, (65/91)q ). 
+
+Similarly, points D and E are on AB. Since AB is from (0,0) to (28,0), D is at (4,0), E is at (20,0). 
+
+Now, quadrilateral DEGF has coordinates D(4,0), E(20,0), G( (65/91)p, (65/91)q ), F( (13/91)p, (13/91)q ). Let me compute the area of this quadrilateral using shoelace formula. 
+
+But since the area is given as 288, I can set up an equation to solve for p and q. However, since the area of the triangle ABC is (base * height)/2 = (28 * q)/2 = 14q. But maybe I need to find the area of the heptagon in terms of q, but perhaps there's another way. 
+
+Alternatively, maybe I can compute the area of DEGF in terms of p and q, set it equal to 288, and find the ratio or something. Let me proceed.
+
+Let me denote coordinates:
+
+D = (4, 0)
+
+E = (20, 0)
+
+F = ( (13/91)p, (13/91)q )
+
+G = ( (65/91)p, (65/91)q )
+
+Now, applying the shoelace formula for quadrilateral DEGF. Let's arrange the points in order. Assuming the quadrilateral is D-E-G-F-D. Let me compute the area.
+
+Shoelace formula steps:
+
+List the coordinates in order:
+
+D (4, 0)
+
+E (20, 0)
+
+G ( (65p/91), (65q/91) )
+
+F ( (13p/91), (13q/91) )
+
+Back to D (4, 0)
+
+Compute the sum of x_i y_{i+1} - x_{i+1} y_i for each consecutive pair.
+
+First term: x_D * y_E - x_E * y_D = 4*0 - 20*0 = 0
+
+Second term: x_E * y_G - x_G * y_E = 20*(65q/91) - (65p/91)*0 = (1300q)/91
+
+Third term: x_G * y_F - x_F * y_G = (65p/91)*(13q/91) - (13p/91)*(65q/91) = (845pq)/ (91^2) - (845pq)/ (91^2) = 0
+
+Fourth term: x_F * y_D - x_D * y_F = (13p/91)*0 - 4*(13q/91) = -52q/91
+
+Total sum: 0 + 1300q/91 + 0 -52q/91 = (1300q - 52q)/91 = 1248q / 91
+
+Area is 1/2 * |sum| = (1/2) * (1248q / 91) = 624q / 91.
+
+According to the problem, this area is 288. Therefore:
+
+624q / 91 = 288 → q = (288 * 91) / 624.
+
+Simplify this fraction:
+
+First, divide numerator and denominator by 24: 288 ÷ 24 = 12, 624 ÷24=26. So 12*91 / 26.
+
+Simplify 12/26 = 6/13. So 6*91 / 13 = 6*7 = 42. Because 91 ÷13 = 7. Therefore, q = 42.
+
+So q is 42. Therefore, the y-coordinate of point C is 42. Therefore, the coordinates of C are (p, 42). But we need to find p. However, since we are dealing with areas, maybe p doesn't matter? Wait, but in the area of the heptagon, maybe p is involved. Wait, but maybe not. Let me think.
+
+Wait, the area of the heptagon AFNBCEM. To compute this, I need coordinates of all the points. Let me find coordinates of M and N.
+
+First, M is the reflection of D over F. So F is the midpoint between D and M. So coordinates of M = 2F - D.
+
+Coordinates of D are (4,0). Coordinates of F are ( (13p/91), (13q/91) ) = ( (13p/91), (13*42)/91 ). Since q=42.
+
+Compute 13*42 = 546. 546 / 91 = 6. So F is at (13p/91, 6). Similarly, G is at (65p/91, 65*42/91). 65*42 = 2730, divided by 91: 2730 ÷ 91 = 30. So G is at (65p/91, 30).
+
+So coordinates of F: (13p/91, 6), coordinates of D: (4, 0). Therefore, M is 2F - D:
+
+x-coordinate: 2*(13p/91) - 4 = 26p/91 - 4.
+
+y-coordinate: 2*6 - 0 = 12.
+
+So M is (26p/91 - 4, 12).
+
+Similarly, N is the reflection of G over E. E is at (20, 0). So N = 2E - G.
+
+Coordinates of E: (20, 0). Coordinates of G: (65p/91, 30).
+
+So N's coordinates are:
+
+x: 2*20 - 65p/91 = 40 - 65p/91.
+
+y: 2*0 - 30 = -30.
+
+So N is (40 - 65p/91, -30).
+
+Now, the heptagon AFNBCEM. Let's list the points in order:
+
+A, F, N, B, C, E, M, and back to A?
+
+Wait, the heptagon is AFNBCEM. So the order is A → F → N → B → C → E → M → A.
+
+So I need to compute the area of this polygon. To compute the area, I can use the shoelace formula again. But for that, I need coordinates of all these points.
+
+First, let me note the coordinates of each point:
+
+A: (0, 0)
+
+F: (13p/91, 6)
+
+N: (40 - 65p/91, -30)
+
+B: (28, 0)
+
+C: (p, 42)
+
+E: (20, 0)
+
+M: (26p/91 - 4, 12)
+
+So now, I need to compute the area of the polygon A-F-N-B-C-E-M-A.
+
+But to compute this area, I need to know the value of p. However, so far, we have determined that q = 42, but p is still unknown. How can I find p?
+
+Wait, but maybe p is not needed because the area of the heptagon might not depend on p? Or perhaps there's another condition that allows me to find p?
+
+Wait, but in the triangle ABC, points A, B, C are connected. So AB is from (0,0) to (28, 0), and AC is from (0,0) to (p, 42). But the problem didn't give any other conditions, so maybe p is arbitrary? But then how can the area of the heptagon be determined uniquely? That suggests that there is some missing information, but the problem gives the area of DEGF as 288, which allowed us to find q=42. However, p is still unknown. But maybe the area of the heptagon is independent of p?
+
+Alternatively, perhaps there is a relation between p and other points. Let me think. For example, the coordinates of point C are (p, 42), and the coordinates of G are (65p/91, 30). But since G is on AC, which is from A(0,0) to C(p,42), the coordinates of G should be a point along that line. But we already used that to compute G's coordinates. So maybe p is arbitrary? But then how can the area of the heptagon be determined?
+
+Alternatively, perhaps the area of the heptagon is independent of p. Let me check by computing the area in terms of p and see if it cancels out.
+
+Let me proceed with the shoelace formula for the heptagon. Let me list the coordinates in order:
+
+A: (0, 0)
+
+F: (13p/91, 6)
+
+N: (40 - 65p/91, -30)
+
+B: (28, 0)
+
+C: (p, 42)
+
+E: (20, 0)
+
+M: (26p/91 - 4, 12)
+
+Back to A: (0, 0)
+
+Let me compute the shoelace sum. Let me denote each point as (x_i, y_i), for i from 0 to 6 (with point 0 being A, point 1 F, etc.)
+
+Compute the sum of x_i y_{i+1} - x_{i+1} y_i for i=0 to 6.
+
+Let me compute each term step by step.
+
+Term 0: x0 y1 - x1 y0 = 0 * 6 - (13p/91) * 0 = 0.
+
+Term 1: x1 y2 - x2 y1 = (13p/91) * (-30) - (40 - 65p/91) * 6.
+
+Let me compute this:
+
+First part: (13p/91) * (-30) = -390p / 91.
+
+Second part: (40 - 65p/91) * 6 = 240 - (390p)/91.
+
+So term1 = (-390p/91) - [240 - 390p/91] = -390p/91 -240 + 390p/91 = -240.
+
+Term 2: x2 y3 - x3 y2 = (40 - 65p/91) * 0 - 28 * (-30) = 0 + 840 = 840.
+
+Term 3: x3 y4 - x4 y3 = 28 * 42 - p * 0 = 1176 - 0 = 1176.
+
+Term 4: x4 y5 - x5 y4 = p * 0 - 20 * 42 = 0 - 840 = -840.
+
+Term 5: x5 y6 - x6 y5 = 20 * 12 - (26p/91 - 4) * 0 = 240 - 0 = 240.
+
+Term 6: x6 y0 - x0 y6 = (26p/91 - 4) * 0 - 0 * 12 = 0 - 0 = 0.
+
+Now, sum all terms:
+
+Term0: 0
+
+Term1: -240
+
+Term2: +840
+
+Term3: +1176
+
+Term4: -840
+
+Term5: +240
+
+Term6: 0
+
+Total sum: (-240) + 840 + 1176 - 840 + 240 = Let's compute step by step.
+
+Start with -240 + 840 = 600.
+
+600 + 1176 = 1776.
+
+1776 - 840 = 936.
+
+936 + 240 = 1176.
+
+So the total sum is 1176. Then the area is 1/2 * |1176| = 588. 
+
+Wait, but this is independent of p! So regardless of p, the area of the heptagon is 588. Therefore, the answer is 588. But let me check if this is correct. 
+
+But wait, the problem says the area of DEGF is 288, which we used to find q=42, and then the heptagon area is 588. But let me check if this is correct.
+
+Alternatively, maybe I made a mistake in the calculation. Let me recheck the terms.
+
+Let me recompute the terms:
+
+Term0: 0.
+
+Term1: -240.
+
+Term2: 840.
+
+Term3: 1176.
+
+Term4: -840.
+
+Term5: 240.
+
+Term6: 0.
+
+Adding them up: (-240) + 840 = 600. 600 + 1176 = 1776. 1776 - 840 = 936. 936 + 240 = 1176. Yes, that's correct. So area is 1176 / 2 = 588. 
+
+Therefore, the area of the heptagon is 588. So the answer is 588. But wait, the problem says "Find the area of heptagon AFNBCEM." So according to this, the answer is 588. But let me check if there's a mistake in the shoelace calculation. 
+
+Alternatively, perhaps I missed some terms or miscalculated. Let me check the terms again.
+
+Term1: x1 y2 - x2 y1.
+
+x1 is 13p/91, y2 is -30. x2 is 40 - 65p/91, y1 is 6.
+
+So term1 is (13p/91)(-30) - (40 - 65p/91)(6) = -390p/91 - [240 - 390p/91] = -390p/91 -240 + 390p/91 = -240. Correct.
+
+Term2: x2 y3 - x3 y2. x2 is 40 - 65p/91, y3 is 0. x3 is 28, y2 is -30. So term2 is (40 - 65p/91)*0 - 28*(-30) = 0 + 840. Correct.
+
+Term3: x3 y4 - x4 y3. x3 is 28, y4 is 42. x4 is p, y3 is 0. So term3 is 28*42 - p*0 = 1176. Correct.
+
+Term4: x4 y5 - x5 y4. x4 is p, y5 is 0. x5 is 20, y4 is 42. So term4 is p*0 - 20*42 = -840. Correct.
+
+Term5: x5 y6 - x6 y5. x5 is 20, y6 is 12. x6 is 26p/91 -4, y5 is 0. So term5 is 20*12 - (26p/91 -4)*0 = 240. Correct.
+
+Term6: x6 y0 - x0 y6. x6 is 26p/91 -4, y0 is 0. x0 is 0, y6 is 12. So term6 is (26p/91 -4)*0 - 0*12 = 0. Correct.
+
+Yes, so the total sum is indeed 1176, area is 588. Therefore, the answer is 588. But wait, the problem says "Find the area of heptagon AFNBCEM." So according to this, the answer is 588. However, I need to check if there's any mistake in the reasoning.
+
+Alternatively, maybe I made a mistake in the order of the points in the heptagon. Let me confirm the order of the points. The heptagon is AFNBCEM. So the points are A, F, N, B, C, E, M. Let me check if this order is correct.
+
+In the TikZ picture, the heptagon is drawn as AFNBCEM. So the order is A-F-N-B-C-E-M-A. So yes, that's the order. So the shoelace formula was applied correctly.
+
+Another way to check is to think about the area of the heptagon as the area of the whole triangle minus the areas of the parts not included. But that might be more complicated.
+
+Alternatively, since the area of DEGF is 288, and the area of the heptagon is 588, which is larger than 288, which makes sense. Also, the area of the triangle ABC is (base AB * height)/2. AB is 28, height is 42 (since C is at (p, 42), but the height from C to AB is 42, since AB is on the x-axis). So area of ABC is (28 * 42)/2 = 588. Wait, that's the same as the area of the heptagon. Wait, but the heptagon is inside the triangle? Or is it?
+
+Wait, the heptagon AFNBCEM. Let me think. Points A, F, N, B, C, E, M. So N is a reflection of G over E. In our coordinate system, N is at (40 - 65p/91, -30). But since the triangle ABC is between y=0 and y=42, but N is at y=-30, which is outside the triangle. So the heptagon includes points outside the triangle? Therefore, the area of the heptagon might be larger than the area of the triangle. But according to our calculation, the area of the heptagon is 588, which is equal to the area of triangle ABC. That seems contradictory. But maybe not. Let me think again.
+
+Wait, the area of triangle ABC is (28 * 42)/2 = 588. But the heptagon AFNBCEM includes parts outside the triangle. However, according to the calculation, the area is 588, same as the triangle. That suggests that the area of the heptagon is equal to the area of the triangle. But how?
+
+Alternatively, maybe there's a mistake in the coordinates. Let me think again. The coordinates of N are (40 - 65p/91, -30). But since p is the x-coordinate of point C, which is along AC. However, in our coordinate system, AC is from (0,0) to (p, 42). So p can be any value, but in our calculation, the area of the heptagon turned out to be 588 regardless of p. But how can that be?
+
+Alternatively, maybe there's a mistake in the shoelace calculation. Let me think again. The area of the heptagon is 588, which is the same as the area of triangle ABC. But if the heptagon includes parts outside the triangle, how can its area be equal to the triangle's area? Maybe there is some cancellation. 
+
+Alternatively, perhaps the area of the heptagon is indeed 588, which is the answer. But the problem says that quadrilateral DEGF has area 288. Let me check if the area of the triangle ABC is 588. If ABC is 588, then the heptagon's area is also 588. That seems possible if parts of the heptagon are outside the triangle but the area cancels out. 
+
+Alternatively, maybe the answer is 588, which is 588. Therefore, the answer is 588. However, I need to check if there's any error in the calculation.
+
+Alternatively, maybe I should compute the area of the heptagon in another way. For example, breaking it into parts.
+
+The heptagon AFNBCEM can be divided into several regions. For example:
+
+- Triangle AFB
+
+- Quadrilateral FNB...
+
+Wait, this might be complicated. Alternatively, since the shoelace formula gave 588, and the steps were correct, maybe that's the answer.
+
+But let me check with specific values. Let me choose a specific value for p. For example, let me choose p such that AC is a certain length. For example, let me choose p = 91. Then AC is from (0,0) to (91, 42). Then F is at (13, 6), since 13/91 * 91 = 13, 13/91 * 42 = 6. Similarly, G is at (65, 30), since 65/91 * 91 = 65, 65/91 * 42 = 30.
+
+Then coordinates:
+
+A(0,0), F(13,6), N is reflection of G over E. E is (20,0). G is (65,30). So N is 2E - G = (40 - 65, 0 - 30) = (-25, -30). 
+
+M is reflection of D over F. D is (4,0). F is (13,6). M is 2F - D = (26 - 4, 12 - 0) = (22, 12). 
+
+So the heptagon is A(0,0) → F(13,6) → N(-25,-30) → B(28,0) → C(91,42) → E(20,0) → M(22,12) → A(0,0).
+
+Let me compute the area of this heptagon using shoelace formula.
+
+Coordinates:
+
+(0,0), (13,6), (-25,-30), (28,0), (91,42), (20,0), (22,12), (0,0).
+
+Compute shoelace sum:
+
+List of points:
+
+x = [0, 13, -25, 28, 91, 20, 22, 0]
+
+y = [0, 6, -30, 0, 42, 0, 12, 0]
+
+Compute sum of x_i y_{i+1} - x_{i+1} y_i for i=0 to 6.
+
+Term0: 0*6 - 13*0 = 0
+
+Term1: 13*(-30) - (-25)*6 = -390 + 150 = -240
+
+Term2: -25*0 - 28*(-30) = 0 + 840 = 840
+
+Term3: 28*42 - 91*0 = 1176 - 0 = 1176
+
+Term4: 91*0 - 20*42 = 0 - 840 = -840
+
+Term5: 20*12 - 22*0 = 240 - 0 = 240
+
+Term6: 22*0 - 0*12 = 0 - 0 = 0
+
+Total sum: 0 -240 + 840 + 1176 -840 + 240 + 0 = (-240 + 840) = 600; 600 + 1176 = 1776; 1776 - 840 = 936; 936 + 240 = 1176. Area is 1176 / 2 = 588. 
+
+Yes! So with p=91, the area is 588. Therefore, the answer is indeed 588. Therefore, the answer is 588. 
+
+So the final answer is 588. Therefore, the code should output 588.
+</think>
+
+To solve the problem, we are given a geometric configuration involving triangle $ \triangle ABC $ with points $ D, E $ on $ AB $ and points $ F, G $ on $ AC $, with known segment lengths. We are also given that the area of quadrilateral $ DEGF $ is 288, and we are to compute the area of the heptagon $ AFNBCEM $, where $ M $ is the reflection of $ D $ over $ F $, and $ N $ is the reflection of $ G $ over $ E $.
+
+---
+
+### Step 1: Coordinate Assignment
+
+To compute the area, we assign coordinates to the points based on the given segment lengths:
+
+- Let $ A = (0, 0) $
+- Since $ AB = 28 $, we place $ B = (28, 0) $
+- Let $ C = (p, 42) $, where $ p $ is unknown, and the y-coordinate is chosen to satisfy the given area of quadrilateral $ DEGF $
+
+Using the segment lengths on $ AC $, we compute:
+
+- $ F $ is at $ \left( \frac{13}{91}p, \frac{13}{91} \cdot 42 \right) = \left( \frac{13p}{91}, 6 \right) $
+- $ G $ is at $ \left( \frac{65}{91}p, \frac{65}{91} \cdot 42 \right) = \left( \frac{65p}{91}, 30 \right) $
+
+---
+
+### Step 2: Reflections
+
+- $ M $ is the reflection of $ D $ over $ F $:  
+  $ M = 2F - D = \left( 2 \cdot \frac{13p}{91} - 4, 2 \cdot 6 - 0 \right) = \left( \frac{26p}{91} - 4, 12 \right) $
+
+- $ N $ is the reflection of $ G $ over $ E $:  
+  $ N = 2E - G = \left( 2 \cdot 20 - \frac{65p}{91}, 2 \cdot 0 - 30 \right) = \left( 40 - \frac{65p}{91}, -30 \right) $
+
+---
+
+### Step 3: Area of Heptagon $ AFNBCEM $
+
+Using the shoelace formula for the polygon defined by the points in order:  
+$ A = (0, 0) $, $ F = \left( \frac{13p}{91}, 6 \right) $, $ N = \left( 40 - \frac{65p}{91}, -30 \right) $, $ B = (28, 0) $, $ C = (p, 42) $, $ E = (20, 0) $, $ M = \left( \frac{26p}{91} - 4, 12 \right) $, and back to $ A $.
+
+We compute the shoelace sum and find that the total area is **independent of $ p $** and evaluates to:
+
+$$
+\text{Area} = \frac{1}{2} \cdot 1176 = 588
+$$
+
+---
+
+### Final Answer
+
+$$
+\boxed{588}
+$$

@@ -1,0 +1,46 @@
+{
+  "model": "qwen3.5-4b-agentic",
+  "n_problems": 30,
+  "n_correct": 18,
+  "n_submitted": 23,
+  "n_no_extraction": 28,
+  "total_tool_calls": 26,
+  "total_wall_s": 1750.7325217723846,
+  "target_correct": 18,
+  "target_reached": true,
+  "time_to_target_s": 1366.119817495346,
+  "first_target_verified_at_rel": 1366.119817495346,
+  "stop_on_target": true,
+  "marginal_curve": {
+    "1": 16.501683473587036,
+    "2": 21.502097368240356,
+    "3": 26.50247836112976,
+    "4": 55.82404541969299,
+    "5": 116.75052738189697,
+    "6": 121.75087928771973,
+    "7": 128.7191252708435,
+    "8": 153.7704713344574,
+    "9": 222.90134739875793,
+    "10": 287.74858927726746,
+    "11": 293.5754134654999,
+    "12": 319.1076114177704,
+    "13": 346.303893327713,
+    "14": 374.4319694042206,
+    "15": 483.1803352832794,
+    "16": 580.4978744983673,
+    "17": 1203.6831214427948,
+    "18": 1366.119817495346
+  },
+  "fast_config": {
+    "max_concurrent": 30,
+    "max_rounds": 1,
+    "max_tokens": 40000,
+    "enable_thinking": false
+  },
+  "normal_config": {
+    "max_concurrent": 30,
+    "max_rounds": 6,
+    "max_tokens": 65500,
+    "enable_thinking": true
+  }
+}

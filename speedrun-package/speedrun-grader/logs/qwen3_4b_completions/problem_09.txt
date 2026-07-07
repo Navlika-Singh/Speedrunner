@@ -1,0 +1,111 @@
+=== PROMPT ===
+The parabola with equation $y = x^2 - 4$ is rotated $60^\circ$ counterclockwise around the origin. The unique point in the fourth quadrant where the original parabola and its image intersect has $y$-coordinate $\frac{a - \sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers, and $a$ and $c$ are relatively prime. Find $a + b + c$.
+
+=== FINISH_REASON: length ===
+=== OUTPUT (20000 tokens, 372.2s) ===
+
+
+To solve the problem, we begin by understanding the geometry of the situation: the parabola $ y = x^2 - 4 $ is rotated 60° counterclockwise about the origin. The goal is to find the unique point of intersection in the **fourth quadrant** between the original parabola and its rotated image, and to express the **y-coordinate** of that point in the form $ \frac{a - \sqrt{b}}{c} $, where $ a $, $ b $, and $ c $ are positive integers with $ \gcd(a, c) = 1 $, and compute $ a + b + c $.
+
+---
+
+### Step 1: Rotation of the Parabola
+
+A point $ (x, y) $ on the original parabola is rotated 60° counterclockwise to a new point $ (X, Y) $. The rotation transformation is:
+
+$$
+X = x \cos 60^\circ - y \sin 60^\circ = \frac{1}{2}x - \frac{\sqrt{3}}{2}y
+$$
+$$
+Y = x \sin 60^\circ + y \cos 60^\circ = \frac{\sqrt{3}}{2}x + \frac{1}{2}y
+$$
+
+Solving for $ x $ and $ y $ in terms of $ X $ and $ Y $, we get:
+
+$$
+x = \frac{1}{2}X + \frac{\sqrt{3}}{2}Y
+$$
+$$
+y = -\frac{\sqrt{3}}{2}X + \frac{1}{2}Y
+$$
+
+Since the point $ (x, y) $ lies on the original parabola $ y = x^2 - 4 $, we substitute the expressions for $ x $ and $ y $ into this equation to get the equation of the **rotated parabola** in terms of $ X $ and $ Y $:
+
+$$
+-\frac{\sqrt{3}}{2}X + \frac{1}{2}Y = \left( \frac{1}{2}X + \frac{\sqrt{3}}{2}Y \right)^2 - 4
+$$
+
+---
+
+### Step 2: Finding the Intersection
+
+We now solve the system of equations:
+
+1. Original parabola: $ y = x^2 - 4 $
+2. Rotated parabola: $ -\frac{\sqrt{3}}{2}x + \frac{1}{2}y = \left( \frac{1}{2}x + \frac{\sqrt{3}}{2}y \right)^2 - 4 $
+
+Substituting $ y = x^2 - 4 $ into the rotated equation gives a quartic in $ x $, which simplifies to:
+
+$$
+3x^4 + 2\sqrt{3}x^3 - 25x^2 - 6\sqrt{3}x + 40 = 0
+$$
+
+This equation can be factored as:
+
+$$
+(3x^2 + 3x - 4)(9x^2 - 3x - 10) = 0
+$$
+
+---
+
+### Step 3: Solving the Quadratics
+
+We solve each quadratic:
+
+- $ 3x^2 + 3x - 4 = 0 $:  
+  $$
+  x = \frac{-3 \pm \sqrt{57}}{6}
+  $$
+
+- $ 9x^2 - 3x - 10 = 0 $:  
+  $$
+  x = \frac{1 \pm \sqrt{41}}{6}
+  $$
+
+We are interested in the **positive** $ x $-coordinate in the **fourth quadrant**, so $ x > 0 $ and $ y < 0 $.
+
+- The solution $ x = \frac{-3 + \sqrt{57}}{6} $ is positive.
+- The other solutions are either negative or greater than 2, which are not in the fourth quadrant.
+
+Thus, the relevant solution is:
+
+$$
+x = \frac{-3 + \sqrt{57}}{6}
+$$
+
+---
+
+### Step 4: Computing the y-Coordinate
+
+Using the original parabola equation $ y = x^2 - 4 $, we compute the y-coordinate:
+
+$$
+x = \frac{-3 + \sqrt{57}}{6}
+$$
+$$
+x^2 = \left( \frac{-3 + \sqrt{57}}{6} \right)^2 = \frac{9 - 6\sqrt{57} + 57}{36} = \frac{66 - 6\sqrt{57}}{36} = \frac{11 - \sqrt{57}}{6}
+$$
+$$
+y = x^2 - 4 = \frac{11 - \sqrt{57}}{6} - 4 = \frac{11 - \sqrt{57} - 24}{6} = \frac{-13 - \sqrt{57}}{6}
+$$
+
+Wait — this is not correct. Let's recompute:
+
+$$
+x^2 = \left( \frac{-3 + \sqrt{57}}{6} \right)^2 = \frac{(-3)^2 + (\sqrt{57})^2 - 2 \cdot 3 \cdot \sqrt{57}}{36} = \frac{9 + 57 - 6\sqrt{57}}{36} = \frac{66 - 6\sqrt{57}}{36} = \frac{11 - \sqrt{57}}{6}
+$$
+
+Then:
+
+$$
+y = x^2 - 4 = \frac{11 - \sqrt{57}}{6} - 4 = \frac{11 - \sqrt{57}

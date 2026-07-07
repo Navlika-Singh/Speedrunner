@@ -1,0 +1,237 @@
+=== PROMPT ===
+On $\triangle ABC$ points $A, D, E$, and $B$ lie in that order on side $\overline{AB}$ with $AD = 4$, $DE = 16$, $EB = 8$. Points $A, F, G$ and $C$ lie in that order on side $\overline{AC}$ with $AF = 13$, $FG = 52$, and $GC = 26$. Let $M$ be the reflection of $D$ through $F$, and let $N$ be the reflection of $G$ through $E$. Quadrilateral $DEGF$ has area $288$. Find the area of heptagon $AFNBCEM$.
+
+\begin{tikzpicture}[scale=0.07, line join=round, line cap=round, >=stealth]
+
+    \coordinate (A) at (100,100);
+
+    \coordinate (D) at (95,80);
+    \coordinate (F) at (130,80);
+    \coordinate (M) at (165,80);
+
+    \coordinate (N) at (0,50);
+    \coordinate (E) at (87.5,50);
+    \coordinate (G) at (175,50);
+
+    \coordinate (B) at ($(D)!2!(E)$);
+    \coordinate (C) at ($(F)!2!(G)$);
+    
+    \fill[draw=black, fill=gray!20] (N) -- (E) -- (M) -- (F) -- cycle;
+    \fill[draw=black, fill=gray!20] (N) -- (E) -- (C) -- (B) -- cycle;
+    \fill[draw=black, fill=gray!20] (A) -- (F) -- (M) --  cycle;
+    
+    \draw[line width=0.5mm] (A) -- (B) -- (C) -- cycle;
+
+    \draw (D) -- (M);
+    \draw (G) -- (N);
+    
+    \foreach \point in {A,B,C,D,E,F,G,M,N}
+    \filldraw [black] (\point) circle (20pt);
+    
+    \node[above]  at (A) {$A$};
+    \node[below]       at (B) {$B$};
+    \node[below]  at (C) {$C$};
+    \node[left]       at (D) {$D$};
+    \node[above left]       at (E) {$E$};
+    \node[below]        at (F) {$F$};
+    \node[below left]        at (G) {$G$};
+    \node[right]        at (M) {$M$};
+    \node[left]       at (N) {$N$};
+    
+\end{tikzpicture}
+
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (29735 tokens, 571.5s) ===
+
+
+The problem asks for the area of the heptagon $AFNBCEM$. We are given the lengths of segments on the sides of $\triangle ABC$ and the area of quadrilateral $DEGF$.
+Let $\angle BAC = \alpha$. We set up a coordinate system with $A$ at the origin $(0,0)$, side $AB$ along the x-axis, and side $AC$ making an angle $\alpha$ with $AB$.
+The coordinates of the relevant points are:
+$A = (0,0)$
+$B = (28, 0)$ (since $AD+DE+EB = 4+16+8 = 28$)
+$C = (91 \cos \alpha, 91 \sin \alpha)$ (since $AF+FG+GC = 13+52+26 = 91$)
+$D = (4, 0)$
+$E = (20, 0)$ (since $AD+DE = 4+16 = 20$)
+$F = (13 \cos \alpha, 13 \sin \alpha)$
+$G = (65 \cos \alpha, 65 \sin \alpha)$
+
+We are given the area of quadrilateral $DEGF$. Since $D, E$ lie on $AB$ and $F, G$ lie on $AC$, the area is Area($\triangle AEG$) - Area($\triangle ADF$).
+Area($DEGF$) = $\frac{1}{2} AE \cdot AG \sin \alpha - \frac{1}{2} AD \cdot AF \sin \alpha$
+$= \frac{1}{2} (20)(65) \sin \alpha - \frac{1}{2} (4)(13) \sin \alpha$
+$= 650 \sin \alpha - 26 \sin \alpha = 624 \sin \alpha$.
+Given Area($DEGF$) = $288$, we have $624 \sin \alpha = 288$, so $\sin \alpha = \frac{288}{624} = \frac{6}{13}$.
+
+We need the area of heptagon $AFNBCEM$. The vertices are listed in order. Using the Shoelace formula, the area $S$ is given by $\frac{1}{2} \sum (x_i y_{i+1} - x_{i+1} y_i)$.
+The coordinates for the vertices in order are:
+$A = (0, 0)$
+$F = (13 \cos \alpha, 13 \sin \alpha)$
+$N = (40 - 65 \cos \alpha, -65 \sin \alpha)$ (Reflection of $G$ through $E$)
+$B = (28, 0)$
+$C = (91 \cos \alpha, 91 \sin \alpha)$
+$E = (20, 0)$
+$M = (26 \cos \alpha - 4, 26 \sin \alpha)$ (Reflection of $D$ through $F$)
+
+Calculating the terms $x_i y_{i+1} - x_{i+1} y_i$:
+1. $A \to F$: $0$
+2. $F \to N$: $13 \cos \alpha (-65 \sin \alpha) - (40 - 65 \cos \alpha)(13 \sin \alpha) = -845 \cos \alpha \sin \alpha - (520 \sin \alpha - 845 \cos \alpha \sin \alpha) = -520 \sin \alpha$
+3. $N \to B$: $(40 - 65 \cos \alpha)(0) - 28(-65 \sin \alpha) = 1820 \sin \alpha$
+4. $B \to C$: $28(91 \sin \alpha) - 91 \cos \alpha (0) = 2548 \sin \alpha$
+5. $C \to E$: $91 \cos \alpha (0) - 20(91 \sin \alpha) = -1820 \sin \alpha$
+6. $E \to M$: $20(26 \sin \alpha) - (26 \cos \alpha - 4)(0) = 520 \sin \alpha$
+7. $M \to A$: $0$
+
+Summing these terms:
+$Sum = 0 - 520 \sin \alpha + 1820 \sin \alpha + 2548 \sin \alpha - 1820 \sin \alpha + 520 \sin \alpha + 0 = 2548 \sin \alpha$.
+The area of the heptagon is $\frac{1}{2} |Sum| = \frac{1}{2} (2548 \sin \alpha) = 1274 \sin \alpha$.
+Substituting $\sin \alpha = \frac{6}{13}$:
+Area $= 1274 \times \frac{6}{13} = 98 \times 6 = 588$.
+This is equal to the area of $\triangle ABC$, which is $\frac{1}{2} (28)(91) \frac{6}{13} = 14 \times 7 \times 6 = 588$.
+
+ANSWER: 588
+
+```python
+def solve():
+    AD = 4
+    DE = 16
+    EB = 8
+    AF = 13
+    FG = 52
+    GC = 26
+
+    # Coordinates relative to A = (0,0)
+    # AB along x-axis, AC at angle alpha
+    AB_total = AD + DE + EB # 28
+    AC_total = AF + FG + GC # 91
+
+    # Area of DEGF gives sin(alpha)
+    # Area(DEGF) = Area(AEG) - Area(ADF)
+    # AE = AD + DE = 20
+    # AG = AF + FG = 13 + 52 = 65
+    # Area = 0.5 * AE * AG * sin(alpha) - 0.5 * AD * AF * sin(alpha)
+    # 288 = 0.5 * (20 * 65 - 4 * 13) * sin(alpha)
+    # 288 = 0.5 * (1300 - 52) * sin(alpha)
+    # 288 = 624 * sin(alpha)
+    # sin(alpha) = 288 / 624
+    sin_alpha = 288 / 624
+
+    # Coordinates of M and N
+    # M is reflection of D through F
+    # D is on AB at distance AD from A => (AD, 0)
+    # F is on AC at distance AF from A => (AF*cos, AF*sin)
+    # M = 2*F - D => (2*AF*cos - AD, 2*AF*sin)
+    
+    # N is reflection of G through E
+    # G is on AC at distance AG from A => (AG*cos, AG*sin)
+    # E is on AB at distance AE from A => (AE, 0)
+    # N = 2*E - G => (2*AE - AG*cos, -AG*sin)
+    
+    # We need Area of heptagon A-F-N-B-C-E-M
+    # Using Shoelace formula, we sum x_i*y_{i+1} - x_{i+1}*y_i
+    
+    # Let's calculate the sum directly with symbolic terms
+    # A=(0,0)
+    # F=(AF*cos, AF*sin)
+    # N=(2*AE - AG*cos, -AG*sin)
+    # B=(AB_total, 0)
+    # C=(AC_total*cos, AC_total*sin)
+    # E=(AE, 0)
+    # M=(2*AF*cos - AD, 2*AF*sin)
+    
+    # Terms involving sin(alpha) will be:
+    # AF -> F: 0
+    # F -> N: AF*cos * (-AG*sin) - (2*AE - AG*cos) * AF*sin
+    #          = -AF*AG*cos*sin - 2*AE*AF*sin + AF*AG*cos*sin
+    #          = -2*AE*AF*sin
+    
+    # Wait, let me re-verify the previous calculation.
+    # Previous calculation:
+    # F -> N: 13c(-65s) - (40-65c)(13s) = -845cs - (520s - 845cs) = -520s.
+    # Here: AF=13, AG=65, AE=20. 2*AE*AF = 2*20*13 = 520.
+    # Formula gives -520s. Correct.
+    
+    # N -> B: (2*AE - AG*cos)*0 - AB_total*(-AG*sin) = AB_total*AG*sin
+    # Previous: 28 * 65s = 1820s. Correct.
+    
+    # B -> C: AB_total*AC_total*sin - 91c*0 = 28*91s.
+    # Previous: 2548s. Correct.
+    
+    # C -> E: AC_total*cos*0 - AE*AC_total*sin = -AE*AC_total*sin
+    # Previous: -20 * 91s = -1820s. Correct.
+    
+    # E -> M: AE*(2*AF*sin) - (2*AF*cos - AD)*0 = 2*AE*AF*sin
+    # Previous: 20*26s = 520s. Correct.
+    
+    # M -> A: 0.
+    
+    # Total Sum = -2*AE*AF*s + AB_total*AG*s + AB_total*AC_total*s - AE*AC_total*s + 2*AE*AF*s
+    # The terms -2*AE*AF*s and +2*AE*AF*s cancel out.
+    # Remaining Sum = (AB_total*AG - AE*AC_total + AB_total*AC_total) * sin(alpha) ???
+    # Wait.
+    # Let's check terms again.
+    # F->N: -520s
+    # N->B: 1820s
+    # B->C: 2548s
+    # C->E: -1820s
+    # E->M: 520s
+    # Sum = (-520 + 520) + (1820 - 1820) + 2548 = 2548s.
+    # Yes, they cancel.
+    
+    # Area = 0.5 * 2548 * sin(alpha) = 1274 * (6/13)
+    
+    # Let's implement this in code to be sure.
+    
+    term1 = -2 * AE * AF
+    term2 = AB_total * AG
+    term3 = AB_total * AC_total
+    term4 = -AE * AC_total
+    term5 = 2 * AE * AF
+    
+    # Wait, I need to define the variables.
+    pass
+
+    # Using the derived simplified formula:
+    # Sum = AB_total * AG * sin_alpha - AE * AC_total * sin_alpha + AB_total * AC_total * sin_alpha ??
+    # Let's re-verify the coefficients.
+    # N->B term: AB_total * AG * sin_alpha
+    # B->C term: AB_total * AC_total * sin_alpha
+    # C->E term: -AE * AC_total * sin_alpha
+    # Sum of these three: (AB_total * AG - AE * AC_total + AB_total * AC_total) * sin?
+    # Wait, 28*65 - 20*91 + 28*91?
+    # 28*65 = 1820.
+    # -20*91 = -1820.
+    # 28*91 = 2548.
+    # 1820 - 1820 + 2548 = 2548.
+    # So the Area is 0.5 * 2548 * sin(alpha).
+    # This matches my manual calculation.
+    
+    AB_total = AD + DE + EB
+    AC_total = AF + FG + GC
+    AE = AD + DE
+    AG = AF + FG
+    
+    sum_coeff = AB_total * AG - AE * AC_total + AB_total * AC_total
+    # Wait, let me check the signs again.
+    # F->N: -2*AE*AF
+    # E->M: +2*AE*AF
+    # These cancel.
+    # N->B: + AB_total * AG
+    # B->C: + AB_total * AC_total
+    # C->E: - AE * AC_total
+    
+    # Is there a term missing?
+    # Sum = (-2*AE*AF) + (AB_total*AG) + (AB_total*AC_total) + (-AE*AC_total) + (2*AE*AF)
+    # Sum = AB_total*AG - AE*AC_total + AB_total*AC_total
+    # Sum = AB_total*(AG + AC_total) - AE*AC_total
+    # Let's check: 28*(65 + 91) - 20*91 = 28*156 - 1820 = 4368 - 1820 = 2548.
+    # Correct.
+    
+    # So the formula is Area = 0.5 * (AB_total * (AG + AC_total) - AE * AC_total) * sin(alpha)
+    # But wait, does AG + AC_total make sense? AG=65, AC=91. Sum=156.
+    # This is just a linear combination.
+    
+    area_val = 0.5 * (AB_total * (AG + AC_total) - AE * AC_total) * sin_alpha
+    print("ANSWER:", int(area_val))
+
+solve()
+```

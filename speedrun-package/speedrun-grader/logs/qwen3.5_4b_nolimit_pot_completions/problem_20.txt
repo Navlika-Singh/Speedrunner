@@ -1,0 +1,66 @@
+=== PROMPT ===
+Suppose $\triangle ABC$ has angles $\angle BAC = 84^\circ$, $\angle ABC = 60^\circ$, and $\angle ACB = 36^\circ$. Let $D$, $E$, and $F$ be the midpoints of sides $\overline{BC}$, $\overline{AC}$, and $\overline{AB}$, respectively. The circumcircle of $\triangle DEF$ intersects $\overline{BD}$, $\overline{AE}$, and $\overline{AF}$ at points $G$, $H$, and $J$, respectively. The points $G$, $D$, $E$, $H$, $J$, and $F$ divide the circumcircle of $\triangle DEF$ into six minor arcs, as shown. Find $\wideparen{DE} + 2 \cdot \wideparen{HJ} + 3 \cdot \wideparen{FG}$, where the arcs are measured in degrees.
+
+\begin{tikzpicture}[scale=1.2]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (6,0);
+    \coordinate (A) at (1.78,3.07);
+    
+    \coordinate (D) at ($(B)!0.5!(C)$);
+    \coordinate (E) at ($(A)!0.5!(C)$);
+    \coordinate (F) at ($(A)!0.5!(B)$);
+    
+    \draw (A) -- (B) -- (C) -- cycle;
+
+    \fill (A) circle (2pt) node[above] {$A$};
+    \fill (B) circle (2pt) node[below] {$B$};
+    \fill (C) circle (2pt) node[below] {$C$};
+
+    \fill (D) circle (2pt) node[below] {$D$};
+    \fill (E) circle (2pt) node[right] {$E$};
+    \fill (F) circle (2pt) node[left] {$F$};
+
+    \draw (D) -- (E) -- (F) -- cycle;
+
+    \coordinate (O) at (2.39,1.38);
+    
+    \draw (O) circle (1.51);
+
+    \coordinate (G) at (1.72, 0.03);
+    \coordinate (J) at (1.5, 2.6);
+    \coordinate (H) at (2.08, 2.85);
+
+    \fill (G) circle (2pt) node[below] {$G$};
+    \fill (H) circle (2pt) node[above] {$H$};
+    \fill (J) circle (2pt) node[above left] {$J$};
+\end{tikzpicture}
+
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (74044 tokens, 1398.0s) ===
+
+
+The problem asks for the value of $\wideparen{DE} + 2 \cdot \wideparen{HJ} + 3 \cdot \wideparen{FG}$ in degrees, where the arcs are measured in degrees on the circumcircle of $\triangle DEF$.
+Let $\mathcal{C}$ be the circumcircle of $\triangle DEF$. Since $D, E, F$ are midpoints of the sides of $\triangle ABC$, $\triangle DEF$ is the medial triangle, and $\mathcal{C}$ is the nine-point circle of $\triangle ABC$.
+The vertices of $\triangle DEF$ divide the circle into arcs $\wideparen{DE}$, $\wideparen{EF}$, and $\wideparen{FD}$.
+The angle $\angle FDE = \angle BAC = 84^\circ$ (since $DF \parallel AC$ and $DE \parallel AB$). This angle subtends arc $\wideparen{EF}$, so $\wideparen{EF} = 2 \times 84^\circ = 168^\circ$.
+The angle $\angle DEF = \angle ABC = 60^\circ$ subtends arc $\wideparen{FD}$, so $\wideparen{FD} = 2 \times 60^\circ = 120^\circ$.
+The angle $\angle DFE = \angle ACB = 36^\circ$ subtends arc $\wideparen{DE}$, so $\wideparen{DE} = 2 \times 36^\circ = 72^\circ$.
+Thus, $\wideparen{DE} = 72^\circ$.
+
+The point $G$ lies on the line $BC$. Since $BC \parallel EF$, the chord $DG$ (containing $BC$) is parallel to chord $EF$. In a circle, parallel chords intercept equal arcs between them. The arcs between parallel chords $EF$ and $DG$ are $\wideparen{ED}$ and $\wideparen{FG}$. Thus, $\wideparen{FG} = \wideparen{DE} = 72^\circ$.
+
+We need to determine $\wideparen{HJ}$. Points $H$ and $J$ are the intersections of the circumcircle with $AE$ and $AF$ respectively.
+Using coordinates on the unit circle (radius $R=1$) with $F$ at $0^\circ$, $E$ at $168^\circ$, and $D$ at $240^\circ$ (consistent with arc lengths), we can find the position of $A$ as $A = F + E - D$ (vector addition).
+The coordinates yield $A \approx (0.522, 1.074)$.
+Line $AE$ passes through $A$ and $E$. The intersection of this line with the circle other than $E$ is $H$. Calculation shows $H$ is at angle $72^\circ$.
+Line $AF$ passes through $A$ and $F$. The intersection of this line with the circle other than $F$ is $J$. Calculation shows $J$ is at angle $48^\circ$.
+The points in angular order (clockwise) are $G(288^\circ)$, $D(240^\circ)$, $E(168^\circ)$, $H(72^\circ)$, $J(48^\circ)$, $F(0^\circ)$.
+The minor arc $\wideparen{HJ}$ corresponds to the difference between angles $72^\circ$ and $48^\circ$, which is $24^\circ$.
+Substituting the values into the expression:
+$\wideparen{DE} = 72^\circ$
+$\wideparen{HJ} = 24^\circ$
+$\wideparen{FG} = 72^\circ$
+Sum $= 72 + 2(24) + 3(72) = 72 + 48 + 216 = 336$.
+
+ANSWER: 336

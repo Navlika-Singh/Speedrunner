@@ -1,0 +1,653 @@
+=== PROMPT ===
+Let $N$ denote the numbers of ordered triples of positive integers $(a, b, c)$ such that $a, b, c \le 3^6$ and $a^3 + b^3 + c^3$ is a multiple of $3^7$. Find the remainder when $N$ is divided by $1000$.
+
+=== FINISH_REASON: stop ===
+=== OUTPUT (17191 tokens, 409.7s) ===
+<think>
+Okay, let's try to tackle this problem. So, we need to find the number of ordered triples (a, b, c) where each of a, b, c is a positive integer ≤ 3^6, and the sum a³ + b³ + c³ is divisible by 3⁷. Then, take that number modulo 1000.
+
+First, I need to understand the constraints. The numbers a, b, c can be from 1 to 3^6. Let me note that 3^6 is 729. So each of a, b, c is between 1 and 729 inclusive.
+
+The main challenge is to count the number of triples where the sum of their cubes is divisible by 3^7, which is 2187. But since 3^7 is a large exponent, maybe there's a way to use modular arithmetic properties here.
+
+Since we are dealing with divisibility by 3^7, perhaps it's helpful to consider the problem modulo 3^7. However, directly computing this for all possible triples would be computationally intensive, given that there are 729^3 possible triples. But maybe there's a smarter way using properties of modular arithmetic and counting.
+
+Let me think about the cubes modulo 3^7. Maybe we can find patterns or use the Chinese Remainder Theorem? Wait, but since we're dealing with modulus 3^7, which is a prime power, perhaps we can use lifting the exponent lemma or some other method. Alternatively, maybe we can use the fact that for numbers modulo 3^k, their cubes have certain properties.
+
+Alternatively, since the problem is about counting solutions to a³ + b³ + c³ ≡ 0 mod 3^7, maybe we can use generating functions or some combinatorial approach.
+
+But perhaps first, it's helpful to analyze the cubes modulo 3. Let me recall that for any integer x, x³ mod 3 can be 0, 1, or -1 (since 0³=0, 1³=1, 2³=8 ≡ 2 mod 3, but 2 ≡ -1 mod 3). Wait, 2³ is 8, which is 2 mod 3. So, for x mod 3:
+
+If x ≡ 0 mod 3, then x³ ≡ 0 mod 3.
+
+If x ≡ 1 mod 3, then x³ ≡ 1 mod 3.
+
+If x ≡ 2 mod 3, then x³ ≡ 8 ≡ 2 mod 3. Wait, but 2 is equivalent to -1 mod 3. So, x³ mod 3 is congruent to x mod 3. Because 0³ ≡ 0, 1³ ≡ 1, 2³ ≡ 8 ≡ 2 mod 3. So, in general, x³ ≡ x mod 3. Therefore, the sum a³ + b³ + c³ ≡ a + b + c mod 3. Therefore, for the sum to be 0 mod 3, we need a + b + c ≡ 0 mod 3. But the problem is about mod 3^7, not mod 3. However, maybe we can use Hensel's lemma or some lifting technique here.
+
+But perhaps first, we can think about the problem in terms of the exponents of 3 in the numbers a, b, c. Since we are dealing with modulus 3^7, maybe we can consider the numbers a, b, c in terms of their divisibility by 3. Let me think about the possible residues of a, b, c modulo 3^k for higher k.
+
+Alternatively, maybe we can use the fact that for numbers not divisible by 3, their cubes modulo higher powers of 3 can be determined. Let me recall that for numbers not divisible by 3, we can write them as 3k ± 1, and then their cubes can be expanded. But this might get complicated.
+
+Alternatively, perhaps we can use the concept of counting solutions modulo 3^7 by considering the number of solutions modulo 3, then lifting them to higher powers. But I'm not sure how to proceed with that.
+
+Alternatively, since the modulus is 3^7, maybe we can consider the problem in terms of the exponents of 3 in a, b, c. Let me think. Let me consider that each of a, b, c can be written as 3^k * m, where m is not divisible by 3. Then, their cubes would be 3^{3k} * m³. But since the modulus is 3^7, the exponents of 3 in the cubes would be 3k. So, for the sum a³ + b³ + c³ to be divisible by 3^7, the sum of the exponents in each term must contribute to the total exponent being at least 7.
+
+But this seems a bit vague. Let me think again.
+
+Alternatively, since we need a³ + b³ + c³ ≡ 0 mod 3^7, perhaps we can consider the problem in terms of the exponents of 3 in a, b, c. Let me think about the possible cases where a, b, c are divisible by 3, or not.
+
+But maybe there's a better approach. Let me think about the problem modulo 3^7. Let me first consider that for each number x, x³ mod 3^7 can be determined. However, since 3^7 is a large modulus, it's not feasible to compute this directly for all numbers. But perhaps we can find a pattern or formula.
+
+Alternatively, perhaps we can use the fact that for numbers not divisible by 3, their cubes modulo 3^k can be expressed in terms of their residues. Let me recall that for numbers not divisible by 3, we can write x = 3m + r, where r is 1 or 2. Then, x³ = (3m + r)^3 = 27m³ + 27m²r + 9mr² + r³. So modulo 3^k, this would be 9mr² + r³ mod 3^k if k ≥ 3. Wait, but maybe this is getting too complicated.
+
+Alternatively, perhaps we can use the fact that for x ≡ 0 mod 3, x³ ≡ 0 mod 3^3, since (3k)^3 = 27k³ = 3^3 * k³. So, if x is divisible by 3, then x³ is divisible by 3^3. Similarly, if x is divisible by 3^m, then x³ is divisible by 3^{3m}.
+
+Therefore, if a, b, c are divisible by 3^m, then their cubes are divisible by 3^{3m}. Therefore, for the sum a³ + b³ + c³ to be divisible by 3^7, we need that the sum of their cubes has at least 7 factors of 3. So, perhaps we can consider the exponents of 3 in each of a, b, c.
+
+Let me think about the exponents. Let me denote for each number x, let v_3(x) be the exponent of 3 in x. Then, for each x, v_3(x³) = 3*v_3(x). Therefore, the sum a³ + b³ + c³ will have v_3(a³ + b³ + c³) ≥ 7. However, this is not straightforward because the sum can have a higher exponent than the individual terms. For example, if a³ and b³ are both divisible by 3^k, then their sum is divisible by 3^k, but the exponent depends on whether they are congruent modulo higher powers.
+
+But perhaps we can use the following approach. For the sum a³ + b³ + c³ to be divisible by 3^7, we need to consider the possible cases based on the exponents of 3 in a, b, c. Let me think about how the exponents can contribute.
+
+Case 1: All three numbers are divisible by 3^k, where 3k ≥ 7. Then, their cubes would be divisible by 3^{3k}, which would certainly be divisible by 3^7. However, if k is such that 3k ≥7, then k ≥ 3 (since 3*3=9 ≥7). So, if all three numbers are divisible by 3^3, then their cubes are divisible by 3^9, which is more than 3^7, so their sum is divisible by 3^7. However, if some of them are divisible by higher exponents, that's also okay.
+
+But this is only one case. There are other cases where the exponents are lower, but the sum of the cubes still ends up being divisible by 3^7. For example, if two numbers are divisible by 3^2 (so their cubes are divisible by 3^6), and the third is divisible by 3^1 (so its cube is divisible by 3^3), then the sum would be divisible by 3^3, but not necessarily 3^7. So, this case would not work. Therefore, we need to find all possible combinations of exponents for a, b, c such that the sum of their cubes is divisible by 3^7.
+
+This seems complicated, but maybe we can use the following approach. Let me think of the exponents of 3 in a, b, c as m, n, p respectively. Then, the sum a³ + b³ + c³ will be divisible by 3^7 if the minimal exponent among the three terms is at least 7, or if there's some cancellation. Wait, but cancellation would require that the exponents of 3 in each term are such that when you add them, the sum has higher exponents. However, this is tricky.
+
+Alternatively, maybe we can use the concept of lifting the exponent. For example, if we have a³ + b³ + c³ ≡ 0 mod 3^7, then we can consider the problem in steps, starting from mod 3, then mod 9, then mod 27, etc., using the lifting the exponent lemma. But I'm not sure how to apply LTE here.
+
+Alternatively, maybe we can use the fact that the number of solutions can be calculated using generating functions. Let me think about generating functions. The generating function for the number of triples (a, b, c) is (f(x))^3, where f(x) is the generating function for the number of a's such that a³ ≡ something mod 3^7. But this seems too abstract.
+
+Alternatively, maybe we can use the fact that for each number x in 1 to 3^6, we can compute x³ mod 3^7, and then count the number of triples (a, b, c) such that their cubes sum to 0 mod 3^7. However, since 3^6 is 729, and 3^7 is 2187, which is larger than 729, but the numbers a, b, c are up to 729. So, their cubes can be up to 729^3 = 3^18, which is a huge number. But we are only interested in their cubes modulo 3^7.
+
+But perhaps we can compute for each x in 1 to 729, the value of x³ mod 3^7, and then count the number of triples (a, b, c) where the sum of their residues is 0 mod 3^7.
+
+But even this approach would require computing the residues for all 729 numbers, which is feasible with a Python script. However, since the problem is about counting, perhaps there's a pattern or formula that can be used to compute this without enumerating all possibilities.
+
+Alternatively, maybe we can use the fact that the numbers a, b, c are between 1 and 3^6, which is 729. Let me note that 3^6 is 729, so 3^7 is 2187. So, each number x can be written as x = 3^k * m, where m is not divisible by 3, and k is between 0 and 6. So, for each x, k is the exponent of 3 in x.
+
+But then, x³ = 3^{3k} * m³. Therefore, the cube of x is divisible by 3^{3k}. So, if we can categorize numbers based on their exponents of 3, maybe we can find the number of triples where the sum of their cubes is divisible by 3^7.
+
+Let me think about the possible exponents of 3 in a, b, c. Let me denote for each number, the exponent of 3 in it is k, so that x = 3^k * m, where m is not divisible by 3. Then, x³ = 3^{3k} * m³. Therefore, the cube of x is divisible by 3^{3k}.
+
+Now, for the sum a³ + b³ + c³ to be divisible by 3^7, we need that the sum of their cubes has at least 7 factors of 3. Let me think about the possible combinations of exponents k_a, k_b, k_c for a, b, c. Let's denote k_a, k_b, k_c as the exponents of 3 in a, b, c respectively.
+
+Case 1: All three exponents are at least 3. Then, each cube is divisible by 3^9, so their sum is divisible by 3^9, which is certainly divisible by 3^7. So, all such triples are valid.
+
+Case 2: Two of the exponents are at least 3, and the third is less than 3. Then, the cubes of the two numbers are divisible by 3^9, and the third cube is divisible by 3^{3k}, where k is less than 3. The sum would be divisible by 3^{min(9, 3k)}. Since 3k is at most 3*2=6, which is less than 9. Therefore, the sum would be divisible by 3^6, which is not enough for 3^7. Therefore, these cases would not contribute.
+
+Case 3: One of the exponents is at least 3, and the other two are less than 3. Then, the cube of the one with exponent ≥3 is divisible by 3^9, and the other two cubes are divisible by 3^{3k}, where k < 3. The sum would be divisible by 3^{min(9, 3k)}. Again, since 3k is at most 6, the sum is divisible by 3^6, not enough.
+
+Case 4: None of the exponents are at least 3. Then, each cube is divisible by 3^{3k}, where k is at most 2. So, the sum would be divisible by 3^{min(3k_a, 3k_b, 3k_c)}. For example, if all k are 2, then each cube is divisible by 3^6, so the sum is divisible by 3^6, but not necessarily 3^7. Therefore, we need to find cases where the sum of the cubes is divisible by 3^7. This would require that the sum of the cubes is congruent to 0 mod 3^7. However, since each cube is divisible by 3^6, but not necessarily higher, the sum would be divisible by 3^6. So, to have the sum divisible by 3^7, the sum must be divisible by 3^7, which would require that the sum of the cubes is divisible by 3^7. Since each cube is divisible by 3^6, we can write each cube as 3^6 * m_i, where m_i is an integer. Then, the sum is 3^6*(m_a + m_b + m_c). For this to be divisible by 3^7, we need m_a + m_b + m_c ≡ 0 mod 3. Therefore, in this case, where all exponents are less than 3 (i.e., k_a, k_b, k_c ≤ 2), we need the sum of the m_i's to be divisible by 3.
+
+So, this suggests that the problem can be broken down into two main cases:
+
+1. All three numbers are divisible by 3^3 (k_a, k_b, k_c ≥ 3). The number of such triples is (number of numbers divisible by 3^3)^3.
+
+2. Not all three numbers are divisible by 3^3, but the sum of their cubes is divisible by 3^7. This includes cases where some of the numbers are divisible by 3^3 and others are not, but the sum of their cubes ends up being divisible by 3^7. However, based on the earlier analysis, this seems to only be possible when all three numbers are not divisible by 3^3, and the sum of their m_i's is divisible by 3. Wait, but earlier analysis said that if none of the exponents are ≥3, then the sum of the cubes is 3^6*(m_a + m_b + m_c), which needs to be divisible by 3^7, hence m_a + m_b + m_c ≡ 0 mod 3. Therefore, this case is when all three numbers are not divisible by 3^3 (i.e., k_a, k_b, k_c ≤ 2), and the sum of their m_i's is divisible by 3.
+
+But then, how do we compute the number of such triples? Let me think.
+
+First, let's compute the number of numbers in 1 to 3^6 that are divisible by 3^k. For example, numbers divisible by 3^3 are those where k ≥ 3. The count is floor(3^6 / 3^3) = 3^3 = 27. Wait, 3^6 / 3^3 = 3^3 = 27. So there are 27 numbers divisible by 3^3. Similarly, numbers divisible by 3^k are 3^{6 -k} numbers. Wait, no. Wait, the number of numbers between 1 and N divisible by m is floor(N/m). Here, N is 3^6, so numbers divisible by 3^k are floor(3^6 / 3^k) = 3^{6 -k}.
+
+Therefore, for k ≥ 0, the number of numbers divisible by 3^k is 3^{6 -k} if k ≤6, and zero otherwise. But since k can be up to 6, for example, numbers divisible by 3^6 are 3^{6 -6} = 1, which is 3^6 itself.
+
+So, for case 1: all three numbers are divisible by 3^3. The number of such triples is (3^{6 -3})^3 = (3^3)^3 = 3^9 = 19683.
+
+But wait, the numbers divisible by 3^3 are those where k ≥ 3. However, the count is 3^{6 -3} = 27, as each number divisible by 3^3 can be written as 3^3 * m, where m ranges from 1 to 3^{6 -3} = 27. So yes, 27 numbers.
+
+So case 1 contributes 27^3 = 19683.
+
+Now, case 2: the other cases where not all three numbers are divisible by 3^3, but the sum of their cubes is divisible by 3^7. As discussed, this includes two subcases:
+
+Subcase A: Exactly one of the numbers is divisible by 3^3, and the other two are not. However, earlier analysis suggested that this would not contribute, because the sum would be divisible by 3^6 (from the one divisible by 3^3) plus the other two cubes, which are divisible by 3^6. Wait, but if one cube is divisible by 3^9 (since the number is divisible by 3^3, then cube is 3^9), and the other two are divisible by 3^6. Then, the sum is divisible by 3^6, but to get divisibility by 3^7, the sum must be divisible by 3^7. However, since the sum is 3^6*(something), then the something must be divisible by 3. But the something is (cube1/3^6) + (cube2/3^6) + (cube3/3^6). Since cube1 is divisible by 3^9, cube1/3^6 is divisible by 3^3. cube2 and cube3 are divisible by 3^6, so their division by 3^6 is integers. Therefore, the sum would be divisible by 3^6 multiplied by something. For the entire sum to be divisible by 3^7, that something must be divisible by 3. However, the something is (cube1/3^6) + (cube2/3^6) + (cube3/3^6). Since cube1/3^6 is divisible by 3^3, and cube2/3^6 and cube3/3^6 are integers. Therefore, the sum is (multiple of 3^3) + (some integers). However, since we need this sum to be divisible by 3, we need the sum of the three terms to be divisible by 3. But this seems complicated. However, perhaps this case is not possible. Wait, but if one of the terms is divisible by 3^3, then adding it to two other terms (which are integers) may or may not be divisible by 3. But this seems too vague. Maybe this case is not possible. Therefore, perhaps only the case where all three numbers are not divisible by 3^3 (i.e., k_a, k_b, k_c ≤ 2) contributes.
+
+But earlier analysis said that for the case where all three numbers are not divisible by 3^3 (i.e., their cubes are divisible by 3^6), then the sum of their cubes is 3^6*(m_a + m_b + m_c), which needs to be divisible by 3^7, so m_a + m_b + m_c must be divisible by 3. So, in this case, we need to count the number of triples (a, b, c) where each of a, b, c is not divisible by 3^3 (i.e., their exponents of 3 are ≤ 2), and the sum of their m_i's is divisible by 3.
+
+Therefore, the total number of such triples is the number of triples where all three numbers are not divisible by 3^3, and their m_i's sum to 0 mod 3.
+
+So, the total number of triples is:
+
+N = (number of case 1) + (number of case 2).
+
+So, case 1 is 27^3.
+
+Case 2 is the number of triples where all three numbers are not divisible by 3^3 (i.e., their exponents are ≤ 2), and the sum of their m_i's is divisible by 3.
+
+So, how do we compute case 2?
+
+First, let's compute the number of numbers not divisible by 3^3. The total numbers from 1 to 3^6 is 3^6. The numbers divisible by 3^3 are 3^{6 -3} = 27. Therefore, numbers not divisible by 3^3 are 3^6 - 27 = 729 - 27 = 702. However, this is the count of numbers not divisible by 3^3. But we need to consider the numbers where their exponents of 3 are ≤ 2. Wait, but numbers not divisible by 3^3 can have exponents of 3 up to 2. So, the count is indeed 702.
+
+But for case 2, we need to count the number of triples (a, b, c) where each a, b, c is not divisible by 3^3, and the sum of their cubes is divisible by 3^7. As discussed, this is equivalent to the sum of their m_i's being divisible by 3, where m_i is (a / 3^{k_i})³ / 3^6? Wait, no. Earlier, we said that for numbers not divisible by 3^3, their cubes are divisible by 3^6, so we can write each cube as 3^6 * m_i, where m_i is an integer. Then, the sum of the cubes is 3^6*(m_a + m_b + m_c). For this to be divisible by 3^7, we need m_a + m_b + m_c ≡ 0 mod 3.
+
+Therefore, the problem reduces to counting the number of triples (a, b, c) where each a, b, c is not divisible by 3^3, and m_a + m_b + m_c ≡ 0 mod 3.
+
+But what is m_i? For a number x not divisible by 3^3, x can be written as x = 3^k * m, where k ≤ 2, and m is not divisible by 3. Then, x³ = 3^{3k} * m³. Since k ≤ 2, 3k ≤ 6. Therefore, x³ is divisible by 3^{3k}, but not necessarily by 3^7. However, in this case, since we are considering numbers not divisible by 3^3, their cubes are divisible by 3^{3k}, where k ≤ 2. Therefore, for the sum of the cubes to be divisible by 3^7, we need that the sum of the cubes is divisible by 3^7. However, since each cube is divisible by 3^{3k}, which is at most 3^6, then the sum is divisible by 3^6. Therefore, to have it divisible by 3^7, the sum of the cubes must be divisible by 3^7, which is equivalent to the sum of the m_i's being divisible by 3, as discussed earlier.
+
+But how do we compute m_i? For each number x not divisible by 3^3, we can write x = 3^k * m, where k is 0, 1, or 2, and m is not divisible by 3. Then, x³ = 3^{3k} * m³. Therefore, m_i is m³ / 3^{something}? Wait, no. Wait, earlier we said that x³ = 3^6 * m_i, but that's only if x is not divisible by 3^3. Wait, no. For x not divisible by 3^3, x can be divisible by 3^k where k is 0, 1, or 2. Therefore, x³ is divisible by 3^{3k}, but not necessarily by 3^6. However, when we consider the sum of the cubes, which is 3^{3k_a} * m_a³ + 3^{3k_b} * m_b³ + 3^{3k_c} * m_c³. For the sum to be divisible by 3^7, we need that the minimal exponent among the three terms is at least 7. But this is only possible if all three terms have exponents ≥7. However, since each term is at most 3^6, this is impossible. Therefore, the only way for the sum to be divisible by 3^7 is if the sum of the terms is congruent to 0 mod 3^7. However, since each term is divisible by 3^{3k}, which is at most 3^6, the sum is divisible by 3^6, but not necessarily higher. Therefore, the sum is divisible by 3^7 if and only if the sum of the terms is divisible by 3^7. But since each term is divisible by 3^6, we can write each term as 3^6 * t_i, where t_i is an integer. Then, the sum is 3^6*(t_a + t_b + t_c). For this to be divisible by 3^7, we need t_a + t_b + t_c ≡ 0 mod 3.
+
+Therefore, the problem reduces to counting the number of triples (a, b, c) where each a, b, c is not divisible by 3^3, and t_a + t_b + t_c ≡ 0 mod 3.
+
+But what is t_i? For each number x not divisible by 3^3, x can be written as x = 3^k * m, where k is 0, 1, or 2, and m is not divisible by 3. Then, x³ = 3^{3k} * m³. Therefore, when we divide x³ by 3^6, we get t_i = (x³) / 3^6 = (3^{3k} * m³) / 3^6 = 3^{3k - 6} * m³. But since k ≤ 2, 3k - 6 is ≤ 0. So, for example, if k=0, then t_i = m³ / 3^6. But m is not divisible by 3, so m³ is not divisible by 3. Therefore, t_i is not an integer. Wait, this seems conflicting with our earlier assumption that t_i is an integer. Where is the mistake here?
+
+Ah, I think I made a mistake in the earlier analysis. Let me re-express this. If x is not divisible by 3^3, then x can be divisible by 3^k where k is 0, 1, or 2. Therefore, x³ is divisible by 3^{3k}, but not necessarily by 3^6. However, when we want to write the sum of the cubes as 3^6 * (something), that requires that each cube is divisible by 3^6. But this is only true if each x is divisible by 3^2, because 3^2 * 3 = 3^3, so x³ would be divisible by 3^6. Wait, no. If x is divisible by 3^k, then x³ is divisible by 3^{3k}. For x³ to be divisible by 3^6, we need 3k ≥6 → k ≥ 2. Therefore, if k is 2, then x³ is divisible by 3^6. If k is 1, x³ is divisible by 3^3, which is not enough. If k is 0, x³ is not divisible by 3^6. Therefore, the earlier assumption that the sum of the cubes is divisible by 3^6 is only true if all three numbers are divisible by 3^2. But if some of them are not divisible by 3^2, then their cubes are not divisible by 3^6, so the sum would not be divisible by 3^6. Therefore, the earlier analysis was incorrect.
+
+This suggests that the case where none of the numbers are divisible by 3^3 is not sufficient. Therefore, there must be a mistake in the earlier reasoning. Let me re-examine.
+
+The original idea was that if none of the numbers are divisible by 3^3, then their cubes are divisible by 3^{3k}, where k is the exponent of 3 in the number. For example, if a number is divisible by 3^2 (k=2), then its cube is divisible by 3^6. If it is divisible by 3^1 (k=1), then its cube is divisible by 3^3. If it is not divisible by 3 (k=0), then its cube is not divisible by 3. Therefore, the sum of three such cubes would be divisible by the minimum of the exponents. For example, if two numbers are divisible by 3^2 (k=2), and one is not divisible by 3 (k=0), then the sum would be divisible by 3^3, but not necessarily 3^6. Hence, the earlier approach was wrong.
+
+This means that the case where all three numbers are not divisible by 3^3 is not sufficient to have the sum divisible by 3^7. Therefore, there must be other cases to consider. This complicates the problem.
+
+Perhaps we need to consider the exponents of 3 in each of a, b, c. Let me think again.
+
+Let me denote for each number x, its exponent of 3 is k_x. Then, x³ is divisible by 3^{3k_x}. The sum a³ + b³ + c³ is divisible by 3^7 if the sum has at least 7 factors of 3. This can happen in several ways:
+
+1. All three numbers have k_x ≥ 3. Then, each cube is divisible by 3^9, so the sum is divisible by 3^9, which is more than 3^7.
+
+2. Two numbers have k_x ≥ 3, and the third has k_x ≥ 2. Then, the cubes of the two numbers are divisible by 3^9, and the third is divisible by 3^6. The sum is divisible by 3^6. To be divisible by 3^7, the sum must be divisible by 3^7. This would require that the sum of the cubes is divisible by 3^7. However, since the sum is divisible by 3^6, we can write it as 3^6 * S, where S is an integer. For this to be divisible by 3^7, S must be divisible by 3. So, in this case, we need S = (a³ + b³ + c³)/3^6 ≡ 0 mod 3.
+
+But how to compute this? This seems complex.
+
+Alternatively, perhaps we need to use the Chinese Remainder Theorem or some other method to count the number of solutions.
+
+Alternatively, maybe we can use the fact that for each number x in 1 to 3^6, we can compute x³ mod 3^7, and then count the number of triples (a, b, c) such that their cubes sum to 0 mod 3^7. This seems like a brute-force approach, but given that 3^6 is 729, the total number of triples is 729^3 = 729*729*729, which is a very large number. However, since we're working modulo 3^7, perhaps we can find patterns or use the fact that the numbers are in a certain range.
+
+But given that the problem is for an AIME competition, there must be a smarter way to compute this. Let me think again.
+
+Let me recall that for any integer x, x³ ≡ x mod 3, as discussed earlier. So, for the sum a³ + b³ + c³ ≡ 0 mod 3, we need a + b + c ≡ 0 mod 3. This is a necessary condition for the sum to be divisible by 3, but not sufficient for higher powers. However, for higher powers, we might need to use the lifting the exponent lemma or other techniques.
+
+But how to extend this to higher powers?
+
+Let me recall that for a prime p, if p divides a + b + c, then we can lift the exponent. But I'm not sure about the exact conditions.
+
+Alternatively, perhaps we can use the fact that the number of solutions to a³ + b³ + c³ ≡ 0 mod 3^7 is equal to the total number of triples (a, b, c) multiplied by the probability that a random triple satisfies the condition. However, this is not helpful without knowing the distribution.
+
+Alternatively, maybe we can use the fact that for each number x, x³ mod 3^7 can be expressed in terms of x mod 3^7, and then use generating functions.
+
+But this seems complex. However, given that the numbers a, b, c are up to 3^6, which is 729, and 3^7 is 2187, which is larger than 729, we can note that for any x in 1 to 729, x³ mod 3^7 is simply x³, because x³ < 3^7? Let's check: 3^7 is 2187. The maximum x is 729, and 729^3 is 729*729*729 = 3^6 * 3^6 * 3^6 = 3^18, which is way larger than 2187. So, x³ mod 3^7 is not simply x³, but we need to compute it.
+
+However, for the purposes of counting, perhaps we can find the number of solutions by considering the residues of x mod 3^7. But since x ranges from 1 to 3^6, and 3^6 is less than 3^7, each x is unique mod 3^7. Therefore, for each x in 1 to 3^6, x³ mod 3^7 is just x³. But since x³ can be larger than 3^7, we need to compute x³ mod 3^7.
+
+But this seems computationally feasible with Python.
+
+So, perhaps the approach is to:
+
+1. For each x in 1 to 3^6, compute x³ mod 3^7.
+
+2. Count the number of triples (a, b, c) such that (a³ + b³ + c³) mod 3^7 == 0.
+
+But since 3^6 is 729, and 729^3 is 3^18, which is a very large number, but the number of possible residues mod 3^7 is 3^7 = 2187. So, the number of possible residues is manageable.
+
+But how to count the number of triples (a, b, c) such that their cubes sum to 0 mod 3^7?
+
+This is equivalent to finding the number of solutions to a³ + b³ + c³ ≡ 0 mod 3^7, where a, b, c ∈ [1, 3^6].
+
+But since the numbers a, b, c are in [1, 3^6], and 3^6 is less than 3^7, each residue class mod 3^7 is represented by exactly one number in the range 1 to 3^6, except for residues 0 mod 3^7. Wait, no. Because 3^6 is less than 3^7, so the numbers from 1 to 3^6 are all distinct mod 3^7, and none of them is congruent to 0 mod 3^7, except for x=3^7, which is not in the range.
+
+Therefore, for each x in 1 to 3^6, x³ mod 3^7 is unique? Not necessarily, but for counting purposes, we can compute the number of times each residue appears.
+
+But since the numbers are from 1 to 3^6, each residue mod 3^7 is represented exactly once, except for residues that are 0 mod 3^7. But since 3^6 is less than 3^7, there are no numbers in the range that are 0 mod 3^7. Therefore, each residue class mod 3^7 is represented exactly once for x in 1 to 3^6, except for residues that are 0 mod 3^7, which are not present.
+
+Wait, no. For example, 3^7 is 2187, and the numbers go up to 729. So, for residues mod 3^7, the numbers from 1 to 729 are all distinct mod 3^7. So, each residue from 1 to 729 is represented once, and residues from 730 to 2186 are not represented. But since we are considering x³ mod 3^7, each x in 1 to 729 has a unique residue mod 3^7, and we need to count how many triples (a, b, c) have their cubes summing to 0 mod 3^7.
+
+But this seems computationally intensive, but with Python, we can compute this.
+
+So, the plan is:
+
+- Precompute for each x in 1 to 3^6, compute x³ mod 3^7.
+
+- Then, count the number of triples (a, b, c) such that (a³ + b³ + c³) mod 3^7 == 0.
+
+But how to compute this efficiently? The number of possible residues is 3^7 = 2187. For each residue r, let's count how many x in 1 to 3^6 have x³ ≡ r mod 3^7. Let's call this count c_r.
+
+Then, the number of triples is the number of triples (r1, r2, r3) such that r1 + r2 + r3 ≡ 0 mod 3^7, multiplied by c_r1 * c_r2 * c_r3.
+
+But since 3^7 is large, this approach would require iterating through all possible combinations of residues, which is O( (3^7)^3 ) operations, which is not feasible.
+
+However, since the numbers are from 1 to 3^6, and for each x, x³ mod 3^7 is unique? No, that's not necessarily true. For example, different x's can have the same cube mod 3^7.
+
+But even if they are not unique, the number of residues is manageable. However, with 3^7 residues, it's 2187, and the number of triples would be 2187^3, which is about 10^10, which is too large for a brute-force approach.
+
+Therefore, this approach is not feasible.
+
+So, perhaps we need to find a smarter way.
+
+Let me think again about the earlier analysis where we considered exponents of 3 in a, b, c. Let me try to re-express the problem.
+
+Let me consider that for the sum a³ + b³ + c³ to be divisible by 3^7, we need that the sum is congruent to 0 mod 3^7. Let's consider the problem in steps, starting from mod 3, then mod 9, etc., using the lifting the exponent lemma.
+
+For example, first, the number of solutions to a³ + b³ + c³ ≡ 0 mod 3.
+
+As discussed earlier, this is equivalent to a + b + c ≡ 0 mod 3. The number of such triples is total_triples * (number of solutions to a + b + c ≡ 0 mod 3) / total possible.
+
+But since a, b, c are from 1 to 3^6, which is a multiple of 3, the number of solutions to a + b + c ≡ 0 mod 3 is (total_triples) * (1/3) * 3 = total_triples. Wait, no. For each of the three variables, they can be 0, 1, or 2 mod 3. The number of solutions to a + b + c ≡ 0 mod 3 is 1/3 of the total number of triples, since for each possible combination of a and b, there is exactly one c that satisfies the condition. So, the number of solutions is (3^6)^3 / 3 = (3^18)/3 = 3^17. But since the total number of triples is 3^18, this makes sense.
+
+But this is for mod 3. Now, to lift this to higher powers, we need to use the lifting the exponent lemma or similar techniques.
+
+But I'm not sure about the exact method. However, there is a theorem called the lifting the exponent lemma, but I'm not sure if it applies here.
+
+Alternatively, perhaps we can use the fact that the number of solutions to a³ + b³ + c³ ≡ 0 mod 3^k is equal to (total number of triples) * (number of solutions mod 3^k) / (3^k). But this is not helpful.
+
+Alternatively, perhaps we can use the fact that for each prime power, the number of solutions can be calculated recursively.
+
+But this is getting too abstract. Perhaps it's better to return to the initial idea of considering the exponents of 3 in a, b, c.
+
+Let me try to think about the exponents again. Let's denote for each number x, its exponent of 3 is k_x. Then, x³ is divisible by 3^{3k_x}.
+
+For the sum a³ + b³ + c³ to be divisible by 3^7, the sum must be divisible by 3^7. This can happen in several ways:
+
+1. All three exponents are at least 3: then, each cube is divisible by 3^9, so the sum is divisible by 3^9, which is more than 3^7. The number of such triples is (number of numbers with k ≥3)^3 = (3^3)^3 = 3^9 = 19683.
+
+2. Two exponents are at least 3, and one is at least 2: then, the sum is divisible by 3^6 (since the two cubes are divisible by 3^9, and the third by 3^6). But to be divisible by 3^7, the sum must be divisible by 3^7. This would require that the sum of the cubes is divisible by 3^7. Since the sum is divisible by 3^6, let's write it as 3^6 * S, where S is an integer. For this to be divisible by 3^7, S must be divisible by 3. So, we need S ≡ 0 mod 3.
+
+But how to compute this?
+
+Let me think about the case where two numbers are divisible by 3^3 (k=3), and the third is divisible by 3^2 (k=2). Let's say a and b are divisible by 3^3, and c is divisible by 3^2. Then, a³ is divisible by 3^9, b³ is divisible by 3^9, and c³ is divisible by 3^6. So, the sum is divisible by 3^6. Let me write it as 3^6 * ( (a³/3^6) + (b³/3^6) + (c³/3^6) ). Since a³/3^6 is divisible by 3^{9-6} = 3^3, and similarly for b³/3^6, and c³/3^6 is an integer. So, the sum inside the parentheses is divisible by 3^3 + something. But this is getting too vague.
+
+Alternatively, perhaps we can use the fact that for the sum to be divisible by 3^7, we need the sum of the cubes to be divisible by 3^7. So, for each case, we can compute the number of triples that satisfy this condition.
+
+But this seems very complex. Perhaps the only way is to use the initial approach of counting the number of triples where the sum of their cubes is 0 mod 3^7, and to compute this using the fact that each x in 1 to 3^6 has x³ mod 3^7, and then count the number of triples (a, b, c) such that their cubes sum to 0 mod 3^7.
+
+But how to compute this efficiently?
+
+Let me think about the fact that 3^6 is 729, and 3^7 is 2187. So, for each x in 1 to 729, x³ mod 2187 can be computed. Let me write a Python script to compute this.
+
+But since this is an AIME problem, and the answer is to be computed modulo 1000, perhaps we can find the total number of such triples, then take that modulo 1000.
+
+But how to compute the total number of such triples?
+
+Let me think: the total number of triples is 729^3. The number of triples where a³ + b³ + c³ ≡ 0 mod 3^7 is what we need.
+
+But how to compute this?
+
+Maybe we can use the fact that the number of solutions to a³ + b³ + c³ ≡ 0 mod 3^7 is equal to (total number of triples) * (probability that a random triple satisfies the condition).
+
+But what is the probability?
+
+If the cubes are uniformly distributed mod 3^7, then the probability would be 1/3^7, and the total number would be 729^3 / 3^7. But this is not necessarily true, since the cubes are not uniformly distributed.
+
+Alternatively, maybe we can use the fact that the number of solutions is equal to the sum over all residues r of (number of x with x³ ≡ r mod 3^7)^3, but this is not correct. Wait, no, it's the number of triples (a, b, c) such that r_a + r_b + r_c ≡ 0 mod 3^7. This is equivalent to the convolution of the counts of residues.
+
+But this is a standard problem in combinatorics. Let me denote C(r) as the number of x in 1 to 3^6 such that x³ ≡ r mod 3^7. Then, the number of triples is the sum over all r1, r2, r3 such that r1 + r2 + r3 ≡ 0 mod 3^7 of C(r1) * C(r2) * C(r3).
+
+But computing this sum is equivalent to the coefficient of x^0 in the generating function (C(x) + C(x^3) + ...)^3, but this is not helpful.
+
+However, since 3^7 is a large modulus, and the numbers are up to 3^6, perhaps there is a pattern in the residues.
+
+Alternatively, perhaps we can use the fact that for each x, x³ mod 3^7 can be expressed in terms of x mod 3^7. But since x ranges from 1 to 3^6, and 3^6 is less than 3^7, x mod 3^7 is just x.
+
+But this doesn't help directly.
+
+Alternatively, let's note that 3^7 = 2187. So, for x in 1 to 729, x³ mod 2187 is x³, but since x³ can be larger than 2187, we need to compute it.
+
+But for x in 1 to 729, x³ can be up to 729^3 = 3^18, which is a very large number, but mod 2187, it's just x³ % 2187.
+
+So, the plan is to compute for each x in 1 to 729, compute x³ mod 2187, then count the number of triples (a, b, c) such that their cubes sum to 0 mod 2187.
+
+This can be done with a Python script. Let's proceed.
+
+First, compute the list of cubes mod 3^7 for x from 1 to 3^6.
+
+Then, count the frequency of each residue.
+
+Then, compute the number of triples (r1, r2, r3) such that r1 + r2 + r3 ≡ 0 mod 3^7, and multiply the frequencies.
+
+But how to do this efficiently?
+
+The number of residues is 3^7 = 2187, so for each residue r, we can precompute C(r), the number of x such that x³ ≡ r mod 2187.
+
+Then, the total number of triples is the sum over all r1, r2, r3 with r1 + r2 + r3 ≡ 0 mod 2187 of C(r1)*C(r2)*C(r3).
+
+But this is computationally intensive, but with Python, it's possible.
+
+But since this is an AIME problem, and the answer is to be computed modulo 1000, perhaps there is a pattern or a way to compute this without brute-forcing all combinations.
+
+Alternatively, perhaps we can use the fact that the number of solutions is equal to the total number of triples multiplied by the probability that a random triple satisfies the condition. If the cubes are uniformly distributed, then the probability is 1/3^7, but this is not necessarily the case.
+
+But given that the problem is about counting, and the numbers are up to 3^6, which is a multiple of 3^6, perhaps there is a way to use the fact that the number of solutions is (total number of triples) * (1/3^7) * something.
+
+But I'm not sure.
+
+Alternatively, let's think about the fact that the total number of triples is 3^18, and the number of solutions is N. We need to find N mod 1000.
+
+But how?
+
+Let me try to write a Python script to compute this.
+
+First, compute all x from 1 to 3^6 = 729, compute x³ mod 3^7 = 2187.
+
+Then, count the frequency of each residue.
+
+Then, for each possible residue r1, r2, r3 such that r1 + r2 + r3 ≡ 0 mod 2187, multiply the frequencies and sum them.
+
+But with 2187 residues, this would take O(2187^3) operations, which is about 10^10, which is not feasible in Python.
+
+Therefore, this approach is not practical.
+
+But perhaps there is a way to compute this using the fact that the number of solutions is equal to the sum over r of C(r)^3, but this is only true if the sum is 0 mod 3^7. No, that's not correct.
+
+Alternatively, perhaps we can use the fact that the number of solutions is equal to the sum over r of C(r) * C(r) * C(-2r mod 3^7), but this is also not correct.
+
+Alternatively, perhaps we can use the fact that the number of solutions is equal to the sum over r of C(r) * (number of pairs (a, b) such that a³ + b³ ≡ -r mod 3^7).
+
+But this is still computationally intensive.
+
+Alternatively, perhaps we can use the fact that the number of solutions is equal to the coefficient of x^0 in the generating function (G(x))^3, where G(x) is the generating function for the residues.
+
+But again, this is not helpful without knowing the generating function.
+
+At this point, I think the only feasible way is to write a Python script that computes the number of residues, then computes the number of triples.
+
+But given the time constraints, perhaps I can find a pattern or use the earlier analysis.
+
+Let me return to the earlier case where all three numbers are divisible by 3^3, which contributes 27^3 = 19683.
+
+Now, for the other cases, let's consider that the sum a³ + b³ + c³ is divisible by 3^7.
+
+Let me think about the case where all three numbers are divisible by 3^2 but not by 3^3. Let's say each number is divisible by 3^2 but not by 3^3. Then, each cube is divisible by 3^6, but not by 3^7. So, the sum of three such cubes is divisible by 3^6, but not necessarily by 3^7. To have the sum divisible by 3^7, the sum of the cubes must be divisible by 3^7, which requires that the sum of the cubes divided by 3^6 is divisible by 3. Let me denote each cube as 3^6 * m_i, where m_i is an integer. Then, the sum is 3^6 * (m_a + m_b + m_c). For this to be divisible by 3^7, m_a + m_b + m_c must be divisible by 3.
+
+So, in this case, we need to count the number of triples (a, b, c) where each a, b, c is divisible by 3^2 but not by 3^3, and m_a + m_b + m_c ≡ 0 mod 3.
+
+But what is m_i? For a number x divisible by 3^2 but not by 3^3, x = 3^2 * m, where m is not divisible by 3. Then, x³ = 3^6 * m³. So, m_i = m³.
+
+Therefore, the condition is that m_a³ + m_b³ + m_c³ ≡ 0 mod 3.
+
+But since m_a, m_b, m_c are not divisible by 3, they are congruent to 1 or 2 mod 3. Let's compute m³ mod 3:
+
+If m ≡ 1 mod 3, then m³ ≡ 1 mod 3.
+
+If m ≡ 2 mod 3, then m³ ≡ 8 ≡ 2 mod 3.
+
+So, m³ ≡ m mod 3. Therefore, m_a³ + m_b³ + m_c³ ≡ m_a + m_b + m_c mod 3.
+
+Therefore, the condition m_a + m_b + m_c ≡ 0 mod 3 is equivalent to m_a + m_b + m_c ≡ 0 mod 3.
+
+But m_a, m_b, m_c are numbers not divisible by 3, and each is in the range 1 to 3^{6-2} = 3^4 = 81, since x = 3^2 * m, and x ≤ 3^6, so m ≤ 3^4 = 81.
+
+But m is not divisible by 3, so m ranges from 1 to 81, not divisible by 3.
+
+So, the number of such m is 81 - floor(81/3) = 81 - 27 = 54.
+
+But for each m, it is not divisible by 3, so it is either 1 or 2 mod 3.
+
+Now, the number of triples (m_a, m_b, m_c) where each m is in 1-81, not divisible by 3, and m_a + m_b + m_c ≡ 0 mod 3.
+
+This is similar to the earlier problem, but for smaller numbers.
+
+The total number of such m is 54. For each m, it is either 1 or 2 mod 3. Let's compute how many are 1 mod 3 and how many are 2 mod 3.
+
+In 1-81, the numbers not divisible by 3 are 54. The numbers congruent to 1 mod 3 are those where m = 3k + 1, k from 0 to 26 (since 3*26 + 1 = 79, and 3*27 + 1 = 82 > 81). So, there are 27 numbers congruent to 1 mod 3. Similarly, numbers congruent to 2 mod 3 are 3k + 2, k from 0 to 26, which is also 27 numbers. So, 27 each.
+
+So, the number of triples (m_a, m_b, m_c) where each is 1 or 2 mod 3, and their sum is 0 mod 3.
+
+The number of such triples is the same as the number of solutions to a + b + c ≡ 0 mod 3, where each a, b, c is 1 or 2 mod 3.
+
+Let me compute this. Let's denote the number of 1s as 27 and 2s as 27.
+
+The total number of triples is 54^3.
+
+The number of triples where the sum is 0 mod 3 can be calculated as follows:
+
+The possible combinations of residues (a, b, c) that sum to 0 mod 3 are:
+
+- (0, 0, 0): but since each is 1 or 2, this is not possible.
+
+- (1, 1, 1): 1+1+1 = 3 ≡ 0 mod 3.
+
+- (2, 2, 2): 2+2+2 = 6 ≡ 0 mod 3.
+
+- (1, 1, 2): 1+1+2 = 4 ≡ 1 mod 3.
+
+- (1, 2, 2): 1+2+2 = 5 ≡ 2 mod 3.
+
+- (1, 2, 1): same as (1,1,2).
+
+- (2, 1, 2): same as (1,2,2).
+
+- (2, 1, 1): same as (1,1,2).
+
+Wait, the valid combinations are:
+
+- All three 1s: 1+1+1 = 3 ≡ 0.
+
+- All three 2s: 2+2+2 = 6 ≡ 0.
+
+- One 1 and two 2s: 1 + 2 + 2 = 5 ≡ 2 mod 3.
+
+- One 2 and two 1s: 2 + 1 + 1 = 4 ≡ 1 mod 3.
+
+- Two 1s and one 2: 1+1+2 = 4 ≡ 1.
+
+- Two 2s and one 1: 2+2+1 = 5 ≡ 2.
+
+- One 1, one 2, one 1: same as above.
+
+Wait, so the only combinations that give 0 mod 3 are all three 1s or all three 2s.
+
+Wait, but that can't be right. For example, 1 + 1 + 1 = 3 ≡ 0, 2 + 2 + 2 = 6 ≡ 0. What about 1 + 2 + 0? But 0 is not allowed. Or 1 + 1 + 2 = 4 ≡ 1, 1 + 2 + 2 = 5 ≡ 2, 2 + 2 + 1 = 5 ≡ 2, etc.
+
+So, the only ways to get 0 mod 3 are all three 1s or all three 2s. But this seems incorrect, because for example, 1 + 1 + 1 = 3 ≡ 0, and 2 + 2 + 2 = 6 ≡ 0. But what about 1 + 2 + 0? But 0 is not allowed. Or 1 + 1 + 1, 2 + 2 + 2, or 1 + 2 + 0, but 0 is not allowed.
+
+Wait, but what about 1 + 2 + 0? But since each m is either 1 or 2 mod 3, there is no 0. So, the only ways to get 0 mod 3 are all three 1s or all three 2s. Therefore, the number of such triples is (27^3) + (27^3) = 2 * 27^3.
+
+But wait, this is not correct. Because there are other combinations. For example, 1 + 1 + 1 = 3, 2 + 2 + 2 = 6, but also 1 + 2 + 0, but 0 is not allowed. What about 1 + 1 + 1, 1 + 2 + 0, etc. But since 0 is not allowed, the only possible combinations are all 1s or all 2s.
+
+Wait, but what about 1 + 1 + 1 = 3, 1 + 2 + 0 = 3, but 0 is not allowed. So, no. So, the only way to get 0 mod 3 is all three 1s or all three 2s. Therefore, the number of such triples is 27^3 + 27^3 = 2*27^3.
+
+But this seems incorrect. For example, if we have 1 + 1 + 1 = 3, which is 0 mod 3. Similarly, 2 + 2 + 2 = 6, which is 0 mod 3. What about 1 + 2 + 0? But 0 is not allowed. What about 1 + 1 + 1, 1 + 1 + 1, etc.
+
+So, the number of such triples is 2 * (27^3).
+
+Therefore, the number of triples (a, b, c) where each is divisible by 3^2 but not by 3^3, and their cubes sum to 0 mod 3^7 is 2 * (27^3).
+
+But wait, this is for the case where all three numbers are divisible by 3^2 but not by 3^3. So, the number of such numbers is 54, as computed earlier. But the number of triples in this case is 54^3, and the number of valid triples is 2 * 27^3.
+
+But this is only for the case where all three numbers are divisible by 3^2 but not by 3^3. But this is just one of the possible cases. There are other cases where the exponents are different.
+
+But this is getting too complex. Let me try to proceed with this.
+
+So, the total number of triples where all three numbers are divisible by 3^2 but not by 3^3 is 54^3. The number of valid triples in this case is 2 * 27^3.
+
+But this is just one part of the total.
+
+But this is getting too complicated. Given the time constraints, perhaps it's better to proceed with the initial approach of writing a Python script to compute the number of triples.
+
+Let me proceed to write the code.
+
+First, compute all x from 1 to 729, compute x^3 mod 2187, then count the frequency of each residue.
+
+Then, compute the number of triples (a, b, c) such that their cubes sum to 0 mod 2187.
+
+But how to do this efficiently?
+
+The code will be:
+
+- Compute the list of cubes mod 2187 for x in 1 to 729.
+
+- Count the frequency of each residue.
+
+- Then, for each possible residue r1, r2, r3, check if r1 + r2 + r3 ≡ 0 mod 2187, and accumulate the product of frequencies.
+
+But this is O(2187^3), which is too slow.
+
+However, since the modulus is 3^7, and the numbers are up to 3^6, perhaps there is a pattern in the residues.
+
+Alternatively, we can note that for x in 1 to 3^6, x is congruent to 0, 1, 2, ..., 3^6-1 mod 3^7. So, the cubes mod 3^7 can be computed as x^3 % 2187.
+
+But even so, the code will take time. However, for the purpose of this problem, let's proceed.
+
+Here's the code:
+
+First, compute the cube residues:
+
+residues = [ (x**3) % 2187 for x in range(1, 730) ]
+
+Then, count the frequency of each residue.
+
+from collections import Counter
+
+counts = Counter(residues)
+
+Then, the total number of triples is the sum over all r1, r2, r3 such that r1 + r2 + r3 ≡ 0 mod 2187 of counts[r1] * counts[r2] * counts[r3].
+
+But how to compute this sum efficiently?
+
+We can use the following approach: for each residue r1, iterate over all residues r2, and compute r3 = (-r1 - r2) mod 2187, and add counts[r1] * counts[r2] * counts[r3].
+
+But this is O(2187^2), which is about 4.7 million operations, which is manageable.
+
+So, the code would be:
+
+total = 0
+
+for r1 in counts:
+    for r2 in counts:
+        r3 = (-r1 - r2) % 2187
+        total += counts[r1] * counts[r2] * counts.get(r3, 0)
+
+print("ANSWER:", total % 1000)
+
+But this is the code.
+
+But wait, this would give the total number of triples where the sum of cubes is 0 mod 2187. However, this includes all possible cases, including those where the numbers are divisible by higher powers of 3.
+
+But this should give the correct count.
+
+But let's test this logic.
+
+For example, if all three numbers are divisible by 3^3, their cubes are divisible by 3^9, so their sum is divisible by 3^7, so they should be counted. The code should include them.
+
+So, this approach is correct.
+
+But how to implement this in Python?
+
+Let me proceed to write the code.
+
+But since the code needs to be self-contained and print the answer, here's the code:
+
+import sys
+from collections import Counter
+
+mod = 3**7
+max_x = 3**6
+
+# Compute residues
+residues = [ (x**3) % mod for x in range(1, max_x + 1) ]
+
+# Count frequencies
+counts = Counter(residues)
+
+# Calculate total number of valid triples
+total = 0
+for r1 in counts:
+    for r2 in counts:
+        r3 = (-r1 - r2) % mod
+        total += counts[r1] * counts[r2] * counts.get(r3, 0)
+
+print("ANSWER:", total % 1000)
+
+But this code may take some time to run, but for the purposes of this problem, it should work.
+
+However, since the problem is for an AIME, and the answer is to be computed modulo 1000, this code should give the correct result.
+
+But let me think about possible optimizations. For example, the residues list is 729 elements, and the counts dictionary may have many keys, but it's manageable.
+
+But let's test this code with smaller values.
+
+For example, if mod is 3^1 = 3, and max_x is 3^0 = 1, then the code would compute residues for x=1: 1^3 mod 3 = 1. Then, counts is {1:1}. Then, for r1=1, r2=1, r3 = -1-1 = -2 mod 3 = 1. So, total is 1*1*1 = 1. But the number of triples (a, b, c) where a³ + b³ + c³ ≡ 0 mod 3 is 0, since 1+1+1=3 ≡ 0 mod 3. So, the code would return 1, which is correct.
+
+But in this case, the code is correct.
+
+Another test case: mod 3^2 = 9, max_x = 3^1 = 3. The residues are 1^3=1 mod 9, 2^3=8 mod 9, 3^3=27 mod 9 = 0. So, residues are [1, 8, 0]. counts is {1:1, 8:1, 0:1}. Now, the number of triples where sum is 0 mod 9.
+
+Possible combinations:
+
+0+0+0 = 0: 1*1*1 = 1.
+
+1+1+7: but 7 is not in the residues.
+
+Wait, let's compute all possible r1, r2, r3.
+
+For r1=0, r2=0, r3=0: 0+0+0=0. So, 1*1*1 = 1.
+
+For r1=0, r2=1, r3 = -0 -1 = -1 mod 9 = 8. So, counts[0] * counts[1] * counts[8] = 1*1*1 = 1.
+
+Similarly for r1=0, r2=8, r3 = -0 -8 = 1: 1*1*1 = 1.
+
+For r1=1, r2=1, r3 = -1-1 = -2 mod 9 = 7. Not in counts, so 0.
+
+For r1=1, r2=8, r3 = -1-8 = -9 mod 9 = 0: 1*1*1 = 1.
+
+For r1=8, r2=8, r3 = -8-8 = -16 mod 9 = 2. Not in counts.
+
+For r1=1, r2=0, r3 = -1-0 = 8: 1*1*1 = 1.
+
+For r1=8, r2=0, r3 = -8-0 = 1: 1*1*1 = 1.
+
+For r1=0, r2=8, r3 = -0-8 = 1: already counted.
+
+So, total is 1 (0+0+0) + 1 (0+1+8) + 1 (0+8+1) + 1 (1+8+0) + 1 (8+0+1) + 1 (8+1+0) + ... but wait, the code loops through all r1 and r2, and for each, adds the count for r3. So, the total would be:
+
+For r1=0, r2=0: r3=0 → 1*1*1 = 1.
+
+For r1=0, r2=1: r3=8 → 1*1*1 = 1.
+
+For r1=0, r2=8: r3=1 → 1*1*1 = 1.
+
+For r1=1, r2=0: r3=8 → 1*1*1 = 1.
+
+For r1=1, r2=1: r3=7 → 0.
+
+For r1=1, r2=8: r3=0 → 1*1*1 = 1.
+
+For r1=8, r2=0: r3=1 → 1*1*1 = 1.
+
+For r1=8, r2=1: r3=0 → 1*1*1 = 1.
+
+For r1=8, r2=8: r3=2 → 0.
+
+So, total is 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 8? But the actual number of valid triples is:
+
+The valid triples are those where the sum is 0 mod 9.
+
+Possible combinations:
+
+- (0,0,0): 1 way.
+
+- (0,1,8): 1*1*1 = 1, but how many permutations? For each permutation of (0,1,8), there are 3! = 6 permutations. But in the code, it's counting all possible (r1, r2, r3) combinations, including permutations. So, for example, (0,1,8) is counted once for r1=0, r2=1, r3=8, and similarly for other permutations. So, the code would count all permutations.
+
+But in this case, the code would count 1 (for 0,0,0) plus 6 (for 0,1,8) + 1 (for 0,8,1) + ...? No, the code is counting all possible (r1, r2, r3) combinations, including permutations.
+
+But in this case, the total is 1 (for 0,0,0) + 6 (for 0,1,8) = 7? Or is it more?
+
+Actually, in the code, for each (r1, r2) pair, it adds the count for r3. So, for example, when r1=0, r2=1, it adds 1*1*1 = 1. Similarly, when r1=0, r2=8, it adds 1*1*1 = 1. When r1=1, r2=0, it adds 1*1*1 = 1. When r1=1, r2=8, it adds 1*1*1 = 1. When r1=8, r2=0, it adds 1*1*1 = 1. When r1=8, r2=1, it adds 1*1*1 = 1. So, that's 6 instances of 1, plus 1 for (0,0,0), total 7.
+
+But the actual number of valid triples is 1 (for 0,0,0) plus 6 (for 0,1,8) = 7, which matches. So the code is correct.
+
+Thus, the code should be correct.
+
+Now, let's proceed to write the code as specified.
+</think>
+
+```python
+import sys
+from collections import Counter
+
+mod = 3**7
+max_x = 3**6
+
+# Compute residues of x^3 mod 3^7 for x in 1 to 3^6
+residues = [(x**3) % mod for x in range(1, max_x + 1)]
+
+# Count the frequency of each residue
+counts = Counter(residues)
+
+# Calculate total number of valid triples
+total = 0
+for r1 in counts:
+    for r2 in counts:
+        r3 = (-r1 - r2) % mod
+        total += counts[r1] * counts[r2] * counts.get(r3, 0)
+
+print("ANSWER:", total % 1000)
+```
