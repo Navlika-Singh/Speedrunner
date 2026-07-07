@@ -95,7 +95,6 @@ REGISTRY = {
         served_name="qwen3.5-4b",
         hf_repo="Qwen/Qwen3.5-4B",
         temperature=1.0, top_p=0.95, top_k=20,
-        default_max_tokens=20000,
         chat_extra_body={"chat_template_kwargs": {"enable_thinking": True}},
         quantization=None,
         notes="Default. bf16. Thinking mode on via chat_template_kwargs.",

@@ -1,0 +1,23 @@
+# Time Allocation Log
+
+The following log summarizes the approximate active development time spent on this project.
+Long-running benchmark executions were performed unattended and are not included, in
+accordance with the assignment instructions.
+
+| Task | Approx. Time |
+|------|-------------:|
+| Literature survey (AIME 2025 leaderboard, candidate model selection, reading related approaches such as Program-of-Thought and tool use) | 0.5 hr |
+| Repository setup, environment configuration, understanding the grader, and implementing the baseline benchmarking pipeline | 2.0 hr |
+| Benchmarking multiple candidate models, analyzing outputs, selecting the baseline model, and generating performance plots (excluding unattended model runtime) | 1.0 hr |
+| Designing and implementing the Program-of-Thought (PoT) approach, debugging parsing/execution issues, and evaluating results | 2.0 hr |
+| Designing and implementing the agentic tool-calling pipeline (Python execution tool, multi-round reasoning support, debugging, evaluation) | 2.0 hr |
+| Exploring additional latency optimizations, including adaptive dual-lane scheduling and other unsuccessful ideas | 0.75 hr |
+| Result analysis, report preparation, figures, documentation, and repository cleanup | 0.75 hr |
+
+**Total active development time:** ~9.0 hours
+
+## Notes
+
+- Model downloads and server startup were performed once and are excluded from the reported runtime, following the evaluation protocol.
+- Long-running benchmark executions were performed unattended and are not counted above.
+- Several exploratory ideas (e.g., adaptive grader scheduling) were prototyped but ultimately not included in the final system because they did not improve the primary metric (time-to-18 verified solutions).
